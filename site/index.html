@@ -230,6 +230,23 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 .prior .eyebrow{font-size:11px}
 .prior p{color:#c9c9cf;font-size:15px;margin-top:10px}
 @media (max-width:900px){.research{grid-template-columns:1fr}}
+.tabs{display:flex;gap:4px;margin:36px 0 44px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;background:none;border:0;color:var(--muted);font:700 14px/1 var(--body);letter-spacing:.02em;padding:16px 18px;cursor:pointer;white-space:nowrap;transition:color .2s}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.tab:hover{color:#fff}
+.tab[aria-selected="true"]{color:#fff}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.tabpanel{animation:rise .6s var(--ease)}
+.tabpanel[hidden]{display:none}
+.ptitle{font-size:clamp(24px,3.2vw,36px);font-weight:800;margin:14px 0 12px}
+.ptitle .grey{color:var(--muted)}
+.crypto{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:center}
+.medal{width:200px;height:200px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 30%,#ff3b45,var(--red) 45%,var(--red-2));box-shadow:0 0 0 10px rgba(215,20,31,.15),0 0 0 22px rgba(215,20,31,.07),0 30px 60px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite}
+.medal b{font:900 64px/1 var(--display)}
+.medal span{font:700 12px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;margin-top:6px}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media (max-width:760px){.crypto{grid-template-columns:1fr;justify-items:start;gap:28px}.medal{width:150px;height:150px}.medal b{font-size:48px}}
 
 /* ---------- timeline ---------- */
 .tl{position:relative;margin-top:48px;border-left:2px solid var(--ink-3);padding-left:30px;display:grid;gap:44px}
@@ -509,10 +526,21 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
 </section>
 
 <section id="investigacion" class="grid-bg">
-  <div class="wrap research">
+  <div class="wrap">
+    <span class="eyebrow reveal">Investigación</span>
+    <h2 class="reveal">Investigación aplicada<br><span class="grey">desde la universidad.</span></h2>
+    <p class="lead reveal">Una línea de trabajo que empezó en mi proyecto de grado de 2020 y sigue viva: tecnología accesible para gestionar el mantenimiento, ahora con IA. Y, en paralelo, proyectos en el mundo cripto.</p>
+    <div class="tabs reveal" role="tablist" aria-label="Trabajos de investigación">
+      <button class="tab" role="tab" id="tab-2026" aria-controls="tp-2026" aria-selected="true">2026 · Edición actualizada</button>
+      <button class="tab" role="tab" id="tab-2020" aria-controls="tp-2020" aria-selected="false" tabindex="-1">2020 · Proyecto de grado</button>
+      <button class="tab" role="tab" id="tab-cripto" aria-controls="tp-cripto" aria-selected="false" tabindex="-1">Cripto · 4.º puesto</button>
+    </div>
+
+    <div class="tabpanel" id="tp-2026" role="tabpanel" aria-labelledby="tab-2026">
+    <div class="research">
     <div>
-      <span class="eyebrow reveal">Investigación aplicada · Edición 2026</span>
-      <h2 class="reveal">Gestión del mantenimiento asistida por IA<br><span class="grey">sobre la nube de Google.</span></h2>
+      <span class="eyebrow">Informe de investigación · Edición 2026</span>
+      <h3 class="ptitle">Gestión del mantenimiento asistida por IA<br><span class="grey">sobre la nube de Google.</span></h3>
       <p class="lead reveal">Informe de investigación que actualiza mi proyecto de grado y lo convierte en una propuesta completa para que pymes gestionen su mantenimiento con servicios de Google e inteligencia artificial supervisada, con costes verificados frente a los GMAO comerciales.</p>
       <div class="facts reveal">
         <div><b>0 €</b><span>en licencias en el escenario de partida</span></div>
@@ -523,6 +551,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
       <div class="prior reveal">
         <span class="eyebrow">Trabajo de origen · 2020</span>
         <p><b>Diseño de un sistema de gestión de mantenimiento fundamentado en las capacidades tecnológicas de los productos de acceso abierto de Cloud Computing propiedad de Google.</b> Proyecto de grado, Ingeniería de Mantenimiento Industrial, Universidad Simón Bolívar. Aprobado con mención Sobresaliente (enero de 2020).</p>
+        <p><button class="link" type="button" data-goto-tab="tab-2020">Ver el proyecto de 2020 →</button></p>
       </div>
       <div class="btns reveal"><a class="btn red" href="#contacto" data-asunto="Información general">Solicitar el informe <span class="arr">→</span></a></div>
     </div>
@@ -530,6 +559,42 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
       <figure data-thesis="0" role="button" tabindex="0" aria-label="Ampliar portada"><img src="assets/tesis-p1.jpg" alt="Portada del informe" loading="lazy"><figcaption>Portada</figcaption></figure>
       <figure data-thesis="1" role="button" tabindex="0" aria-label="Ampliar arquitectura de referencia"><img src="assets/tesis-p47.jpg" alt="Arquitectura de referencia del sistema" loading="lazy"><figcaption>Arquitectura de referencia</figcaption></figure>
       <figure data-thesis="2" role="button" tabindex="0" aria-label="Ampliar comparación de costes"><img src="assets/tesis-p57.jpg" alt="Comparación de costes con GMAO comerciales" loading="lazy"><figcaption>Costes frente a GMAO comerciales</figcaption></figure>
+    </div>
+    </div>
+    </div>
+
+    <div class="tabpanel" id="tp-2020" role="tabpanel" aria-labelledby="tab-2020" hidden>
+      <div class="research">
+        <div>
+          <span class="eyebrow">Proyecto de grado · Universidad Simón Bolívar · 2020</span>
+          <h3 class="ptitle">Un GMAO con productos gratuitos<br><span class="grey">de Google Cloud.</span></h3>
+          <p class="lead">Diseño de un sistema de gestión de mantenimiento fundamentado en las capacidades tecnológicas de los productos de acceso abierto de Cloud Computing de Google: una alternativa flexible y sin coste de licencias a los GMAO comerciales, pensada para pequeñas y medianas organizaciones. Incluye diagnóstico de necesidades, prototipo con plantillas reales y análisis de factibilidad con encuesta.</p>
+          <div class="facts">
+            <div><b>175</b><span>páginas de investigación y prototipo</span></div>
+            <div><b>60 %</b><span>de los encuestados nunca había usado un GMAO</span></div>
+            <div><b>2020</b><span>mención Sobresaliente por unanimidad del jurado</span></div>
+          </div>
+          <div class="note">Ingeniería de Mantenimiento · tutor: Prof. Martín Durán · Camurí Grande, enero de 2020. Es el origen directo del informe de 2026.</div>
+          <div class="btns"><button class="btn" type="button" data-goto-tab="tab-2026">Ver la edición 2026 <span class="arr">→</span></button></div>
+        </div>
+        <div class="pages3">
+          <figure data-thesis2020="0" role="button" tabindex="0" aria-label="Ampliar portada de 2020"><img src="assets/tesis2020-p1.jpg" alt="Portada del proyecto de grado de 2020" loading="lazy"><figcaption>Portada</figcaption></figure>
+          <figure data-thesis2020="1" role="button" tabindex="0" aria-label="Ampliar plantilla de orden de trabajo"><img src="assets/tesis2020-p124.jpg" alt="Plantilla de orden de trabajo del prototipo" loading="lazy"><figcaption>Prototipo: orden de trabajo</figcaption></figure>
+          <figure data-thesis2020="2" role="button" tabindex="0" aria-label="Ampliar resultados de factibilidad"><img src="assets/tesis2020-p148.jpg" alt="Tabla de resultados del análisis de factibilidad" loading="lazy"><figcaption>Resultados de factibilidad</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="tp-cripto" role="tabpanel" aria-labelledby="tab-cripto" hidden>
+      <div class="crypto">
+        <div class="medal" aria-hidden="true"><b>4.º</b><span>puesto</span></div>
+        <div>
+          <span class="eyebrow">Proyecto cripto · Béisbol</span>
+          <h3 class="ptitle">Proyecto cripto de béisbol<br><span class="grey">4.º puesto en «Novedades del mundo cripto».</span></h3>
+          <p class="lead">Proyecto que une el béisbol con la tecnología cripto, reconocido con el cuarto puesto en «Novedades del mundo cripto».</p>
+          <div class="note">Ficha técnica, tecnologías y documentación del proyecto: en preparación.</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -780,7 +845,8 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     aplicaciones:{n:13, t:'Aplicaciones a medida'},
     web:{n:13, t:'Webs y presencia digital'},
     automatizacion:{n:13, t:'Automatización e IA'},
-    tesis:{t:'Informe de investigación · vista previa', list:['assets/tesis-p1.jpg','assets/tesis-p47.jpg','assets/tesis-p57.jpg']}
+    tesis:{t:'Informe de investigación 2026 · vista previa', list:['assets/tesis-p1.jpg','assets/tesis-p47.jpg','assets/tesis-p57.jpg']},
+    tesis2020:{t:'Proyecto de grado 2020 · vista previa', list:['assets/tesis2020-p1.jpg','assets/tesis2020-p124.jpg','assets/tesis2020-p148.jpg']}
   };
   const v = $('#viewer'), img = $('#vImg'), strip = $('#vStrip'), title = $('#vTitle'), pdf = $('#vPdf');
   let pages = [], i = 0, cur, lastFocus;
@@ -805,6 +871,24 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   $$('[data-open]').forEach(b => b.onclick = () => open(b.dataset.open));
   $$('[data-deck]').forEach(b => act(b, () => open(b.dataset.deck)));
   $$('[data-thesis]').forEach(f => act(f, () => open('tesis', +f.dataset.thesis)));
+  $$('[data-thesis2020]').forEach(f => act(f, () => open('tesis2020', +f.dataset.thesis2020)));
+
+  /* research tabs */
+  const tabs = $$('.tab[role=tab]');
+  function selectTab(tab, focus){
+    tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      $('#' + t.getAttribute('aria-controls')).hidden = !on; });
+    $$('#' + tab.getAttribute('aria-controls') + ' .reveal').forEach(el => el.classList.add('in'));
+    if(focus) tab.focus();
+  }
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if(d){ e.preventDefault(); selectTab(tabs[(k + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  $$('[data-goto-tab]').forEach(b => b.addEventListener('click', () => selectTab($('#' + b.dataset.gotoTab), true)));
   $('#vPrev').onclick = () => show(i - 1); $('#vNext').onclick = () => show(i + 1); $('#vClose').onclick = close;
   $('#vStage').addEventListener('click', e => { if(e.target.id === 'vStage') close(); });
   let tx = null;
