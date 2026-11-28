@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ato Pérez · Soluciones tecnológicas · Ato Labs</title>
+<meta name="description" content="Ingeniero industrial y de software. Diseño de sistemas, arquitectura de datos, cloud, automatización con IA y ciberseguridad para empresas. Galicia y remoto en toda España.">
+<meta name="theme-color" content="#0e0e10">
+<link rel="canonical" href="https://atoperez.dev/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Ato Pérez · Soluciones tecnológicas para empresas">
+<meta property="og:description" content="Cloud, datos, automatización con IA y ciberseguridad. Ingeniero industrial y de software · Ato Labs.">
+<meta property="og:url" content="https://atoperez.dev/">
+<meta property="og:image" content="https://atoperez.dev/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js';</script>
+<style>
+:root{
+  --ink:#0e0e10; --ink-2:#1b1b1e; --ink-3:#2a2a2e;
+  --paper:#ffffff; --paper-2:#f2f2f4;
+  --red:#d7141f; --red-2:#b80f18; --red-soft:#ffe3e5;
+  --text:#ffffff; --muted:#9a9aa3; --muted-2:#5e5e66; --line:#2a2a2e;
+  --display:"Montserrat",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.75,.2,1); --ease-io:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{display:inline-block;font:600 12px/1.4 var(--body);letter-spacing:.32em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{font-family:var(--display);line-height:1.1}
+h2{font-size:clamp(28px,4vw,44px);font-weight:800;margin:14px 0 12px}
+h2 .grey{color:var(--muted)}
+.lead{color:var(--muted);max-width:680px;font-size:17px}
+section{padding:104px 0;scroll-margin-top:64px;position:relative}
+.grid-bg{background-image:linear-gradient(var(--ink-2) 1px,transparent 1px),linear-gradient(90deg,var(--ink-2) 1px,transparent 1px);background-size:44px 44px}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- progress + nav ---------- */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--red);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:60}
+nav{position:sticky;top:0;z-index:40;background:rgba(14,14,16,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
+nav.scrolled{background:rgba(14,14,16,.94);border-bottom-color:var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1.5px #fff;transition:transform .6s var(--ease)}
+.logo:hover img{transform:rotate(-12deg) scale(1.06)}
+.logo b{font:800 15px/1 var(--display);letter-spacing:.14em}
+.logo small{display:block;font:500 11px/1.2 var(--body);letter-spacing:.12em;color:var(--muted);margin-top:4px}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{position:relative;text-decoration:none;font-size:14px;color:#dbdbdb;transition:color .2s}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav ul a:hover,nav ul a.active{color:#fff}
+nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
+.menu-btn{display:none;background:none;border:0;color:#fff;cursor:pointer;flex-direction:column;align-items:center;gap:4px;font:500 11px/1 var(--body);letter-spacing:.08em}
+.menu-btn .dots{display:flex;gap:4px}
+.menu-btn .dots i{width:6px;height:6px;border-radius:50%;background:#fff;transition:transform .3s}
+.menu-btn:hover .dots i:nth-child(2){transform:translateY(-3px)}
+.mmenu{position:fixed;inset:0;z-index:55;background:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:40px 28px;clip-path:circle(0 at calc(100% - 44px) 34px);transition:clip-path .7s var(--ease-io);visibility:hidden}
+.mmenu.open{clip-path:circle(150% at calc(100% - 44px) 34px);visibility:visible}
+.mmenu a{font:800 clamp(30px,9vw,44px)/1.25 var(--display);text-decoration:none;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s,color .2s}
+.mmenu a:hover{color:var(--red)}
+.mmenu.open a{opacity:1;transform:none;transition-delay:calc(.15s + var(--i) * 60ms)}
+.mmenu .close{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+@media (max-width:900px){nav ul{display:none}.menu-btn{display:flex}}
+
+/* ---------- buttons ---------- */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{position:relative;overflow:hidden;z-index:0;display:inline-flex;align-items:center;gap:8px;padding:14px 22px;font:600 14px/1 var(--body);text-decoration:none;color:#fff;background:transparent;border:1.5px solid #fff;border-radius:2px;cursor:pointer;transition:color .35s var(--ease-io),border-color .35s}
+.btn::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .4s var(--ease-io);z-index:-1}
+.btn:hover{color:var(--ink)}
+.btn:hover::before{transform:none}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn.red:hover{border-color:#fff}
+.btn .arr{transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1fr 360px;min-height:min(820px,calc(100svh - 68px))}
+.hero-main{position:relative;overflow:hidden;padding:88px 56px 72px max(20px,calc((100vw - 1120px)/2 + 20px));display:flex;flex-direction:column;justify-content:center;animation:drift 7s linear infinite}
+.hero-main::before{content:"";position:absolute;inset:0;background:radial-gradient(560px circle at var(--mx,28%) var(--my,42%),rgba(215,20,31,.17),transparent 62%);pointer-events:none}
+.hero-main>*{position:relative}
+@keyframes drift{to{background-position:44px 44px,44px 44px}}
+.hero h1{font-size:clamp(34px,5vw,62px);font-weight:800;margin:20px 0 4px}
+.line{display:block;overflow:hidden;padding:.1em 0 .06em;margin:-.1em 0 -.06em}
+.line>span{display:inline-block;transform:translateY(110%);animation:lineUp 1s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes lineUp{to{transform:none}}
+.hero h1 .grey{color:var(--muted)}
+.rot{display:inline-grid;vertical-align:top}
+.rot b{grid-area:1/1;font-weight:inherit;color:var(--red);white-space:nowrap;opacity:0;transform:translateY(55%);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.rot b.on{opacity:1;transform:none}
+.rot b.out{opacity:0;transform:translateY(-55%)}
+.no-js .rot b:first-child{opacity:1;transform:none}
+.fade{opacity:0;animation:rise .9s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .bar{width:64px;height:4px;background:var(--red);margin:26px 0;transform-origin:left;transform:scaleX(0);animation:grow .8s var(--ease) 1.1s forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+.hero p{color:#c9c9cf;max-width:600px;font-size:18px}
+.hero .meta{margin-top:18px;color:var(--muted);font-size:13px;letter-spacing:.08em}
+.hero-side{position:relative;overflow:hidden;background:linear-gradient(160deg,#e01822,var(--red-2));padding:72px 36px;display:flex;flex-direction:column;justify-content:center;gap:34px;animation:panelIn 1.2s var(--ease-io) .1s both}
+@keyframes panelIn{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.hero-side::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+.stat{position:relative;z-index:1}
+.stat b{display:block;font:800 46px/1 var(--display);font-variant-numeric:tabular-nums}
+.stat>span{display:block;margin-top:6px;font-size:14px;color:var(--red-soft);max-width:250px}
+.badge{position:absolute;right:-54px;bottom:-54px;width:230px;height:230px;z-index:0;opacity:.95}
+.badge svg{width:100%;height:100%;animation:spin 28s linear infinite}
+.badge text{font:600 12.5px var(--body);letter-spacing:.32em;fill:rgba(255,255,255,.8)}
+.badge img{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 10px 30px rgba(0,0,0,.35)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-cue{position:absolute;left:50%;bottom:22px;width:22px;height:36px;border:1.5px solid rgba(255,255,255,.5);border-radius:12px;transform:translateX(-50%)}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-main{padding:64px 20px 72px}
+  .hero-side{padding:40px 20px;flex-direction:row;flex-wrap:wrap;gap:24px}
+  .stat{flex:1 1 140px}.badge{display:none}
+}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;background:#000;border-block:1px solid var(--line);padding:20px 0}
+.track{display:flex;gap:30px;width:max-content;animation:marq 45s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font:800 24px/1 var(--display);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px #6d6d6d;white-space:nowrap}
+.track span:nth-of-type(3n+1){color:#fff;-webkit-text-stroke:0}
+.track i{color:var(--red);font-style:normal;font-size:18px;line-height:24px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- roles ---------- */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.role{position:relative;background:var(--ink);padding:32px 28px;transition:background .35s}
+.role::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.role:hover{background:#141417}
+.role:hover::before{transform:scaleX(1)}
+.role .top{display:flex;justify-content:space-between;align-items:center}
+.role svg{width:30px;height:30px;color:var(--red);transition:transform .5s var(--ease)}
+.role:hover svg{transform:translateY(-3px) scale(1.08)}
+.role .n{font:800 13px/1 var(--display);color:var(--muted-2);letter-spacing:.1em}
+.role h3{font-size:19px;margin:20px 0 8px}
+.role p{color:var(--muted);font-size:15px}
+@media (max-width:860px){.roles{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.roles{grid-template-columns:1fr}}
+
+/* ---------- light sections ---------- */
+.light{background:var(--paper);color:#1b1b1e;border-left:10px solid var(--red)}
+.light .lead,.light .muted{color:var(--muted-2)}
+.light h2 .grey{color:var(--red)}
+
+/* ---------- solutions ---------- */
+.sol-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:48px}
+.sol{background:var(--paper-2);border-top:3px solid var(--red);display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.sol:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(14,14,16,.16)}
+.sol .thumb{position:relative;cursor:pointer;overflow:hidden;background:#000}
+.sol .thumb img{aspect-ratio:16/9;object-fit:cover;transition:transform .8s var(--ease)}
+.sol .thumb:hover img,.sol .thumb:focus-visible img{transform:scale(1.06)}
+.sol .thumb .over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,14,16,.62);color:#fff;font:700 15px/1 var(--body);letter-spacing:.04em;opacity:0;transition:opacity .35s}
+.sol .thumb:hover .over,.sol .thumb:focus-visible .over{opacity:1}
+.sol .thumb .pages{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.78);color:#fff;font:600 12px/1 var(--body);padding:7px 10px}
+.sol .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sol h3{font-size:21px;color:var(--ink)}
+.sol p{color:var(--muted-2);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:600 12px/1 var(--body);padding:6px 9px;background:#fff;border:1px solid #dddddd;color:#2a2a2e}
+.sol .actions{display:flex;gap:18px;margin-top:auto;padding-top:8px}
+.link{font:700 14px/1 var(--body);color:var(--red);text-decoration:none;background:none;border:0;cursor:pointer;padding:0;background-image:linear-gradient(currentColor,currentColor);background-size:0 1.5px;background-repeat:no-repeat;background-position:0 100%;padding-bottom:3px;transition:background-size .35s var(--ease)}
+.link:hover{background-size:100% 1.5px}
+@media (max-width:760px){.sol-grid{grid-template-columns:1fr}}
+
+/* ---------- research ---------- */
+.research{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin:28px 0;border:1px solid var(--line)}
+.facts div{background:var(--ink);padding:18px 16px}
+.facts b{display:block;font:800 30px/1 var(--display);color:var(--red);font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--muted)}
+.note{border-left:3px solid var(--red);padding:12px 16px;background:var(--ink-2);color:#c9c9cf;font-size:14px;margin-top:20px}
+.pages3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;perspective:1000px}
+.pages3 figure{cursor:zoom-in;transition:transform .5s var(--ease)}
+.pages3 figure:nth-child(1){transform:rotate(-4deg) translateY(10px)}
+.pages3 figure:nth-child(3){transform:rotate(4deg) translateY(10px)}
+.pages3 figure:hover{transform:translateY(-10px) scale(1.06);z-index:2;position:relative}
+.pages3 img{border:1px solid var(--ink-3);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.pages3 figcaption{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+.prior{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.prior .eyebrow{font-size:11px}
+.prior p{color:#c9c9cf;font-size:15px;margin-top:10px}
+@media (max-width:900px){.research{grid-template-columns:1fr}}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin-top:48px;border-left:2px solid var(--ink-3);padding-left:30px;display:grid;gap:44px}
+.tl::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:calc(var(--tp,0) * 100%);background:var(--red);box-shadow:0 0 12px rgba(215,20,31,.7)}
+.tl .item{position:relative}
+.tl .item::before{content:"";position:absolute;left:-39px;top:5px;width:16px;height:16px;background:var(--ink);border:3px solid var(--red);transition:transform .4s var(--ease)}
+.tl .item:hover::before{transform:rotate(45deg)}
+.tl .item.now::before{background:var(--red);box-shadow:0 0 0 0 rgba(215,20,31,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(215,20,31,0)}100%{box-shadow:0 0 0 0 rgba(215,20,31,0)}}
+.tl .when{font:600 12px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.tl h3{font-size:21px;margin:10px 0 2px}
+.tl .org{color:var(--red);font-weight:600}
+.tl p{color:#c9c9cf;margin-top:8px;max-width:760px}
+.tl .tags{margin-top:12px}
+.tl .tag{background:var(--ink-2);border-color:var(--ink-3);color:#dbdbdb}
+.other{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.other div{background:var(--ink);padding:18px;transition:background .3s}
+.other div:hover{background:#141417}
+.other b{display:block;font-size:15px}
+.other span{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.other{grid-template-columns:1fr}}
+
+/* ---------- education ---------- */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.edu h3{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-family:var(--body);color:var(--red);margin-bottom:16px}
+.edu ul{list-style:none}
+.edu li{padding:14px 0;border-bottom:1px solid #dddddd;display:flex;justify-content:space-between;gap:16px;transition:padding .3s var(--ease)}
+.edu li:hover{padding-left:8px}
+.edu li b{display:block;color:var(--ink)}
+.edu li span{font-size:14px;color:var(--muted-2)}
+.edu li em{font-style:normal;font:700 13px/1.6 var(--body);color:var(--muted-2);white-space:nowrap}
+.edu li.hl b a{color:var(--red);text-decoration:none}
+.new{display:inline-block;background:var(--red);color:#fff;font:700 10px/1 var(--body);letter-spacing:.1em;padding:4px 6px;margin-left:6px;vertical-align:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:44px}
+.chips .tag{font-size:13px;padding:8px 12px;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.chips .tag:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px)}
+@media (max-width:760px){.edu{grid-template-columns:1fr}}
+
+/* ---------- academy ---------- */
+.academy{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.course{border:1px solid var(--ink-3);padding:30px 26px;position:relative;background:var(--ink);transition:border-color .35s,transform .45s var(--ease),box-shadow .45s}
+.course:hover{border-color:var(--red);transform:translateY(-6px);box-shadow:0 24px 50px rgba(215,20,31,.14)}
+.course .soon{position:absolute;top:-1px;right:-1px;background:var(--red);font:700 11px/1 var(--body);letter-spacing:.14em;padding:7px 10px 7px 22px}
+.course .soon::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.course h3{font-size:20px;margin:18px 0 10px}
+.course p{color:var(--muted);font-size:15px}
+@media (max-width:860px){.academy{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.cta{background:linear-gradient(160deg,#e01822,var(--red-2));padding:96px 0;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 14px);pointer-events:none}
+.cta h2{font-size:clamp(28px,4vw,44px)}
+.cta p{color:var(--red-soft);max-width:620px}
+.cta .btn.white{background:#fff;color:var(--red);border-color:#fff}
+.cta .btn.white::before{background:var(--ink)}
+.cta .btn.white:hover{color:#fff;border-color:var(--ink)}
+.contact{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.form{background:var(--ink);padding:30px;display:grid;gap:16px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form label{display:grid;gap:6px;font:600 13px/1.3 var(--body);color:#dbdbdb;letter-spacing:.02em}
+.form input,.form select,.form textarea{width:100%;font:400 15px/1.4 var(--body);color:#fff;background:var(--ink-2);border:1px solid var(--ink-3);border-radius:2px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.form textarea{resize:vertical;min-height:140px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(215,20,31,.25)}
+.form .invalid{border-color:#ff5c66}
+.form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted)}
+.form .check input{width:auto;margin-top:2px;accent-color:var(--red)}
+.form .btn{justify-self:start}
+.form .btn[disabled]{opacity:.6;cursor:wait}
+.form-status{font-size:14px;min-height:1.4em;color:#dbdbdb}
+.form-status.ok{color:#5ee08a}.form-status.err{color:#ff8a92}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.h-captcha{min-height:78px}
+@media (max-width:900px){.contact{grid-template-columns:1fr}.form{padding:20px}}
+@media (max-width:560px){.form .row{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);overflow:hidden}
+.foot-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.foot-top img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
+.foot-top p{max-width:420px;color:#c9c9cf;font-size:15px}
+.big{font:900 clamp(64px,15vw,210px)/.85 var(--display);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px #34343a;margin:40px 0 28px;white-space:nowrap;transition:color .6s,-webkit-text-stroke-color .6s;user-select:none}
+.big:hover{color:var(--red);-webkit-text-stroke-color:var(--red)}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.foot-bottom a{text-decoration:none;color:#dbdbdb}
+.foot-bottom a:hover{color:var(--red)}
+.totop{position:fixed;right:18px;bottom:18px;z-index:45;width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s,transform .35s var(--ease),background .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:#fff;color:var(--red)}
+
+/* ---------- viewer ---------- */
+.viewer{position:fixed;inset:0;z-index:70;background:rgba(5,5,6,.96);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.viewer.open{opacity:1;visibility:visible}
+.viewer header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);gap:12px}
+.viewer header b{font:800 16px/1.2 var(--display)}
+.viewer header .count{color:var(--muted);font-size:13px;margin-left:10px;font-family:var(--body);font-weight:500}
+.viewer .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px 70px;min-height:0;position:relative}
+.viewer .stage img{max-height:100%;max-width:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:opacity .25s}
+.viewer .stage img.loading{opacity:.2}
+.viewer .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:1.5px solid #fff;background:transparent;color:#fff;font-size:20px;cursor:pointer;transition:background .2s,border-color .2s}
+.viewer .nav:hover{background:var(--red);border-color:var(--red)}
+.viewer .prev{left:14px}.viewer .next{right:14px}
+.viewer .x{background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1}
+.viewer .strip{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;border-top:1px solid var(--line)}
+.viewer .strip img{height:56px;width:auto;opacity:.45;cursor:pointer;border:2px solid transparent;transition:opacity .2s}
+.viewer .strip img:hover{opacity:.8}
+.viewer .strip img.on{opacity:1;border-color:var(--red)}
+@media (max-width:600px){.viewer .stage{padding:10px 10px 70px}.viewer .nav{top:auto;bottom:12px;transform:none}}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+  .line>span,.hero .bar{transform:none}
+  .fade{opacity:1}
+  .rot b:first-child{opacity:1;transform:none}
+  .hero-side{clip-path:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Ato Pérez · inicio">
+      <img src="assets/logo-atolabs.png" alt="Logo de Ato Labs" width="44" height="44">
+      <span><b>ATO PÉREZ</b><small>ATO LABS</small></span>
+    </a>
+    <ul>
+      <li><a href="#perfil">Perfil</a></li>
+      <li><a href="#soluciones">Soluciones</a></li>
+      <li><a href="#investigacion">Investigación</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#formacion">Formación</a></li>
+      <li><a href="#academy">Academy</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu"><span class="dots"><i></i><i></i><i></i></span>Menú</button>
+  </div>
+</nav>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <button class="close" id="menuClose" aria-label="Cerrar menú">×</button>
+  <a href="#perfil" style="--i:0">Perfil</a>
+  <a href="#soluciones" style="--i:1">Soluciones</a>
+  <a href="#investigacion" style="--i:2">Investigación</a>
+  <a href="#experiencia" style="--i:3">Experiencia</a>
+  <a href="#formacion" style="--i:4">Formación</a>
+  <a href="#academy" style="--i:5">Academy</a>
+  <a href="#contacto" style="--i:6">Contacto</a>
+</div>
+
+<header class="hero" id="inicio">
+  <div class="hero-main grid-bg" id="heroMain">
+    <span class="eyebrow fade" style="--d:.2s">Ingeniero industrial y de software · Ato Labs</span>
+    <h1>
+      <span class="line"><span style="--d:.3s">Antonio Leonardo</span></span>
+      <span class="line"><span style="--d:.42s">(Ato) Pérez Pereira</span></span>
+      <span class="line"><span class="grey" style="--d:.54s">Soluciones de</span></span>
+      <span class="line"><span style="--d:.66s"><span class="sr">tecnología</span><span class="rot" id="rot" aria-hidden="true"><b class="on">tecnología</b><b>automatización</b><b>datos y cloud</b><b>IA aplicada</b><b>ciberseguridad</b></span></span></span>
+      <span class="line"><span class="grey" style="--d:.78s">para empresas</span></span>
+    </h1>
+    <div class="bar"></div>
+    <p class="fade" style="--d:1.1s">Diseño sistemas, arquitecturas de datos y automatizaciones con IA y en la nube que resuelven problemas reales de negocio. Desde la idea hasta la implantación, dirigiendo el proyecto de principio a fin.</p>
+    <div class="meta fade" style="--d:1.25s">SANTIAGO DE COMPOSTELA · PRESENCIAL EN GALICIA Y REMOTO EN TODA ESPAÑA</div>
+    <div class="btns fade" style="--d:1.4s">
+      <a class="btn red" href="#soluciones">Ver soluciones <span class="arr">→</span></a>
+      <a class="btn" href="#contacto">Contactar</a>
+      <a class="btn" href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/DARKATOV" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <aside class="hero-side" aria-label="Datos destacados">
+    <div class="stat fade" style="--d:.9s"><b><span data-count="7">7</span> años</b><span>creando soluciones tecnológicas: de C++ y webs en la universidad a automatización e IA para empresas</span></div>
+    <div class="stat fade" style="--d:1.05s"><b data-count="4">4</b><span>áreas de servicio: aplicaciones, web, automatización con IA y ciberseguridad</span></div>
+    <div class="stat fade" style="--d:1.2s"><b><span data-count="118">118</span> p.</b><span>de investigación aplicada sobre mantenimiento asistido por IA</span></div>
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#circ" textLength="496" lengthAdjust="spacing">ATO LABS · CONVERGENCIA DIGITAL · ATO LABS · CONVERGENCIA DIGITAL ·</textPath></text></svg>
+      <img src="assets/logo-atolabs.png" alt="">
+    </div>
+  </aside>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>PYTHON</span><i>✦</i><span>GOOGLE CLOUD</span><i>✦</i><span>WORKSPACE</span><i>✦</i><span>AUTOMATIZACIÓN</span><i>✦</i><span>INTELIGENCIA ARTIFICIAL</span><i>✦</i><span>FLUTTER</span><i>✦</i><span>CIBERSEGURIDAD</span><i>✦</i><span>BIG DATA</span><i>✦</i><span>DEVOPS</span><i>✦</i>
+    <span>PYTHON</span><i>✦</i><span>GOOGLE CLOUD</span><i>✦</i><span>WORKSPACE</span><i>✦</i><span>AUTOMATIZACIÓN</span><i>✦</i><span>INTELIGENCIA ARTIFICIAL</span><i>✦</i><span>FLUTTER</span><i>✦</i><span>CIBERSEGURIDAD</span><i>✦</i><span>BIG DATA</span><i>✦</i><span>DEVOPS</span><i>✦</i>
+  </div>
+</div>
+
+<section id="perfil">
+  <div class="wrap">
+    <span class="eyebrow reveal">Qué hago</span>
+    <h2 class="reveal">Del problema al sistema<br><span class="grey">que lo resuelve.</span></h2>
+    <p class="lead reveal">Combino la visión de un ingeniero de mantenimiento industrial con la de un desarrollador back-end y full stack. Entiendo cómo funciona una operación y cómo se construye el software que la sostiene. Llevo siete años creando implementaciones tecnológicas: empecé con C++ y páginas web en la universidad, seguí con mi proyecto de grado sobre la nube de Google y hoy diseño soluciones para empresas.</p>
+    <div class="roles">
+      <div class="role reveal" style="--i:0"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.5h7M17.5 14v7"/></svg><span class="n">01</span></div><h3>Diseño de sistemas</h3><p>Sistemas de información a medida: módulos, flujos, roles y reglas de negocio pensados para crecer.</p></div>
+      <div class="role reveal" style="--i:1"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span class="n">02</span></div><h3>Arquitectura de datos</h3><p>Modelos de datos, integraciones vía API y cuadros de mando. Big Data y BI aplicados a decisiones.</p></div>
+      <div class="role reveal" style="--i:2"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg><span class="n">03</span></div><h3>Cloud y Google Workspace</h3><p>Soluciones sobre Google Cloud, Workspace, Firebase y Apps Script. Formación en Google Cloud DevOps.</p></div>
+      <div class="role reveal" style="--i:0"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span class="n">04</span></div><h3>Automatización e IA</h3><p>Flujos con Make, n8n y Google, y asistentes de IA supervisados que ahorran horas cada semana.</p></div>
+      <div class="role reveal" style="--i:1"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h11l-1.5 3.5L15 11H4"/></svg><span class="n">05</span></div><h3>Diseño y dirección de proyectos</h3><p>Líder de proyecto y Tech Lead: alcance, viabilidad técnica, planificación y coordinación hasta la entrega.</p></div>
+      <div class="role reveal" style="--i:2"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="n">06</span></div><h3>Ciberseguridad</h3><p>Auditorías, bastionado y desarrollo seguro, con análisis asistido por IA e informes que se entienden.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="soluciones" class="light">
+  <div class="wrap">
+    <span class="eyebrow reveal">Soluciones · Ato Labs</span>
+    <h2 class="reveal">Cuatro servicios para empresas,<br><span class="grey">con precio claro.</span></h2>
+    <p class="lead reveal">Las presentaciones completas de cada servicio, tal como las reciben los clientes. Ábrelas página a página o descárgalas en PDF.</p>
+    <div class="sol-grid">
+      <article class="sol reveal" style="--i:0">
+        <div class="thumb" data-deck="ciberseguridad" role="button" tabindex="0" aria-label="Ver presentación de ciberseguridad"><img src="assets/ciberseguridad/01.jpg" alt="Portada de la presentación de ciberseguridad" loading="lazy"><span class="over">Ver presentación →</span><span class="pages">12 páginas</span></div>
+        <div class="body">
+          <h3>Ciberseguridad</h3>
+          <p>Evaluar, proteger, desarrollar seguro y responder. Diagnóstico express, auditoría web, cloud y red, y planes gestionados.</p>
+          <div class="tags"><span class="tag">OWASP</span><span class="tag">Google Workspace</span><span class="tag">M365</span><span class="tag">DevSecOps</span></div>
+          <div class="actions"><button class="link" data-open="ciberseguridad">Ver presentación →</button><a class="link" href="assets/ciberseguridad.pdf" download>PDF</a></div>
+        </div>
+      </article>
+      <article class="sol reveal" style="--i:1">
+        <div class="thumb" data-deck="aplicaciones" role="button" tabindex="0" aria-label="Ver presentación de aplicaciones a medida"><img src="assets/aplicaciones/01.jpg" alt="Portada de la presentación de aplicaciones" loading="lazy"><span class="over">Ver presentación →</span><span class="pages">13 páginas</span></div>
+        <div class="body">
+          <h3>Aplicaciones a medida</h3>
+          <p>Apps móviles, de escritorio y web para clientes, citas, visitas y equipos. Un solo código para Android, iOS, Windows y macOS.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">APIs</span></div>
+          <div class="actions"><button class="link" data-open="aplicaciones">Ver presentación →</button><a class="link" href="assets/aplicaciones.pdf" download>PDF</a></div>
+        </div>
+      </article>
+      <article class="sol reveal" style="--i:0">
+        <div class="thumb" data-deck="web" role="button" tabindex="0" aria-label="Ver presentación de webs y presencia digital"><img src="assets/web/01.jpg" alt="Portada de la presentación de servicios web" loading="lazy"><span class="over">Ver presentación →</span><span class="pages">13 páginas</span></div>
+        <div class="body">
+          <h3>Webs y presencia digital</h3>
+          <p>Webs, tiendas online, cartas digitales, dominio, hosting, Google y SEO + GEO. Un solo interlocutor.</p>
+          <div class="tags"><span class="tag">SEO</span><span class="tag">GEO</span><span class="tag">Hosting</span><span class="tag">Google Business</span></div>
+          <div class="actions"><button class="link" data-open="web">Ver presentación →</button><a class="link" href="assets/web.pdf" download>PDF</a></div>
+        </div>
+      </article>
+      <article class="sol reveal" style="--i:1">
+        <div class="thumb" data-deck="automatizacion" role="button" tabindex="0" aria-label="Ver presentación de automatización e IA"><img src="assets/automatizacion/01.jpg" alt="Portada de la presentación de automatización e IA" loading="lazy"><span class="over">Ver presentación →</span><span class="pages">13 páginas</span></div>
+        <div class="body">
+          <h3>Automatización e IA</h3>
+          <p>WhatsApp que responde solo, correos que se ordenan, facturas que se registran y datos que viajan entre programas.</p>
+          <div class="tags"><span class="tag">Make</span><span class="tag">n8n</span><span class="tag">Google</span><span class="tag">Asistentes IA</span></div>
+          <div class="actions"><button class="link" data-open="automatizacion">Ver presentación →</button><a class="link" href="assets/automatizacion.pdf" download>PDF</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="investigacion" class="grid-bg">
+  <div class="wrap research">
+    <div>
+      <span class="eyebrow reveal">Investigación aplicada · Edición 2026</span>
+      <h2 class="reveal">Gestión del mantenimiento asistida por IA<br><span class="grey">sobre la nube de Google.</span></h2>
+      <p class="lead reveal">Informe de investigación que actualiza mi proyecto de grado y lo convierte en una propuesta completa para que pymes gestionen su mantenimiento con servicios de Google e inteligencia artificial supervisada, con costes verificados frente a los GMAO comerciales.</p>
+      <div class="facts reveal">
+        <div><b>0 €</b><span>en licencias en el escenario de partida</span></div>
+        <div><b data-count="3">3</b><span>escenarios de implantación con costes verificados</span></div>
+        <div><b data-count="118">118</b><span>páginas de fundamentos, diseño y manual</span></div>
+      </div>
+      <div class="note reveal">Documento protegido por derechos de autor. Aquí se muestran tres páginas de vista previa; el informe completo, las plantillas y el código se facilitan bajo solicitud.</div>
+      <div class="prior reveal">
+        <span class="eyebrow">Trabajo de origen · 2020</span>
+        <p><b>Diseño de un sistema de gestión de mantenimiento fundamentado en las capacidades tecnológicas de los productos de acceso abierto de Cloud Computing propiedad de Google.</b> Proyecto de grado, Ingeniería de Mantenimiento Industrial, Universidad Simón Bolívar. Aprobado con mención Sobresaliente (enero de 2020).</p>
+      </div>
+      <div class="btns reveal"><a class="btn red" href="#contacto" data-asunto="Información general">Solicitar el informe <span class="arr">→</span></a></div>
+    </div>
+    <div class="pages3 reveal" style="--i:2">
+      <figure data-thesis="0" role="button" tabindex="0" aria-label="Ampliar portada"><img src="assets/tesis-p1.jpg" alt="Portada del informe" loading="lazy"><figcaption>Portada</figcaption></figure>
+      <figure data-thesis="1" role="button" tabindex="0" aria-label="Ampliar arquitectura de referencia"><img src="assets/tesis-p47.jpg" alt="Arquitectura de referencia del sistema" loading="lazy"><figcaption>Arquitectura de referencia</figcaption></figure>
+      <figure data-thesis="2" role="button" tabindex="0" aria-label="Ampliar comparación de costes"><img src="assets/tesis-p57.jpg" alt="Comparación de costes con GMAO comerciales" loading="lazy"><figcaption>Costes frente a GMAO comerciales</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <span class="eyebrow reveal">Experiencia</span>
+    <h2 class="reveal">Trayectoria</h2>
+    <div class="tl" id="tl">
+      <div class="item now reveal">
+        <span class="when">2024 – actualidad · Ato Labs</span>
+        <h3>Consultor de soluciones tecnológicas y director de proyectos</h3>
+        <span class="org">Ato Labs · Galicia y remoto</span>
+        <p>Dos años diseñando e implantando soluciones tecnológicas y de automatización para distintas empresas: diseño de sistemas, arquitectura de datos, cloud y Google Workspace, ciberseguridad y dirección de proyectos.</p>
+        <p>Destacado: consultoría y análisis de viabilidad técnica de un software de gestión multiplataforma (Flutter) para una empresa del sector inmobiliario, con integraciones vía API, indicadores de gestión, escalabilidad SaaS e IA aplicada.</p>
+        <div class="tags"><span class="tag">Arquitectura</span><span class="tag">Google Cloud</span><span class="tag">Workspace</span><span class="tag">Flutter</span><span class="tag">Make · n8n</span><span class="tag">IA</span></div>
+      </div>
+      <div class="item reveal">
+        <span class="when">dic. 2023 – actualidad · Jornada parcial · Remoto</span>
+        <h3>Desarrollador back-end</h3>
+        <span class="org">Kreacia Labs</span>
+        <p>Back-end y web scraping en Python a escala.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Scrapy</span><span class="tag">Beautiful Soup</span><span class="tag">Splash</span><span class="tag">Celery</span><span class="tag">GitLab</span></div>
+      </div>
+      <div class="item reveal">
+        <span class="when">may. 2022 – dic. 2023 · Remoto</span>
+        <h3>Programador full stack</h3>
+        <span class="org">ProOil de México</span>
+        <p>Aplicación multiplataforma (Windows, Android e iOS) para la gestión operativa de la empresa.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">JavaScript</span><span class="tag">BI</span></div>
+      </div>
+      <div class="item reveal">
+        <span class="when">dic. 2020 – sept. 2021 · Barcelona</span>
+        <h3>Programador full stack</h3>
+        <span class="org">MigraCode Barcelona</span>
+        <p>Web de SOS Racisme Barcelona.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">SQL</span></div>
+      </div>
+    </div>
+    <div class="other reveal">
+      <div><b>Consejo ejecutivo</b><span>Federación Venezolana de Deportes Electrónicos · 2018 – actualidad</span></div>
+      <div><b>Emprendedor independiente</b><span>CrowdFlower Inc. · 2016 – 2019</span></div>
+      <div><b>Asesor de proyectos de mantenimiento</b><span>Club Camurí Grande · 2015 – 2017</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="formacion" class="light">
+  <div class="wrap">
+    <span class="eyebrow reveal">Formación</span>
+    <h2 class="reveal">Formación y certificaciones</h2>
+    <div class="edu">
+      <div class="reveal">
+        <h3>Formación</h3>
+        <ul>
+          <li class="hl"><div><b><a href="https://cntg.xunta.gal/gl/actividade-realizada/curso/12808" target="_blank" rel="noopener">Google Cloud DevOps Engineer · 1.ª edición ↗</a><span class="new">NUEVO</span></b><span>CNTG · Centro de Novas Tecnoloxías de Galicia</span></div><em>2026</em></li>
+          <li><div><b>Ingeniería de Mantenimiento Industrial</b><span>Universidad Simón Bolívar · Presidente de la AIM</span></div><em>2013 – 2019</em></li>
+          <li><div><b>PCAP – Certified Associate in Python Programming</b><span>CNTG / CAS Training</span></div><em>2024</em></li>
+          <li><div><b>Full Stack Developer</b><span>MigraCode Barcelona</span></div><em>2020 – 2021</em></li>
+        </ul>
+      </div>
+      <div class="reveal" style="--i:1">
+        <h3>Certificaciones</h3>
+        <ul>
+          <li><div><b>Arquitectura Big Data</b><span>SEPE</span></div><em>2024</em></li>
+          <li><div><b>IA Aplicada a la Empresa</b><span>SEPE</span></div><em>2023</em></li>
+          <li><div><b>Base de Datos Avanzadas</b><span>SEPE</span></div><em>2023</em></li>
+          <li><div><b>Big Data y Business Intelligence · Big Data y Transformación Digital</b><span>SEPE</span></div><em>2023</em></li>
+          <li><div><b>Python Total · Análisis de Datos con Excel</b><span>Udemy · SEPE</span></div><em>2023</em></li>
+          <li><div><b>Fundamentos de la codificación I y II</b><span>Google</span></div><em>2021</em></li>
+        </ul>
+      </div>
+    </div>
+    <div class="chips reveal">
+      <span class="tag">Python</span><span class="tag">C++</span><span class="tag">Google Cloud</span><span class="tag">Google Workspace</span><span class="tag">Apps Script</span><span class="tag">Firebase</span><span class="tag">Docker</span><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Django</span><span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">Make</span><span class="tag">n8n</span><span class="tag">Scrapy</span><span class="tag">Celery</span><span class="tag">Big Data</span><span class="tag">BI</span><span class="tag">Git</span><span class="tag">OWASP</span>
+    </div>
+    <p class="muted reveal" style="margin-top:20px;font-size:14px">Idiomas: español (nativo) · inglés (básico)</p>
+  </div>
+</section>
+
+<section id="academy" class="grid-bg">
+  <div class="wrap">
+    <span class="eyebrow reveal">Ato Labs Academy · Próximamente</span>
+    <h2 class="reveal">Cursos en preparación<br><span class="grey">para profesionales y empresas.</span></h2>
+    <p class="lead reveal">Formación práctica basada en proyectos reales. Escríbeme con el asunto «Cursos de Ato Labs Academy» y te aviso cuando abran las plazas.</p>
+    <div class="academy">
+      <div class="course reveal" style="--i:0"><span class="soon">PRÓXIMAMENTE</span><span class="eyebrow">Curso 01</span><h3>Mantenimiento asistido por IA con Google</h3><p>Monta un GMAO para pymes con Hojas de cálculo, Apps Script y un asistente de IA supervisado.</p></div>
+      <div class="course reveal" style="--i:1"><span class="soon">PRÓXIMAMENTE</span><span class="eyebrow">Curso 02</span><h3>Automatización con IA para pymes</h3><p>Make, n8n y Google para eliminar tareas repetitivas: correo, WhatsApp, facturas y datos.</p></div>
+      <div class="course reveal" style="--i:2"><span class="soon">PRÓXIMAMENTE</span><span class="eyebrow">Curso 03</span><h3>Python y datos aplicados a la empresa</h3><p>De la hoja de cálculo al script: extracción, limpieza y cuadros de mando.</p></div>
+    </div>
+    <div class="btns reveal">
+      <a class="btn red" href="#contacto" data-asunto="Cursos de Ato Labs Academy">Avísame cuando abran <span class="arr">→</span></a>
+      <a class="btn" href="https://atolabsofficial.com/academy/" target="_blank" rel="noopener">Ato Labs Academy ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contacto">
+  <div class="wrap">
+    <div class="contact">
+      <div class="reveal">
+        <span class="eyebrow" style="color:#fff">Contacto</span>
+        <h2>¿Tienes un proyecto o un puesto en mente?</h2>
+        <p>Cuéntamelo: una solución para tu empresa, una auditoría de seguridad o un puesto de back-end, full stack o arquitectura. Escríbeme con el formulario y te respondo por correo.</p>
+        <div class="btns">
+          <a class="btn" href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/DARKATOV" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <form id="contact-form" class="form reveal" style="--i:1" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="e5cb037a-7aba-432f-a3cd-1da53193a9af">
+        <input type="hidden" name="from_name" value="atoperez.dev">
+        <input type="hidden" name="subject" value="Nuevo mensaje desde atoperez.dev">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="row">
+          <label>Nombre<input name="name" required maxlength="80" autocomplete="name"></label>
+          <label>Correo electrónico<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        </div>
+        <label>Asunto
+          <select name="asunto" id="f-asunto" required>
+            <option value="" disabled selected>Elige un asunto</option>
+            <option>Solicitud de presupuesto</option>
+            <option>Estimación de un proyecto</option>
+            <option>Nuevo proyecto o desarrollo a medida</option>
+            <option>Auditoría de ciberseguridad</option>
+            <option>Automatización e IA</option>
+            <option>Propuesta de colaboración</option>
+            <option>Oferta de empleo</option>
+            <option>Cursos de Ato Labs Academy</option>
+            <option>Información general</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </label>
+        <label id="f-otro-wrap" hidden>¿Cuál?<input name="asunto_otro" id="f-otro" maxlength="100"></label>
+        <label>Mensaje<textarea name="message" required minlength="20" maxlength="4000" rows="6"></textarea></label>
+        <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
+        <label class="check"><input type="checkbox" name="privacidad" required> Acepto que mis datos se usen solo para responder a este mensaje.</label>
+        <button class="btn white" type="submit">Enviar mensaje <span class="arr">→</span></button>
+        <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <img src="assets/logo-atolabs.png" alt="Ato Labs" width="72" height="72" loading="lazy">
+      <p>Convergencia digital: soluciones tecnológicas, automatización y formación para profesionales y empresas.</p>
+    </div>
+    <div class="big" aria-hidden="true">ATO LABS</div>
+    <div class="foot-bottom">
+      <span>© 2026 Antonio Leonardo Pérez Pereira · atoperez.dev</span>
+      <span><a href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/DARKATOV" target="_blank" rel="noopener">GitHub</a> · <a href="https://atolabsofficial.com/" target="_blank" rel="noopener">Ato Labs</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Volver arriba">↑</button>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Visor de presentación" aria-hidden="true">
+  <header><b id="vTitle">Presentación<span class="count" id="vCount"></span></b><div style="display:flex;gap:18px;align-items:center"><a class="link" id="vPdf" href="assets/ciberseguridad.pdf" download>Descargar PDF</a><button class="x" id="vClose" aria-label="Cerrar">×</button></div></header>
+  <div class="stage" id="vStage"><button class="nav prev" id="vPrev" aria-label="Anterior">←</button><img id="vImg" alt=""><button class="nav next" id="vNext" aria-label="Siguiente">→</button></div>
+  <div class="strip" id="vStrip"></div>
+</div>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+  /* scroll: progress, nav, back-to-top, timeline */
+  const root = document.documentElement, nav = $('#nav'), totop = $('#totop'), tl = $('#tl');
+  let ticking = false;
+  function onScroll(){
+    const max = root.scrollHeight - innerHeight, y = scrollY;
+    root.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+    nav.classList.toggle('scrolled', y > 20);
+    totop.classList.toggle('show', y > innerHeight * .8);
+    const r = tl.getBoundingClientRect();
+    const t = Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height));
+    tl.style.setProperty('--tp', t.toFixed(3));
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  addEventListener('resize', onScroll); onScroll();
+  totop.onclick = () => scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  $$('.reveal').forEach(el => io.observe(el));
+
+  /* count-up */
+  function countUp(el){
+    const end = +el.dataset.count; if(reduce || document.hidden){ el.textContent = end; return; }
+    const t0 = performance.now(), dur = 1400 + Math.min(end, 120) * 4;
+    (function step(t){ const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(end * e); if(k < 1) requestAnimationFrame(step); })(t0);
+  }
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ setTimeout(() => countUp(e.target), e.target.closest('.hero') ? 900 : 0); cio.unobserve(e.target); }
+  }), {threshold:.6});
+  $$('[data-count]').forEach(el => { if(!reduce) el.textContent = '0'; cio.observe(el); });
+
+  /* scrollspy */
+  const links = $$('nav ul a');
+  const sio = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), {rootMargin:'-45% 0px -50% 0px'});
+  $$('section[id]').forEach(s => sio.observe(s));
+
+  /* hero spotlight */
+  const hero = $('#heroMain');
+  if(!reduce && matchMedia('(pointer:fine)').matches){
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  }
+
+  /* rotating word */
+  const words = $$('#rot b'); let wi = 0;
+  if(!reduce && words.length > 1){
+    setInterval(() => {
+      const cur = words[wi]; wi = (wi + 1) % words.length; const nxt = words[wi];
+      cur.classList.remove('on'); cur.classList.add('out');
+      nxt.classList.remove('out'); nxt.classList.add('on');
+      setTimeout(() => cur.classList.remove('out'), 600);
+    }, 2400);
+  }
+
+  /* mobile menu */
+  const mm = $('#mmenu'), mb = $('#menuBtn');
+  function menu(open){ mm.classList.toggle('open', open); mm.setAttribute('aria-hidden', !open);
+    mb.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; }
+  mb.onclick = () => menu(true); $('#menuClose').onclick = () => menu(false);
+  $$('#mmenu a').forEach(a => a.addEventListener('click', () => menu(false)));
+
+  /* viewer */
+  const decks = {
+    ciberseguridad:{n:12, t:'Ciberseguridad para empresas'},
+    aplicaciones:{n:13, t:'Aplicaciones a medida'},
+    web:{n:13, t:'Webs y presencia digital'},
+    automatizacion:{n:13, t:'Automatización e IA'},
+    tesis:{t:'Informe de investigación · vista previa', list:['assets/tesis-p1.jpg','assets/tesis-p47.jpg','assets/tesis-p57.jpg']}
+  };
+  const v = $('#viewer'), img = $('#vImg'), strip = $('#vStrip'), title = $('#vTitle'), pdf = $('#vPdf');
+  let pages = [], i = 0, cur, lastFocus;
+  function show(k){
+    i = (k + pages.length) % pages.length; img.classList.add('loading');
+    img.onload = () => img.classList.remove('loading'); img.src = pages[i]; img.alt = cur.t + ', página ' + (i + 1);
+    title.firstChild.nodeValue = cur.t; $('#vCount').textContent = ' · ' + (i + 1) + ' / ' + pages.length;
+    [...strip.children].forEach((t, j) => t.classList.toggle('on', j === i));
+    strip.children[i] && strip.children[i].scrollIntoView({block:'nearest', inline:'center'});
+    if(pages[i + 1]) (new Image()).src = pages[i + 1];
+  }
+  function open(key, start){
+    cur = decks[key]; lastFocus = document.activeElement;
+    pages = cur.list || Array.from({length:cur.n}, (_, j) => `assets/${key}/${String(j + 1).padStart(2, '0')}.jpg`);
+    pdf.style.display = cur.list ? 'none' : ''; if(!cur.list) pdf.href = `assets/${key}.pdf`;
+    strip.innerHTML = ''; pages.forEach((p, j) => { const t = new Image(); t.src = p; t.alt = ''; t.loading = 'lazy'; t.onclick = () => show(j); strip.appendChild(t); });
+    v.classList.add('open'); v.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+    show(start || 0); $('#vClose').focus();
+  }
+  function close(){ v.classList.remove('open'); v.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
+  const act = (el, fn) => { el.addEventListener('click', fn); el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fn(); } }); };
+  $$('[data-open]').forEach(b => b.onclick = () => open(b.dataset.open));
+  $$('[data-deck]').forEach(b => act(b, () => open(b.dataset.deck)));
+  $$('[data-thesis]').forEach(f => act(f, () => open('tesis', +f.dataset.thesis)));
+  $('#vPrev').onclick = () => show(i - 1); $('#vNext').onclick = () => show(i + 1); $('#vClose').onclick = close;
+  $('#vStage').addEventListener('click', e => { if(e.target.id === 'vStage') close(); });
+  let tx = null;
+  $('#vStage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+  $('#vStage').addEventListener('touchend', e => { if(tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); tx = null; });
+  addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ if(v.classList.contains('open')) close(); else if(mm.classList.contains('open')) menu(false); }
+    if(!v.classList.contains('open')) return;
+    if(e.key === 'ArrowLeft') show(i - 1); if(e.key === 'ArrowRight') show(i + 1);
+  });
+
+  /* contact form */
+  const form = $('#contact-form'), asunto = $('#f-asunto'), otroWrap = $('#f-otro-wrap'), otro = $('#f-otro'),
+        status = $('#f-status'), btn = form.querySelector('button[type=submit]');
+  function setOtro(on){ otroWrap.hidden = !on; otro.required = on; }
+  asunto.addEventListener('change', () => { setOtro(asunto.value === 'Otro'); if(asunto.value === 'Otro') otro.focus(); });
+  $$('[data-asunto]').forEach(a => a.addEventListener('click', () => { asunto.value = a.dataset.asunto; setOtro(false); }));
+  function say(msg, cls){ status.textContent = msg; status.className = 'form-status ' + (cls || ''); }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+    const bad = [...form.querySelectorAll('input,select,textarea')].filter(el => !el.checkValidity());
+    if(bad.length){ bad.forEach(el => el.classList.add('invalid')); bad[0].focus(); return say('Revisa los campos marcados.', 'err'); }
+    const data = new FormData(form);
+    if(!data.get('h-captcha-response')) return say('Completa el captcha para enviar.', 'err');
+    const tema = data.get('asunto') === 'Otro' ? 'Otro: ' + data.get('asunto_otro').trim() : data.get('asunto');
+    data.set('subject', 'atoperez.dev · ' + tema);
+    btn.disabled = true; say('Enviando…');
+    try{
+      const r = await fetch(form.action, {method:'POST', body:data, headers:{Accept:'application/json'}});
+      const j = await r.json().catch(() => ({}));
+      if(r.ok && j.success){ form.reset(); setOtro(false); say('¡Gracias! Mensaje enviado. Te responderé pronto.', 'ok'); }
+      else say(j.message || 'No se pudo enviar. Inténtalo de nuevo en unos minutos.', 'err');
+    }catch(_){ say('No se pudo enviar. Comprueba tu conexión e inténtalo de nuevo.', 'err'); }
+    finally{ btn.disabled = false; if(window.hcaptcha) try{ hcaptcha.reset(); }catch(_){} }
+  });
+})();
+</script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
+</body>
+</html>
