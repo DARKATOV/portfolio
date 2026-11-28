@@ -241,12 +241,24 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 .tabpanel[hidden]{display:none}
 .ptitle{font-size:clamp(24px,3.2vw,36px);font-weight:800;margin:14px 0 12px}
 .ptitle .grey{color:var(--muted)}
-.crypto{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:center}
+.crypto{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:center}
+.medal-wrap{position:relative;width:240px;height:240px;display:grid;place-items:center}
+.dag{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+.medal-wrap .medal{width:132px;height:132px;box-shadow:0 0 0 8px rgba(215,20,31,.15),0 24px 50px rgba(0,0,0,.5)}
+.medal-wrap .medal b{font-size:44px}
+.medal-wrap .medal span{font-size:10px}
+.dag .edges path{fill:none;stroke:var(--red);stroke-width:1.5;stroke-dasharray:6 6;animation:dash 6s linear infinite}
+.dag .nodes circle{fill:var(--ink);stroke:#fff;stroke-width:1.5}
+@keyframes dash{to{stroke-dashoffset:-120}}
+.ticks{list-style:none;display:grid;gap:10px;margin:20px 0 4px;max-width:720px}
+.ticks li{position:relative;padding-left:26px;color:#c9c9cf;font-size:15px}
+.ticks li::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border:2px solid var(--red);transform:rotate(45deg)}
+.ticks b{color:#fff}
 .medal{width:200px;height:200px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 30%,#ff3b45,var(--red) 45%,var(--red-2));box-shadow:0 0 0 10px rgba(215,20,31,.15),0 0 0 22px rgba(215,20,31,.07),0 30px 60px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite}
 .medal b{font:900 64px/1 var(--display)}
 .medal span{font:700 12px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;margin-top:6px}
 @keyframes float{50%{transform:translateY(-10px)}}
-@media (max-width:760px){.crypto{grid-template-columns:1fr;justify-items:start;gap:28px}.medal{width:150px;height:150px}.medal b{font-size:48px}}
+@media (max-width:760px){.crypto{grid-template-columns:1fr;justify-items:start;gap:28px}.medal-wrap{width:190px;height:190px}.medal{width:140px;height:140px}.medal b{font-size:46px}}
 
 /* ---------- timeline ---------- */
 .tl{position:relative;margin-top:48px;border-left:2px solid var(--ink-3);padding-left:30px;display:grid;gap:44px}
@@ -468,13 +480,14 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     <div class="route" id="route">
       <article class="stage reveal"><span class="step">01</span><span class="yr">2013 – 2019 · UNIVERSIDAD</span><h3>Primeros pasos: C++ y la web</h3><p>Programación en C++ y fundamentos de algoritmos durante la carrera de Ingeniería en la Universidad Simón Bolívar. Primeras páginas web y tecnología aplicada al mantenimiento.</p><div class="kinds"><span class="kind k-form">Formación</span></div></article>
       <article class="stage reveal"><span class="step">02</span><span class="yr">2016 – 2019</span><h3>Trabajo independiente en remoto</h3><p>Primeros encargos como independiente (CrowdFlower Inc.) en paralelo a la carrera: trabajo en remoto, por objetivos y con datos.</p><div class="kinds"><span class="kind k-free">Autónomo · freelance</span></div></article>
-      <article class="stage reveal"><span class="step">03</span><span class="yr">2019 – 2020</span><h3>La nube: proyecto de grado</h3><p>Diseño de un sistema de gestión de mantenimiento sobre los productos cloud de Google. Mención Sobresaliente por unanimidad.</p><div class="kinds"><span class="kind k-inv">Investigación</span><span class="kind k-form">Cloud</span></div></article>
-      <article class="stage reveal"><span class="step">04</span><span class="yr">2020 – 2021 · BARCELONA</span><h3>Formación full stack</h3><p>MigraCode Barcelona: JavaScript, React, Node.js y SQL, con un proyecto real para SOS Racisme Barcelona.</p><div class="kinds"><span class="kind k-form">Formación</span></div></article>
-      <article class="stage reveal"><span class="step">05</span><span class="yr">2021 – 2023</span><h3>Bases de datos y datos</h3><p>SQL, MySQL y PostgreSQL. Certificaciones en Bases de Datos Avanzadas, Big Data, Business Intelligence y análisis de datos.</p><div class="kinds"><span class="kind k-cert">Certificación</span></div></article>
-      <article class="stage reveal"><span class="step">06</span><span class="yr">2022 – 2023</span><h3>Multiplataforma con Dart y Flutter</h3><p>App de gestión operativa para Windows, Android e iOS en ProOil de México: un solo código, tres plataformas, antes de la IA generativa.</p><div class="kinds"><span class="kind k-job">Cuenta ajena</span></div></article>
-      <article class="stage reveal"><span class="step">07</span><span class="yr">2023 – ACTUALIDAD</span><h3>Back-end y Python a escala</h3><p>Desarrollo back-end y extracción de datos con Python, Scrapy y Celery en Kreacia Labs. Certificación PCAP en Python.</p><div class="kinds"><span class="kind k-job">Cuenta ajena</span><span class="kind k-cert">Certificación</span></div></article>
-      <article class="stage reveal"><span class="step">08</span><span class="yr">2023 – ACTUALIDAD</span><h3>Llega la IA: actualización constante</h3><p>Desde las primeras versiones públicas de los asistentes, formación continua: IA aplicada a la empresa (250 h) y práctica diaria con los modelos de Anthropic, Google y OpenAI.</p><div class="kinds"><span class="kind k-ai">IA</span><span class="kind k-form">Formación</span></div></article>
-      <article class="stage now reveal"><span class="step">09</span><span class="yr">2024 – ACTUALIDAD · ATO LABS</span><h3>Soluciones para empresas</h3><p>Como autónomo: diseño de sistemas, arquitectura de datos, cloud y Workspace, automatización con IA, ciberseguridad y dirección de proyectos. Google Cloud DevOps Engineer (2026).</p><div class="kinds"><span class="kind k-free">Autónomo · freelance</span><span class="kind k-ai">IA</span><span class="kind k-cert">Cloud DevOps</span></div></article>
+      <article class="stage reveal"><span class="step">03</span><span class="yr">2018 · UNIVERSIDAD</span><h3>Cripto: Byteball, 4.º premio</h3><p>Propuesta en equipo para implantar el Byte (Byteball, tecnología DAG) como moneda local de la universidad frente a la inflación. Cuarto premio.</p><div class="kinds"><span class="kind k-inv">Investigación</span><span class="kind k-form">Cripto · DAG</span></div></article>
+      <article class="stage reveal"><span class="step">04</span><span class="yr">2019 – 2020</span><h3>La nube: proyecto de grado</h3><p>Diseño de un sistema de gestión de mantenimiento sobre los productos cloud de Google. Mención Sobresaliente por unanimidad.</p><div class="kinds"><span class="kind k-inv">Investigación</span><span class="kind k-form">Cloud</span></div></article>
+      <article class="stage reveal"><span class="step">05</span><span class="yr">2020 – 2021 · BARCELONA</span><h3>Formación full stack</h3><p>MigraCode Barcelona: JavaScript, React, Node.js y SQL, con un proyecto real para SOS Racisme Barcelona.</p><div class="kinds"><span class="kind k-form">Formación</span></div></article>
+      <article class="stage reveal"><span class="step">06</span><span class="yr">2021 – 2023</span><h3>Bases de datos y datos</h3><p>SQL, MySQL y PostgreSQL. Certificaciones en Bases de Datos Avanzadas, Big Data, Business Intelligence y análisis de datos.</p><div class="kinds"><span class="kind k-cert">Certificación</span></div></article>
+      <article class="stage reveal"><span class="step">07</span><span class="yr">2022 – 2023</span><h3>Multiplataforma con Dart y Flutter</h3><p>App de gestión operativa para Windows, Android e iOS en ProOil de México: un solo código, tres plataformas, antes de la IA generativa.</p><div class="kinds"><span class="kind k-job">Cuenta ajena</span></div></article>
+      <article class="stage reveal"><span class="step">08</span><span class="yr">2023 – ACTUALIDAD</span><h3>Back-end y Python a escala</h3><p>Desarrollo back-end y extracción de datos con Python, Scrapy y Celery en Kreacia Labs. Certificación PCAP en Python.</p><div class="kinds"><span class="kind k-job">Cuenta ajena</span><span class="kind k-cert">Certificación</span></div></article>
+      <article class="stage reveal"><span class="step">09</span><span class="yr">2023 – ACTUALIDAD</span><h3>Llega la IA: actualización constante</h3><p>Desde las primeras versiones públicas de los asistentes, formación continua: IA aplicada a la empresa (250 h) y práctica diaria con los modelos de Anthropic, Google y OpenAI.</p><div class="kinds"><span class="kind k-ai">IA</span><span class="kind k-form">Formación</span></div></article>
+      <article class="stage now reveal"><span class="step">10</span><span class="yr">2024 – ACTUALIDAD · ATO LABS</span><h3>Soluciones para empresas</h3><p>Como autónomo: diseño de sistemas, arquitectura de datos, cloud y Workspace, automatización con IA, ciberseguridad y dirección de proyectos. Google Cloud DevOps Engineer (2026).</p><div class="kinds"><span class="kind k-free">Autónomo · freelance</span><span class="kind k-ai">IA</span><span class="kind k-cert">Cloud DevOps</span></div></article>
     </div>
   </div>
 </section>
@@ -529,11 +542,11 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   <div class="wrap">
     <span class="eyebrow reveal">Investigación</span>
     <h2 class="reveal">Investigación aplicada<br><span class="grey">desde la universidad.</span></h2>
-    <p class="lead reveal">Una línea de trabajo que empezó en mi proyecto de grado de 2020 y sigue viva: tecnología accesible para gestionar el mantenimiento, ahora con IA. Y, en paralelo, proyectos en el mundo cripto.</p>
+    <p class="lead reveal">Una línea de trabajo que empezó en mi proyecto de grado de 2020 y sigue viva: tecnología accesible para gestionar el mantenimiento, ahora con IA. Y, antes aún, la tecnología cripto: el Byte de Byteball como moneda local universitaria.</p>
     <div class="tabs reveal" role="tablist" aria-label="Trabajos de investigación">
       <button class="tab" role="tab" id="tab-2026" aria-controls="tp-2026" aria-selected="true">2026 · Edición actualizada</button>
       <button class="tab" role="tab" id="tab-2020" aria-controls="tp-2020" aria-selected="false" tabindex="-1">2020 · Proyecto de grado</button>
-      <button class="tab" role="tab" id="tab-cripto" aria-controls="tp-cripto" aria-selected="false" tabindex="-1">Cripto · 4.º puesto</button>
+      <button class="tab" role="tab" id="tab-cripto" aria-controls="tp-cripto" aria-selected="false" tabindex="-1">2018 · Byteball · 4.º premio</button>
     </div>
 
     <div class="tabpanel" id="tp-2026" role="tabpanel" aria-labelledby="tab-2026">
@@ -587,12 +600,26 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
 
     <div class="tabpanel" id="tp-cripto" role="tabpanel" aria-labelledby="tab-cripto" hidden>
       <div class="crypto">
-        <div class="medal" aria-hidden="true"><b>4.º</b><span>puesto</span></div>
+        <div class="medal-wrap" aria-hidden="true">
+          <svg class="dag" viewBox="0 0 220 220"><g class="edges"><path d="M30 60 L80 40 M30 60 L80 100 M80 40 L130 70 M80 100 L130 70 M80 100 L130 140 M130 70 L180 50 M130 70 L180 120 M130 140 L180 120 M130 140 L180 180 M30 160 L80 100 M30 160 L130 140"/></g><g class="nodes"><circle cx="30" cy="60" r="5"/><circle cx="30" cy="160" r="5"/><circle cx="80" cy="40" r="5"/><circle cx="80" cy="100" r="5"/><circle cx="130" cy="70" r="5"/><circle cx="130" cy="140" r="5"/><circle cx="180" cy="50" r="5"/><circle cx="180" cy="120" r="5"/><circle cx="180" cy="180" r="5"/></g></svg>
+          <div class="medal"><b>4.º</b><span>premio</span></div>
+        </div>
         <div>
-          <span class="eyebrow">Proyecto cripto · Béisbol</span>
-          <h3 class="ptitle">Proyecto cripto de béisbol<br><span class="grey">4.º puesto en «Novedades del mundo cripto».</span></h3>
-          <p class="lead">Proyecto que une el béisbol con la tecnología cripto, reconocido con el cuarto puesto en «Novedades del mundo cripto».</p>
-          <div class="note">Ficha técnica, tecnologías y documentación del proyecto: en preparación.</div>
+          <span class="eyebrow">Byteball Project · Team 36 · junio de 2018</span>
+          <h3 class="ptitle">El Byte como moneda local<br><span class="grey">de la Universidad Simón Bolívar.</span></h3>
+          <p class="lead">Propuesta para implantar el Byte, la criptomoneda de la plataforma Byteball, como moneda local complementaria en la sede del Litoral de la USB: un modelo económico autónomo para proteger el poder adquisitivo de estudiantes, profesores y trabajadores frente a la inflación. Ganadora del 4.º premio en «Novedades del mundo cripto».</p>
+          <ul class="ticks">
+            <li><b>Tecnología DAG</b> (grafo acíclico dirigido) en lugar de una cadena de bloques lineal, para pagos rápidos y de bajo coste.</li>
+            <li><b>Pagos y cobros en bytes</b> para el comercio local dentro del campus.</li>
+            <li><b>Casa de cambio universitaria</b> entre la moneda nacional y la moneda local, para evitar el mercado informal.</li>
+            <li><b>Estudio de la comunidad</b> sobre criptomonedas, análisis de viabilidad y bases legales nacionales e internacionales.</li>
+          </ul>
+          <div class="facts">
+            <div><b>4.º</b><span>premio del concurso</span></div>
+            <div><b>58</b><span>páginas de propuesta, método y viabilidad</span></div>
+            <div><b>3</b><span>autores en el equipo 36</span></div>
+          </div>
+          <div class="btns"><a class="btn" href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">Documento completo en LinkedIn ↗</a></div>
         </div>
       </div>
     </div>
