@@ -118,7 +118,7 @@ async function handleChat(request, env, cors) {
     if (!p || !m) return invalid("Modelo no disponible.", cors);
     targets = [{ provider: p, model: m }];
   } else {
-    targets = compareTargets(providers, Math.max(1, intVar(env, "COMPARE_MAX", 12)));
+    targets = compareTargets(providers, Math.max(1, intVar(env, "COMPARE_MAX", 12)), env);
   }
 
   // 3. Captcha verificado en el servidor ANTES de consumir cuota.

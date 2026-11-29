@@ -19,8 +19,16 @@ ALLOWED_ORIGINS = "https://atoperez.dev,https://darkatov.github.io,http://localh
 MESSAGES_PER_VISITOR = "3"
 # Tope global de llamadas a proveedores por día (UTC). Al superarlo, la API responde 503 "budget".
 DAILY_CALL_CAP = "200"
-# Máximo de modelos consultados en el modo «comparar».
+# «Comparar» consulta el MEJOR modelo de cada compañía (uno por proveedor), como mucho COMPARE_MAX.
+# Mejor = <PROVEEDOR>_BEST si está en la lista; si no, el primero que no sea ligero (mini, flash, lite…).
 COMPARE_MAX = "12"
+# Opcionales (vacías = automático): ANTHROPIC_BEST, GOOGLE_BEST, OPENAI_BEST, XAI_BEST, MOONSHOT_BEST, ZAI_BEST
+ANTHROPIC_BEST = ""
+GOOGLE_BEST = ""
+OPENAI_BEST = ""
+XAI_BEST = ""
+MOONSHOT_BEST = ""
+ZAI_BEST = ""
 # Máximo de modelos que se ofrecen por proveedor.
 MAX_MODELS_PER_PROVIDER = "6"
 # Longitud máxima del mensaje (caracteres).
