@@ -20,7 +20,7 @@ KEY_PATTERNS = [
     re.compile(r"sk-ant-[A-Za-z0-9_\-]{10,}"),
     re.compile(r"sk-(?:proj-)?[A-Za-z0-9_\-]{20,}"),
     re.compile(r"AIza[0-9A-Za-z_\-]{30,}"),
-    re.compile(r"0x4AAAA[0-9A-Za-z_\-]{10,}"),  # Turnstile *secret* keys
+    re.compile(r"0x4AAAA[0-9A-Za-z_\-]{24,}"),  # Turnstile *secret* keys (public site keys are shorter)
 ]
 
 

@@ -56,7 +56,7 @@ export function filterGoogleModels(raw, env) {
 }
 
 const OPENAI_INCLUDE = /^(gpt-|o\d|chatgpt-)/;
-const OPENAI_EXCLUDE = /audio|realtime|tts|transcribe|image|search|embedding|instruct|moderation|codex|computer/;
+const OPENAI_EXCLUDE = /audio|realtime|live|healthcare|tts|transcribe|image|search|embedding|instruct|moderation|codex|computer/;
 const OPENAI_SNAPSHOT = /-\d{4}-\d{2}-\d{2}$/;
 // Modelos "-pro" (o1-pro, o3-pro, gpt-5-pro…): solo Responses API y muy caros.
 const OPENAI_PRO = /-pro(-|$)/;
@@ -105,8 +105,13 @@ async function buildModelList(env) {
   for (const s of settled) {
     if (s.status === "fulfilled" && s.value.models.length) {
       providers.push({ id: s.value.p.id, name: s.value.p.name, models: s.value.models });
-    } else if (s.status === "rejected") {
-      partial = true; // el proveedor se omite; no se registra el detalle (podría incluir datos internos)
+    } else if (s.status === "fulfilled") {
+      console.warn(`models: ${s.value.p.id} returned 0 models after filtering`);
+    } else {
+      partial = true; // el proveedor se omite; solo se registra tipo y estado HTTP, nunca el cuerpo
+      const e = s.reason || {};
+      const detail = e.error?.error?.message ? ` – ${String(e.error.error.message).slice(0, 160)}` : "";
+      console.warn(`models: provider failed: ${e.name || "Error"} ${e.status || ""}${detail}`);
     }
   }
   return { providers, partial };
