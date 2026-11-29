@@ -1,6 +1,7 @@
 # atoperez.dev
 
-> Traspaso del proyecto (estado, arquitectura, reglas y pendientes): [HANDOFF.md](HANDOFF.md)
+> Traspaso del proyecto (estado, arquitectura, reglas y pendientes): [HANDOFF.md](HANDOFF.md)  
+> Guía para sesiones de Claude Code: [CLAUDE.md](CLAUDE.md)
 
 Web personal de Antonio Leonardo (Ato) Pérez Pereira, con el estilo de [Ato Labs](https://atolabsofficial.com/).
 

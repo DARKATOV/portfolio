@@ -2,6 +2,7 @@
 
 Documento de traspaso para cualquier persona o asistente de IA que continúe este proyecto.
 Léelo entero antes de tocar nada. Estado a **29 de noviembre de 2026**.
+Las sesiones de Claude Code tienen además un resumen operativo en [CLAUDE.md](CLAUDE.md).
 
 ---
 
@@ -91,7 +92,8 @@ docs/superpowers/  Especificaciones y plan de diseño.
    Turnstile sí puede estar en `ai-lab.config.js`.
 6. **Código limpio:** HTML/CSS/JS sin dependencias en la web; sin `innerHTML` con texto externo;
    respetar `prefers-reduced-motion`; probar a 375 px sin desbordes.
-7. **Commits:** mensajes en inglés, cuerpo descriptivo, trailer de coautoría si aplica.
+7. **Commits:** mensajes en inglés, cuerpo descriptivo, firmados como trabajo del propietario
+   (cuenta DARKATOV), **sin** trailers `Co-Authored-By`, enlaces de sesión ni pies «Generated with…».
 
 ## 6. Historial
 
