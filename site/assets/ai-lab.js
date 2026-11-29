@@ -443,7 +443,11 @@
           provider: t.p.id, providerName: t.p.name, model: t.m.id, modelName: t.m.name,
           ok: true, text: mockAnswer(t.p, t.m, body.message, i), ms: ms,
           usage: { input: 60 + Math.round(body.message.length / 4), output: 120 + Math.round(Math.random() * 180) }
-        }));
+        })).then(r => {
+          const usd = (r.usage.input * 2 + r.usage.output * 10) / 1e6;
+          r.cost = { usd: usd, eur: usd * 0.87 };
+          return r;
+        });
       }));
       return { status: 200, data: { remaining: Math.max(0, limit - used - 1), results: results } };
     }
@@ -531,8 +535,15 @@
         text: str(r.text, 40000),
         error: str(r.error, 300),
         ms: num(r.ms, NaN),
-        usage: parseUsage(r.usage)
+        usage: parseUsage(r.usage),
+        cost: parseCost(r.cost)
       }));
+    }
+    function parseCost(c) {
+      if (!c || typeof c !== 'object') return null;
+      const usd = num(c.usd, NaN);
+      const eur = num(c.eur, NaN);
+      return isFinite(usd) && isFinite(eur) && usd >= 0 && eur >= 0 ? { usd: usd, eur: eur } : null;
     }
     function parseUsage(u) {
       if (!u || typeof u !== 'object') return null;
@@ -546,6 +557,15 @@
     }
     function fmtInt(n) {
       try { return n.toLocaleString('es-ES'); } catch (_) { return String(n); }
+    }
+    function fmtMoney(v, cur) {
+      const opts = { style: 'currency', currency: cur };
+      if (v > 0 && v < 0.01) { opts.maximumSignificantDigits = 2; } else { opts.minimumFractionDigits = 2; opts.maximumFractionDigits = 4; }
+      try { return v.toLocaleString('es-ES', opts); } catch (_) { return v.toFixed(4) + (cur === 'EUR' ? ' €' : ' $'); }
+    }
+    function costText(c) {
+      if (c.usd === 0) return 'Gratis';
+      return '≈ ' + fmtMoney(c.eur, 'EUR') + ' · ' + fmtMoney(c.usd, 'USD');
     }
     function tokensText(u) {
       return fmtInt(u.input + u.output) + ' tokens';
@@ -576,6 +596,13 @@
         k.appendChild(document.createTextNode(tokensText(r.usage)));
         k.appendChild(el('small', null, fmtInt(r.usage.input) + ' entrada · ' + fmtInt(r.usage.output) + ' salida'));
         meta.appendChild(k);
+      }
+      if (r.cost) {
+        const m = el('span', 'ail-cost');
+        m.title = 'Coste aproximado según las tarifas públicas del proveedor';
+        m.appendChild(el('span', 'ail-sr', 'Coste aproximado: '));
+        m.appendChild(document.createTextNode(costText(r.cost)));
+        meta.appendChild(m);
       }
       if (meta.firstChild) head.appendChild(meta);
       c.appendChild(head);
