@@ -1,7 +1,7 @@
 # HANDOFF · atoperez.dev
 
 Documento de traspaso para cualquier persona o asistente de IA que continúe este proyecto.
-Léelo entero antes de tocar nada. Estado a **29 de noviembre de 2026**.
+Léelo entero antes de tocar nada. Estado a **29 de noviembre de 2026** (6 proveedores de IA activos).
 
 ---
 
@@ -66,9 +66,9 @@ docs/superpowers/  Especificaciones y plan de diseño.
 | Anthropic · Claude | `ANTHROPIC_API_KEY` | ✅ Activo (clave de **workspace** Default; una clave de usuario/organización da 400) |
 | Google · Gemini | `GEMINI_API_KEY` | ✅ Activo |
 | OpenAI · ChatGPT | `OPENAI_API_KEY` | ✅ Activo (permisos: List models=Read, Model capabilities=Write) |
-| xAI · Grok | `XAI_API_KEY` | ⏳ Código listo, falta la clave |
-| Moonshot · Kimi | `MOONSHOT_API_KEY` | ⏳ Código listo, falta la clave |
-| Z.ai · GLM | `ZAI_API_KEY` | ⏳ Código listo, falta la clave (glm-4.5-flash gratis) |
+| xAI · Grok | `XAI_API_KEY` | ✅ Activo (6 modelos grok-4.x) |
+| Moonshot · Kimi | `MOONSHOT_API_KEY` | ✅ Activo (kimi-k3.1-pro, kimi-k3) |
+| Z.ai · GLM | `ZAI_API_KEY` | ✅ Clave activa; muestra `glm-4.5-flash` (respaldo de `ZAI_MODELS`). La guía actual de Z.ai usa `glm-5.3`: si la respuesta falla, cambiar `ZAI_MODELS` en `wrangler.toml` |
 
 - **Otros secretos del Worker:** `TURNSTILE_SECRET`, `IP_SALT`. Se gestionan con
   `npx wrangler secret put NOMBRE` (la clave se pega cuando la pide; **nunca** en el chat ni en el repo).
@@ -106,7 +106,9 @@ Milestone: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfol
 
 ## 7. Pendiente / ideas
 
-- Guardar las claves de **Z.ai** (gratis), **Kimi** y **Grok** con `wrangler secret put` y refrescar la caché.
+- **Probar en producción** «Preguntar a todos los modelos» con los 6 proveedores (requiere resolver el captcha en la web).
+- **Z.ai:** confirmar en su consola el id del modelo (gratuito si existe) y ajustar `ZAI_MODELS` (rama `chore/zai-models`). No usar la clave del «GLM Coding Plan» (otro endpoint).
+- Consolas: Z.ai https://z.ai/manage-apikey/apikey-list · Kimi https://platform.moonshot.ai · Grok https://console.x.ai.
 - Poner **límites de gasto** en las consolas de Anthropic y OpenAI.
 - Mejoras de seguridad aplazadas (aceptables para una demo de 3 mensajes): contadores atómicos con
   Durable Objects y límite de tasa en `/api/models`.
