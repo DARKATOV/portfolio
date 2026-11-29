@@ -188,7 +188,7 @@
         ? (compare ? 'Comparando…' : 'Enviando…')
         : (compare ? 'Comparar respuestas' : 'Enviar');
       els.hint.textContent = compare
-        ? 'Responden todos los modelos a la vez y verás las respuestas en un carrusel. Cuenta como un solo mensaje.'
+        ? 'Responde a la vez el mejor modelo de cada compañía (uno por proveedor) y verás las respuestas en un carrusel. Cuenta como un solo mensaje.'
         : 'Responde el modelo que elijas en los selectores.';
       els.captcha.hidden = !open || !needsToken();
       renderQuota();
@@ -407,7 +407,7 @@
         '',
         '- Las claves de API viven solo en el servidor.',
         '- Cada envío se valida con captcha y cuenta para tu límite diario.',
-        '- Al comparar, todos los modelos responden a la vez.',
+        '- Al comparar, responde a la vez el mejor modelo de cada compañía.',
         '',
         '```js',
         'await fetch(endpoint + "/api/chat", { method: "POST", body });',
@@ -426,7 +426,7 @@
       }
       let targets = [];
       if (body.mode === 'compare') {
-        MOCK.providers.forEach(p => p.models.forEach(m => targets.push({ p: p, m: m })));
+        MOCK.providers.forEach(p => targets.push({ p: p, m: p.models[0] }));
       } else {
         const p = MOCK.providers.find(x => x.id === body.provider);
         const m = p && p.models.find(x => x.id === body.model);
@@ -599,7 +599,7 @@
       const wrap = el('div', 'ail-car');
       wrap.setAttribute('role', 'region');
       wrap.setAttribute('aria-roledescription', 'carrusel');
-      wrap.setAttribute('aria-label', 'Respuestas de ' + plural(n, 'modelo', 'modelos'));
+      wrap.setAttribute('aria-label', 'Respuestas del mejor modelo de ' + plural(n, 'compañía', 'compañías'));
 
       const bar = el('div', 'ail-car-bar');
       const count = el('p', 'ail-car-count');
@@ -646,7 +646,7 @@
       let raf = 0;
       function set(i) {
         idx = i;
-        count.textContent = 'Respuesta ' + (i + 1) + ' de ' + n;
+        count.textContent = 'Mejor modelo de cada compañía · ' + (i + 1) + ' de ' + n;
         prev.disabled = i <= 0;
         next.disabled = i >= n - 1;
         dotBtns.forEach((b, j) => {
@@ -708,7 +708,7 @@
       const secs = el('span', 'ail-secs', '0 s');
       secs.setAttribute('aria-hidden', 'true');
       wait.appendChild(dots);
-      wait.appendChild(el('span', null, ctx.compare ? 'Consultando todos los modelos a la vez…' : ctx.model + ' está pensando…'));
+      wait.appendChild(el('span', null, ctx.compare ? 'Consultando el mejor modelo de cada compañía…' : ctx.model + ' está pensando…'));
       wait.appendChild(secs);
       const sk = el('div', 'ail-skel');
       sk.setAttribute('aria-hidden', 'true');
@@ -791,7 +791,7 @@
         compare: compare,
         message: message,
         model: compare ? '' : modelName(),
-        label: compare ? 'Tu mensaje · todos los modelos' : 'Tu mensaje · ' + modelName()
+        label: compare ? 'Tu mensaje · el mejor modelo de cada compañía' : 'Tu mensaje · ' + modelName()
       };
       const hadFocus = document.activeElement === els.send;
 
