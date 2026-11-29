@@ -1,7 +1,8 @@
 # Laboratorio de IA — backend (Cloudflare Worker)
 
 Backend del **Laboratorio de IA** de [atoperez.dev](https://atoperez.dev): permite que un visitante pruebe
-modelos de **Anthropic (Claude)**, **Google (Gemini)** y **OpenAI (ChatGPT)** desde la web, con un modelo
+modelos de **Anthropic (Claude)**, **Google (Gemini)**, **OpenAI (ChatGPT)**, **xAI (Grok)**, **Moonshot (Kimi)**
+y **Z.ai (GLM)** desde la web, con un modelo
 concreto o preguntando lo mismo a todos para comparar respuestas.
 
 - Máximo **3 mensajes por visitante y día** (el modo «comparar» cuenta como 1 y solo se puede usar **una vez al día**).
@@ -24,7 +25,11 @@ Cloudflare Worker  (ai-lab/src/index.js)
   └─ Proveedores en paralelo (30 s de timeout cada uno)
        ├─ Anthropic → SDK oficial @anthropic-ai/sdk (messages.create / models.list)
        ├─ Google    → REST generativelanguage.googleapis.com/v1beta
-       └─ OpenAI    → REST api.openai.com/v1 (chat/completions)
+       └─ Compatibles con OpenAI (chat/completions + GET /models, src/providers/openai.js)
+            ├─ OpenAI   → api.openai.com/v1
+            ├─ xAI      → api.x.ai/v1
+            ├─ Moonshot → api.moonshot.ai/v1
+            └─ Z.ai     → api.z.ai/api/paas/v4
 ```
 
 | Archivo | Qué hace |
@@ -116,6 +121,9 @@ Requisitos: Node.js 22 o superior (los tests usan globs de `node --test`) y una 
    npx wrangler secret put ANTHROPIC_API_KEY  # solo los proveedores que quieras activar
    npx wrangler secret put GEMINI_API_KEY
    npx wrangler secret put OPENAI_API_KEY
+   npx wrangler secret put XAI_API_KEY        # opcionales: ver «Proveedores adicionales»
+   npx wrangler secret put MOONSHOT_API_KEY
+   npx wrangler secret put ZAI_API_KEY
    ```
    Para generar una sal: `node -e "console.log(crypto.randomUUID() + crypto.randomUUID())"`.
    Un proveedor sin clave simplemente no aparece en el selector.
@@ -157,6 +165,37 @@ Turnstile, y vuelve a desplegar.
   3. Recomendado: fija un **presupuesto/límite** del proyecto. Algunos modelos pueden exigir verificar la
      organización; si un modelo da error, déjalo fuera con `OPENAI_MODELS`.
 
+### Proveedores adicionales (Grok, Kimi, Z.ai)
+
+Los tres usan una API compatible con OpenAI. Son opcionales: **un proveedor sin clave no aparece** en el
+selector ni en «comparar». Cada comando se ejecuta desde la carpeta `ai-lab` y pide el valor por teclado.
+**Nunca pegues una clave en un chat, issue o commit**: solo en el prompt de `wrangler secret put`.
+
+- **xAI (Grok)** — <https://console.x.ai>
+  1. Crea la cuenta y, en *API Keys*, genera una clave. Puede que tengas que **añadir créditos** antes de usarla.
+  2. Guárdala:
+     ```bash
+     npx wrangler secret put XAI_API_KEY
+     ```
+  3. Opcional: limita los modelos con `XAI_MODELS` en `wrangler.toml`.
+- **Moonshot (Kimi)** — <https://platform.moonshot.ai>
+  1. En *API Keys* crea una clave. El coste es bajo, pero funciona con **saldo prepago (recarga)**.
+  2. Guárdala:
+     ```bash
+     npx wrangler secret put MOONSHOT_API_KEY
+     ```
+  3. Opcional: limita los modelos con `MOONSHOT_MODELS`.
+- **Z.ai (GLM)** — plataforma abierta de <https://z.ai> (documentación en <https://docs.z.ai>)
+  1. En *API Keys* crea una clave. Los modelos **GLM Flash** (p. ej. `glm-4.5-flash`) son **gratuitos**.
+  2. Guárdala:
+     ```bash
+     npx wrangler secret put ZAI_API_KEY
+     ```
+  3. `ZAI_MODELS` (por defecto `glm-4.5-flash`) es la lista blanca y, además, la lista de respaldo si falla el
+     listado de modelos de la API. Vacía, se ofrecen todos los `glm-*` de texto.
+
+Después, `npx wrangler deploy`: la caché de modelos se recalcula sola al detectar las claves nuevas.
+
 ## Control de costes
 
 | Mecanismo | Valor por defecto | Dónde |
@@ -166,9 +205,9 @@ Turnstile, y vuelve a desplegar.
 | Modelos máximos en «comparar» | 12 | `COMPARE_MAX` |
 | Modelos ofrecidos por proveedor | 6 | `MAX_MODELS_PER_PROVIDER` |
 | Longitud del mensaje | 1000 caracteres | `MAX_CHARS` |
-| Tokens de salida | Claude 1024 · Gemini 2048 · OpenAI 2048 | código de cada proveedor |
+| Tokens de salida | Claude 1024 · Gemini 2048 · OpenAI, Grok, Kimi y GLM 2048 | código de cada proveedor |
 | Esfuerzo de razonamiento | `effort: "low"` en los Claude actuales | `src/providers/anthropic.js` |
-| Listas blancas de modelos | `ANTHROPIC_MODELS`, `GEMINI_MODELS`, `OPENAI_MODELS` | `wrangler.toml` |
+| Listas blancas de modelos | `ANTHROPIC_MODELS`, `GEMINI_MODELS`, `OPENAI_MODELS`, `XAI_MODELS`, `MOONSHOT_MODELS`, `ZAI_MODELS` | `wrangler.toml` |
 
 - Una sola conversación de un turno, sin historial ni streaming: cada mensaje es una llamada corta.
 - Los modelos `-pro` de OpenAI (solo Responses API y muy caros) se excluyen automáticamente.

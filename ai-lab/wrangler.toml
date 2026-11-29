@@ -34,11 +34,21 @@ MAX_CHARS = "1000"
 ANTHROPIC_MODELS ="claude-fable-5-2,claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5"
 GEMINI_MODELS = ""
 OPENAI_MODELS = ""
+# xAI (Grok): vacía = modelos grok-* de texto (sin imagen, visión, vídeo ni voz).
+XAI_MODELS = ""
+# Moonshot (Kimi): vacía = modelos kimi-* y moonshot-v1* (sin visión).
+MOONSHOT_MODELS = ""
+# Z.ai (GLM): lista blanca y también lista de respaldo si falla el listado de la API.
+# glm-4.5-flash es gratuito. Vacía = todos los glm-* de texto (respaldo: glm-4.5-flash).
+ZAI_MODELS = "glm-4.5-flash"
 
 # SECRETOS — nunca en este archivo ni en el repositorio. Se configuran con:
 #   npx wrangler secret put ANTHROPIC_API_KEY
 #   npx wrangler secret put GEMINI_API_KEY
 #   npx wrangler secret put OPENAI_API_KEY
+#   npx wrangler secret put XAI_API_KEY
+#   npx wrangler secret put MOONSHOT_API_KEY
+#   npx wrangler secret put ZAI_API_KEY
 #   npx wrangler secret put TURNSTILE_SECRET
 #   npx wrangler secret put IP_SALT   (obligatoria, ≥ 16 caracteres; sin ella la API responde 503)
 # Un proveedor sin clave simplemente no aparece en la lista de modelos.

@@ -12,6 +12,15 @@ export const SECRETS = {
   IP_SALT: "salt-FAKE-4444-long-enough",
 };
 
+// Claves de los proveedores compatibles con OpenAI añadidos después. No van en
+// el entorno por defecto (los tests base cuentan 3 proveedores): se activan con
+// makeEnv(EXTRA_SECRETS) o una parte de ellas.
+export const EXTRA_SECRETS = {
+  XAI_API_KEY: "xai-FAKE-test-key-5555",
+  MOONSHOT_API_KEY: "sk-moon-FAKE-test-key-6666",
+  ZAI_API_KEY: "zai-FAKE-test-key-7777",
+};
+
 export const GOOD_TOKEN = "good-token";
 
 /** El SDK de Anthropic envía la clave como x-api-key o como Authorization: Bearer (según versión). */
@@ -104,6 +113,49 @@ export const OPENAI_LIST = [
   { id: "whisper-1", created: 276, object: "model" },
 ];
 
+export const XAI_LIST = [
+  { id: "grok-3-mini", created: 200, object: "model" },
+  { id: "grok-4", created: 400, object: "model" },
+  { id: "grok-2-vision-1212", created: 150, object: "model" },
+  { id: "grok-2-image-1212", created: 151, object: "model" },
+  { id: "grok-imagine-video", created: 450, object: "model" },
+  { id: "grok-4-fast", created: 410, object: "model" },
+  { id: "grok-tts-1", created: 420, object: "model" },
+  { id: "other-model", created: 500, object: "model" },
+];
+
+export const MOONSHOT_LIST = [
+  { id: "moonshot-v1-8k", created: 100, object: "model" },
+  { id: "kimi-k2-0905-preview", created: 300, object: "model" },
+  { id: "moonshot-v1-8k-vision-preview", created: 310, object: "model" },
+  { id: "kimi-latest", created: 200, object: "model" },
+  { id: "kimi-k2-thinking", created: 320, object: "model" },
+  { id: "embedding-x", created: 330, object: "model" },
+];
+
+// Z.ai no devuelve `created`: se conserva el orden de la API.
+export const ZAI_LIST = [
+  { id: "glm-4.6", object: "model" },
+  { id: "glm-4.5v", object: "model" },
+  { id: "glm-4.5", object: "model" },
+  { id: "glm-4.1v-thinking-flash", object: "model" },
+  { id: "glm-4.5-flash", object: "model" },
+  { id: "glm-4-voice", object: "model" },
+  { id: "cogview-4", object: "model" },
+];
+
+/** Host y prefijo de ruta de cada API compatible con OpenAI simulada. */
+export const COMPATIBLE = {
+  openai: { host: "api.openai.com", base: "/v1", list: OPENAI_LIST },
+  xai: { host: "api.x.ai", base: "/v1", list: XAI_LIST },
+  moonshot: { host: "api.moonshot.ai", base: "/v1", list: MOONSHOT_LIST },
+  zai: { host: "api.z.ai", base: "/api/paas/v4", list: ZAI_LIST },
+};
+
+/** true si la petición es un chat/completions del proveedor `id`. */
+export const isCompatibleChat = (id) => (r) =>
+  r.u.host === COMPATIBLE[id].host && r.u.pathname === `${COMPATIBLE[id].base}/chat/completions` && r.method === "POST";
+
 // ---------- fetch simulado ----------
 
 async function normalize(input, init = {}) {
@@ -190,22 +242,24 @@ export function createMockFetch() {
         });
       },
     },
-    // OpenAI
-    {
-      match: (r) => r.u.host === "api.openai.com" && r.u.pathname === "/v1/models" && r.method === "GET",
-      respond: () => jsonResponse({ object: "list", data: OPENAI_LIST }),
-    },
-    {
-      match: (r) => r.u.host === "api.openai.com" && r.u.pathname === "/v1/chat/completions" && r.method === "POST",
-      respond: (r) => {
-        const b = r.json();
-        return jsonResponse({
-          id: "chatcmpl_test",
-          object: "chat.completion",
-          choices: [{ index: 0, message: { role: "assistant", content: `Hola desde ${b.model}`, refusal: null }, finish_reason: "stop" }],
-        });
+    // OpenAI, xAI, Moonshot y Z.ai (misma API)
+    ...Object.entries(COMPATIBLE).flatMap(([id, { host, base, list }]) => [
+      {
+        match: (r) => r.u.host === host && r.u.pathname === `${base}/models` && r.method === "GET",
+        respond: () => jsonResponse({ object: "list", data: list }),
       },
-    },
+      {
+        match: isCompatibleChat(id),
+        respond: (r) => {
+          const b = r.json();
+          return jsonResponse({
+            id: "chatcmpl_test",
+            object: "chat.completion",
+            choices: [{ index: 0, message: { role: "assistant", content: `Hola desde ${b.model}`, refusal: null }, finish_reason: "stop" }],
+          });
+        },
+      },
+    ]),
   ];
 
   async function fetch(input, init) {

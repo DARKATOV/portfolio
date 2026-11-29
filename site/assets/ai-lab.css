@@ -8,7 +8,7 @@
 
 /* ---------- panel ---------- */
 .ail-panel{
-  --ail-anthropic:#e8916f; --ail-google:#7aa7ff; --ail-openai:#3fcf9f; --ail-demo:#f2b84b; --ail-ok:#3fcf9f; --ail-err:#ff8a92;
+  --ail-anthropic:#e8916f; --ail-google:#7aa7ff; --ail-openai:#3fcf9f; --ail-xai:#c9ccd4; --ail-moonshot:#b59cff; --ail-zai:#5fd0e0; --ail-demo:#f2b84b; --ail-ok:#3fcf9f; --ail-err:#ff8a92;
   position:relative;min-width:0;margin-top:48px;padding:28px;
   background:rgba(14,14,16,.95);border:1px solid var(--ink-3);border-top:3px solid var(--red);
   box-shadow:0 30px 70px rgba(0,0,0,.45);
@@ -97,6 +97,9 @@
 .ail-card[data-p=anthropic]{--ail-c:var(--ail-anthropic)}
 .ail-card[data-p=google]{--ail-c:var(--ail-google)}
 .ail-card[data-p=openai]{--ail-c:var(--ail-openai)}
+.ail-card[data-p=xai]{--ail-c:var(--ail-xai)}
+.ail-card[data-p=moonshot]{--ail-c:var(--ail-moonshot)}
+.ail-card[data-p=zai]{--ail-c:var(--ail-zai)}
 .ail-card.is-err{--ail-c:var(--muted-2)}
 .ail-card-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px}
 .ail-badge{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:6px 9px;border:1px solid currentColor;font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ail-c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
