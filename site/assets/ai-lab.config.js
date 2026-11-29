@@ -25,6 +25,6 @@
     - en la web publicada se muestra «El laboratorio está en configuración».
 */
 window.AI_LAB_CONFIG = {
-  endpoint: "",
-  turnstileSiteKey: ""
+  endpoint: "https://atoperez-ai-lab.atoperez-ai-lab.workers.dev",
+  turnstileSiteKey: "0x4AAAAAAGYWwHxuDjmObejF"
 };
