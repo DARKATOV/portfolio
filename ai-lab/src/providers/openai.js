@@ -2,7 +2,7 @@
 // OpenAI (ChatGPT), xAI (Grok), Moonshot (Kimi) y Z.ai (GLM).
 
 import { TimeoutError, fetchWithTimeout, getFetch } from "../util.js";
-import { ERRORS, SYSTEM, TIMEOUT_MS, errorForStatus } from "./common.js";
+import { ERRORS, SYSTEM, TIMEOUT_MS, errorForStatus, normalizeUsage } from "./common.js";
 
 export const OPENAI_BASE = "https://api.openai.com/v1";
 export const XAI_BASE = "https://api.x.ai/v1";
@@ -32,7 +32,7 @@ export function createOpenAICompatible({ baseUrl, secret, tokenParam = "max_toke
     return Array.isArray(data.data) ? data.data : [];
   }
 
-  /** Envía un mensaje. Nunca lanza: devuelve {ok, text|error}. */
+  /** Envía un mensaje. Nunca lanza: devuelve {ok, text, usage?|error}. */
   async function call(env, model, message) {
     const body = {
       model,
@@ -73,7 +73,9 @@ export function createOpenAICompatible({ baseUrl, secret, tokenParam = "max_toke
       if (choice.finish_reason === "length") return { ok: false, error: ERRORS.length };
       return { ok: false, error: ERRORS.empty };
     }
-    return { ok: true, text };
+    // completion_tokens incluye los tokens de razonamiento (se facturan como salida).
+    const usage = normalizeUsage(data.usage?.prompt_tokens, data.usage?.completion_tokens);
+    return usage ? { ok: true, text, usage } : { ok: true, text };
   }
 
   return { secret, list, call };
