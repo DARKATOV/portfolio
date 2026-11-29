@@ -22,6 +22,9 @@
   const PICK_KEY = 'ailab-pick';
   const DEMO_KEY = 'ailab-demo-quota';
   const DEMO_COMPARE_KEY = 'ailab-demo-compare';
+  const LOGO_BASE = (function () {
+    try { return new URL('logos/', document.currentScript.src).href; } catch (_) { return 'assets/logos/'; }
+  })();
   const COMPARE_LIMIT_TEXT = tr('Ya has usado la comparación de hoy; puedes seguir preguntando a un modelo.', 'You have already used today\'s comparison; you can keep asking one model.');
 
   const MOCK = {
@@ -138,6 +141,137 @@
       } catch (_) { return ''; }
     }
 
+
+    /* ---------- logos y desplegables con logo ---------- */
+    function logo(pid, alt, cls) {
+      const box = el('span', 'ail-logo' + (cls ? ' ' + cls : ''));
+      if (KNOWN.indexOf(pid) < 0) { box.classList.add('is-empty'); return box; }
+      const img = document.createElement('img');
+      img.src = LOGO_BASE + pid + '.svg';
+      img.alt = alt || '';
+      img.width = 20;
+      img.height = 20;
+      img.decoding = 'async';
+      box.appendChild(img);
+      return box;
+    }
+    let ddSeq = 0;
+    /*
+      Desplegable propio (botón + listbox ARIA) que refleja un <select> nativo.
+      El <select> sigue siendo la fuente de verdad (value, disabled, change);
+      queda oculto y fuera del orden de tabulación.
+    */
+    function dropdown(select, iconOf) {
+      const id = 'ail-dd-' + (++ddSeq);
+      const label = document.querySelector('label[for="' + select.id + '"]');
+      if (label && !label.id) label.id = select.id + '-label';
+      const box = el('div', 'ail-dd');
+      const btn = el('button', 'ail-dd-btn');
+      btn.type = 'button';
+      btn.id = id + '-btn';
+      btn.setAttribute('aria-haspopup', 'listbox');
+      btn.setAttribute('aria-expanded', 'false');
+      if (label) btn.setAttribute('aria-labelledby', label.id + ' ' + btn.id);
+      const face = el('span', 'ail-dd-face');
+      btn.appendChild(face);
+      const list = el('ul', 'ail-dd-list');
+      list.id = id + '-list';
+      list.setAttribute('role', 'listbox');
+      list.tabIndex = -1;
+      if (label) list.setAttribute('aria-labelledby', label.id);
+      list.hidden = true;
+      btn.setAttribute('aria-controls', list.id);
+      box.appendChild(btn);
+      box.appendChild(list);
+      select.classList.add('ail-native');
+      select.tabIndex = -1;
+      select.setAttribute('aria-hidden', 'true');
+      select.parentNode.insertBefore(box, select.nextSibling);
+      if (label) label.addEventListener('click', e => { e.preventDefault(); if (!btn.disabled) btn.focus(); });
+
+      let active = -1;
+      const opts = () => Array.prototype.slice.call(select.options).filter(o => o.value);
+      function refresh() {
+        clear(face);
+        const o = select.options[select.selectedIndex];
+        const v = o ? o.value : '';
+        if (v) face.appendChild(logo(iconOf(v)));
+        face.appendChild(el('span', 'ail-dd-text', o ? o.text : ''));
+        btn.disabled = select.disabled || !opts().length;
+        if (btn.disabled) close(false);
+      }
+      function mark(i) {
+        const items = list.children;
+        if (!items.length) return;
+        active = Math.max(0, Math.min(items.length - 1, i));
+        for (let j = 0; j < items.length; j++) items[j].classList.toggle('is-active', j === active);
+        list.setAttribute('aria-activedescendant', items[active].id);
+        const it = items[active];
+        if (it.offsetTop < list.scrollTop) list.scrollTop = it.offsetTop;
+        else if (it.offsetTop + it.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = it.offsetTop + it.offsetHeight - list.clientHeight;
+      }
+      function open() {
+        if (btn.disabled || !list.hidden) return;
+        clear(list);
+        opts().forEach((o, i) => {
+          const li = el('li', 'ail-dd-opt');
+          li.id = id + '-o' + i;
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', o.value === select.value ? 'true' : 'false');
+          li.appendChild(logo(iconOf(o.value)));
+          li.appendChild(el('span', null, o.text));
+          li.addEventListener('mousedown', e => e.preventDefault());
+          li.addEventListener('click', () => pick(i));
+          li.addEventListener('mousemove', () => { if (active !== i) mark(i); });
+          list.appendChild(li);
+        });
+        list.hidden = false;
+        box.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        const cur = opts().findIndex(o => o.value === select.value);
+        list.focus();
+        mark(cur < 0 ? 0 : cur);
+      }
+      function close(focus) {
+        if (list.hidden) return;
+        list.hidden = true;
+        box.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        list.removeAttribute('aria-activedescendant');
+        if (focus) btn.focus();
+      }
+      function pick(i) {
+        const o = opts()[i];
+        close(true);
+        if (!o || o.value === select.value) return;
+        select.value = o.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        refresh();
+      }
+      btn.addEventListener('click', () => { if (list.hidden) open(); else close(true); });
+      btn.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); }
+      });
+      list.addEventListener('keydown', e => {
+        const n = list.children.length;
+        if (e.key === 'ArrowDown') { e.preventDefault(); mark(active + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); mark(active - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); mark(0); }
+        else if (e.key === 'End') { e.preventDefault(); mark(n - 1); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(active); }
+        else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+        else if (e.key === 'Tab') { close(false); }
+      });
+      list.addEventListener('blur', () => setTimeout(() => { if (!box.contains(document.activeElement)) close(false); }, 0));
+      document.addEventListener('click', e => { if (!box.contains(e.target)) close(false); });
+      select.addEventListener('change', refresh);
+      refresh();
+      return { refresh: refresh };
+    }
+    const ddProvider = dropdown(els.provider, v => v);
+    const ddModel = dropdown(els.model, () => els.provider.value);
+    function refreshPickers() { ddProvider.refresh(); ddModel.refresh(); }
+
     /* ---------- estado visible ---------- */
     function setNote(state, text, sub) {
       root.setAttribute('data-state', state);
@@ -151,7 +285,7 @@
       els.status.className = 'ail-status' + (kind ? ' ' + kind : '');
       S.statusKey = text ? (key || '') : '';
     }
-    function placeholder(sel, text) { clear(sel); sel.appendChild(new Option(text, '')); }
+    function placeholder(sel, text) { clear(sel); sel.appendChild(new Option(text, '')); refreshPickers(); }
     function limitText() {
       return S.limit === 1 ? tr('Has usado tu mensaje de hoy', 'You have used your message for today') : tr('Has usado tus ', 'You have used your ') + S.limit + tr(' mensajes de hoy', ' messages for today');
     }
@@ -194,6 +328,7 @@
         : tr('Responde el modelo que elijas en los selectores.', 'The model you choose in the selectors answers.');
       els.captcha.hidden = !open || !needsToken();
       renderQuota();
+      refreshPickers();
     }
 
     function updateCount() {
@@ -236,6 +371,7 @@
       if (!p) return;
       p.models.forEach(m => els.model.appendChild(new Option(m.name, m.id)));
       if (prefer && p.models.some(m => m.id === prefer)) els.model.value = prefer;
+      refreshPickers();
     }
     function savePick() { store.set(PICK_KEY, { p: els.provider.value, m: els.model.value }); }
     function modelName() {
@@ -610,6 +746,9 @@
       if (r.ok) format(r.text, body);
       else body.appendChild(el('p', 'ail-err', r.error || tr('Este modelo no ha podido responder.', 'This model could not answer.')));
       c.appendChild(body);
+      const foot = el('footer', 'ail-card-foot');
+      foot.appendChild(logo(r.provider, 'Logo de ' + r.providerName, 'is-lg'));
+      c.appendChild(foot);
       return c;
     }
     function finish(nodes) {
