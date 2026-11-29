@@ -1,6 +1,7 @@
 /*
   Laboratorio de IA · atoperez.dev
-  Widget sin dependencias para probar modelos de Anthropic (Claude), Google (Gemini) y OpenAI (ChatGPT).
+  Widget sin dependencias para probar modelos de Anthropic (Claude), Google (Gemini), OpenAI (ChatGPT),
+  xAI (Grok), Moonshot (Kimi) y Z.ai (GLM).
 
   - Configuración pública en window.AI_LAB_CONFIG (assets/ai-lab.config.js). Aquí no hay claves de API.
   - Sin endpoint: modo demostración en localhost / 127.0.0.1; «en configuración» en la web publicada.
@@ -11,7 +12,7 @@
   'use strict';
 
   const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-  const KNOWN = ['anthropic', 'google', 'openai'];
+  const KNOWN = ['anthropic', 'google', 'openai', 'xai', 'moonshot', 'zai'];
   const LOCAL_RE = /^(localhost|127\.0\.0\.1|\[::1\])$/i;
   const DEF = { limit: 3, maxChars: 1000 };
   const T_MODELS = 15000;
@@ -35,6 +36,15 @@
       { id: 'openai', name: 'ChatGPT (OpenAI)', models: [
         { id: 'gpt-5', name: 'GPT-5' },
         { id: 'gpt-5-mini', name: 'GPT-5 mini' }
+      ] },
+      { id: 'xai', name: 'xAI · Grok', models: [
+        { id: 'grok-4', name: 'grok-4' }
+      ] },
+      { id: 'moonshot', name: 'Moonshot · Kimi', models: [
+        { id: 'kimi-k2', name: 'kimi-k2' }
+      ] },
+      { id: 'zai', name: 'Z.ai · GLM', models: [
+        { id: 'glm-4.5-flash', name: 'glm-4.5-flash' }
       ] }
     ],
     limits: { messagesPerVisitor: 3, maxChars: 1000 }
