@@ -379,6 +379,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   .hero-side{clip-path:none}
 }
 </style>
+<link rel="stylesheet" href="assets/ai-lab.css">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -397,6 +398,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
       <li><a href="#experiencia">Experiencia</a></li>
       <li><a href="#formacion">Formación</a></li>
       <li><a href="#academy">Academy</a></li>
+      <li><a href="#laboratorio-ia">IA Lab</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu"><span class="dots"><i></i><i></i><i></i></span>Menú</button>
@@ -412,7 +414,8 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   <a href="#experiencia" style="--i:4">Experiencia</a>
   <a href="#formacion" style="--i:5">Formación</a>
   <a href="#academy" style="--i:6">Academy</a>
-  <a href="#contacto" style="--i:7">Contacto</a>
+  <a href="#laboratorio-ia" style="--i:7">Laboratorio IA</a>
+  <a href="#contacto" style="--i:8">Contacto</a>
 </div>
 
 <header class="hero" id="inicio">
@@ -719,6 +722,65 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   </div>
 </section>
 
+<section class="ail grid-bg" id="laboratorio-ia" aria-labelledby="ail-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">Laboratorio de IA</span>
+    <h2 class="reveal" id="ail-title">Prueba los modelos<br><span class="grey">de cada compañía.</span></h2>
+    <p class="lead reveal">Elige un modelo de Claude, Gemini o ChatGPT, o pregunta a todos a la vez y compara sus respuestas. Tienes 3 mensajes por visitante y cada envío pasa un captcha antispam.</p>
+
+    <div class="ail-panel reveal" style="--i:1" id="ail" data-state="loading">
+      <div class="ail-head" id="ail-head">
+        <span class="ail-led" aria-hidden="true"></span>
+        <p class="ail-note"><b id="ail-note-text">Cargando modelos…</b><span id="ail-note-sub"></span></p>
+      </div>
+
+      <form class="ail-form" id="ail-form" novalidate>
+        <div class="ail-top">
+          <div class="ail-pick" id="ail-pick">
+            <div class="ail-field">
+              <label for="ail-provider">Proveedor</label>
+              <select id="ail-provider" disabled><option value="">Cargando…</option></select>
+            </div>
+            <div class="ail-field">
+              <label for="ail-model">Modelo</label>
+              <select id="ail-model" disabled><option value="">Cargando…</option></select>
+            </div>
+          </div>
+          <label class="ail-toggle is-off" id="ail-toggle" for="ail-all">
+            <input type="checkbox" id="ail-all" disabled aria-describedby="ail-hint">
+            <span class="ail-switch" aria-hidden="true"></span>
+            <span>Preguntar a todos los modelos</span>
+          </label>
+        </div>
+        <p class="ail-hint" id="ail-hint">Responde el modelo que elijas en los selectores.</p>
+
+        <div class="ail-field ail-msg">
+          <label for="ail-text">Tu mensaje</label>
+          <textarea id="ail-text" rows="4" maxlength="1000" placeholder="Por ejemplo: explícame en tres frases qué es la computación en la nube." aria-describedby="ail-chars" disabled></textarea>
+          <div class="ail-meta">
+            <span class="ail-kbd">Ctrl + Enter para enviar</span>
+            <span class="ail-chars" id="ail-chars">0 / 1000</span>
+          </div>
+        </div>
+
+        <div class="ail-captcha" id="ail-captcha" hidden></div>
+
+        <div class="ail-actions">
+          <button class="btn red" type="submit" id="ail-send" disabled><span id="ail-send-label">Enviar</span> <span class="arr" aria-hidden="true">→</span></button>
+          <p class="ail-quota" id="ail-quota" hidden>Te quedan <b>3</b> de 3 mensajes</p>
+        </div>
+        <p class="ail-status" id="ail-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="ail-result" id="ail-result" aria-live="polite">
+        <p class="ail-empty">Aquí aparecerán las respuestas. Si marcas «Preguntar a todos los modelos», podrás compararlas en un carrusel.</p>
+      </div>
+
+      <p class="ail-foot"><span>Tu mensaje se envía al proveedor del modelo elegido; esta web no lo guarda. No incluyas datos personales.</span> <a class="link" href="#contacto" data-asunto="Automatización e IA">¿Quieres integrar IA en tu empresa? Hablemos →</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="cta" id="contacto">
   <div class="wrap">
     <div class="contact">
@@ -956,5 +1018,6 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
 })();
 </script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
+<script src="assets/ai-lab.config.js"></script><script src="assets/ai-lab.js" defer></script>
 </body>
 </html>
