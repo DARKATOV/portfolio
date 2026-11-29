@@ -1,0 +1,16 @@
+# Copia este archivo como .dev.vars (está en .gitignore) para "npx wrangler dev".
+# Rellena solo los proveedores que quieras probar: los que queden vacíos no aparecen.
+ANTHROPIC_API_KEY=""
+GEMINI_API_KEY=""
+OPENAI_API_KEY=""
+
+# Clave secreta de PRUEBA de Turnstile: acepta cualquier token.
+# Úsala junto a la sitekey de prueba 1x00000000000000000000AA en el frontend local.
+TURNSTILE_SECRET="1x0000000000000000000000000000000AA"
+
+# Las claves de prueba devuelven un hostname ficticio: en local desactiva la
+# comprobación de hostname de Turnstile. NUNCA en producción.
+ALLOW_LOCAL_CAPTCHA="1"
+
+# Sal para anonimizar las IP (obligatoria, mínimo 16 caracteres; cadena larga y aleatoria).
+IP_SALT="cambia-esto-por-una-cadena-aleatoria-larga"
