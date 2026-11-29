@@ -116,7 +116,30 @@ Milestone: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfol
 - El propietario planea una **nueva versión de la web** con más funcionalidades y **apps privadas**
   en otros repos.
 
-## 8. Cómo empezar desde otra cuenta o sesión
+## 8. Aprendizajes prácticos (evitan tiempo perdido)
+
+- **Claves de Anthropic:** debe ser una clave con ámbito de **workspace** (p. ej. Default). Las claves
+  de usuario/organización devuelven `400 This API key is not scoped to a workspace`. Hay una clave de
+  ámbito «Organización» sin uso que conviene borrar en la consola.
+- **ChatGPT Plus / Claude Pro / Gemini app no incluyen API.** La API se paga aparte en cada consola.
+- **`wrangler secret put`** se ejecuta desde `ai-lab/` y lleva el **nombre** del secreto; el valor se
+  pega cuando lo pide. Una clave de Gemini quedó expuesta en el chat y debe estar ya rotada.
+- **Squarespace** pide verificación con clave de acceso (passkey) antes de editar DNS.
+- **Windows/PowerShell 5.1:** los mensajes de commit con comillas dobles rompen los argumentos; usar
+  `git commit -F archivo`.
+- **GitHub Pages + Actions:** si un despliegue falla con «No artifacts named github-pages», relanzar
+  con un `workflow_dispatch` nuevo, no con «re-run» (duplica el artefacto).
+- **Caché del laboratorio:** tras añadir/cambiar una clave, borrar `models:v1` en KV; la propagación
+  tarda ~1 min.
+
+## 9. Archivos fuera del repo (equipo del propietario)
+
+- `C:\Users\atope\Documents\atodev\maqueta\`: maquetas v1 y v2 del diseño (referencia histórica).
+- `tests/private-terms.txt` y `.claude/` (configuración de vista previa local): ignorados por git.
+- Fuentes originales en `Descargas`: presentaciones 2026, informe de tesis 2026 y `TESIS FINAL.pdf`
+  (2020). El documento de Byteball está en el apartado «Destacado» de LinkedIn.
+
+## 10. Cómo empezar desde otra cuenta o sesión
 
 ```bash
 git clone https://github.com/DARKATOV/portfolio && cd portfolio
