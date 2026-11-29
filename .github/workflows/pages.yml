@@ -3,7 +3,7 @@ name: Deploy site to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", "tests/check_site.py", ".github/workflows/pages.yml"]
+    paths: ["site/**", "tests/check_site.py", "ai-lab/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -25,8 +25,21 @@ jobs:
           python-version: "3.12"
       - run: python tests/check_site.py
 
+  ai-lab-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm test
+
   deploy:
-    needs: check
+    needs: [check, ai-lab-tests]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

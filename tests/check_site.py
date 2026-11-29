@@ -11,10 +11,17 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent / "site"
-SECTIONS = ["inicio", "perfil", "soluciones", "investigacion",
+SECTIONS = ["inicio", "perfil", "ruta", "soluciones", "investigacion", "laboratorio-ia",
             "experiencia", "formacion", "academy", "contacto"]
 DECKS = {"ciberseguridad": 12, "aplicaciones": 13, "web": 13, "automatizacion": 13}
 TEXT_EXT = {".html", ".css", ".js", ".txt", ".md", ""}
+# Anything shaped like a provider API key must never ship in the static site.
+KEY_PATTERNS = [
+    re.compile(r"sk-ant-[A-Za-z0-9_\-]{10,}"),
+    re.compile(r"sk-(?:proj-)?[A-Za-z0-9_\-]{20,}"),
+    re.compile(r"AIza[0-9A-Za-z_\-]{30,}"),
+    re.compile(r"0x4AAAA[0-9A-Za-z_\-]{10,}"),  # Turnstile *secret* keys
+]
 
 
 def private_terms() -> list:
@@ -83,6 +90,9 @@ def main() -> int:
             for bad in FORBIDDEN:
                 if bad in text:
                     errors.append(f"dato prohibido '{bad}' en {rel}")
+            for pat in KEY_PATTERNS:
+                if pat.search(text):
+                    errors.append(f"posible clave de API en {rel}")
 
     if errors:
         print("FAIL:\n  " + "\n  ".join(sorted(set(errors))))

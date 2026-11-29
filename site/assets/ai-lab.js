@@ -1,0 +1,838 @@
+/*
+  Laboratorio de IA · atoperez.dev
+  Widget sin dependencias para probar modelos de Anthropic (Claude), Google (Gemini) y OpenAI (ChatGPT).
+
+  - Configuración pública en window.AI_LAB_CONFIG (assets/ai-lab.config.js). Aquí no hay claves de API.
+  - Sin endpoint: modo demostración en localhost / 127.0.0.1; «en configuración» en la web publicada.
+  - Seguridad: todo texto que llega del servidor (o del visitante) se inserta con textContent
+    o nodos de texto. No se usa innerHTML.
+*/
+(function () {
+  'use strict';
+
+  const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  const KNOWN = ['anthropic', 'google', 'openai'];
+  const LOCAL_RE = /^(localhost|127\.0\.0\.1|\[::1\])$/i;
+  const DEF = { limit: 3, maxChars: 1000 };
+  const T_MODELS = 15000;
+  const T_CHAT = 120000;
+  const PICK_KEY = 'ailab-pick';
+  const DEMO_KEY = 'ailab-demo-quota';
+  const DEMO_COMPARE_KEY = 'ailab-demo-compare';
+  const COMPARE_LIMIT_TEXT = 'Ya has usado la comparación de hoy; puedes seguir preguntando a un modelo.';
+
+  const MOCK = {
+    providers: [
+      { id: 'anthropic', name: 'Claude (Anthropic)', models: [
+        { id: 'claude-opus-5-5', name: 'Claude Opus 5.5' },
+        { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5' },
+        { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5' }
+      ] },
+      { id: 'google', name: 'Gemini (Google)', models: [
+        { id: 'gemini-3-pro', name: 'Gemini 3 Pro' },
+        { id: 'gemini-3-flash', name: 'Gemini 3 Flash' }
+      ] },
+      { id: 'openai', name: 'ChatGPT (OpenAI)', models: [
+        { id: 'gpt-5', name: 'GPT-5' },
+        { id: 'gpt-5-mini', name: 'GPT-5 mini' }
+      ] }
+    ],
+    limits: { messagesPerVisitor: 3, maxChars: 1000 }
+  };
+  const MOCK_OPENERS = [
+    'Te lo resumo en pocas líneas.',
+    'Vamos por partes para que quede claro.',
+    'Aquí tienes una respuesta breve y práctica.',
+    'Te propongo verlo con un enfoque práctico.',
+    'Respuesta corta, con lo esencial.'
+  ];
+
+  function start() {
+    const root = document.getElementById('ail');
+    if (!root || root.getAttribute('data-ail-init')) return;
+    root.setAttribute('data-ail-init', '1');
+
+    const byId = id => document.getElementById(id);
+    const els = {
+      head: byId('ail-head'), noteText: byId('ail-note-text'), noteSub: byId('ail-note-sub'),
+      form: byId('ail-form'), pick: byId('ail-pick'), provider: byId('ail-provider'), model: byId('ail-model'),
+      toggle: byId('ail-toggle'), all: byId('ail-all'), hint: byId('ail-hint'),
+      text: byId('ail-text'), chars: byId('ail-chars'), captcha: byId('ail-captcha'),
+      send: byId('ail-send'), sendLabel: byId('ail-send-label'), quota: byId('ail-quota'),
+      status: byId('ail-status'), result: byId('ail-result')
+    };
+    for (const k in els) if (!els[k]) return;
+
+    const cfg = readConfig();
+    const MODE = cfg.raw ? (cfg.endpoint ? 'live' : 'off') : (LOCAL_RE.test(location.hostname) ? 'mock' : 'off');
+
+    const S = {
+      providers: [], limit: DEF.limit, maxChars: DEF.maxChars, remaining: DEF.limit,
+      enabled: false, busy: false, token: '', widgetId: null, rendered: false, captchaStarted: false,
+      statusKey: '', tick: 0
+    };
+
+    const needsToken = () => MODE === 'mock' || (MODE === 'live' && !!cfg.siteKey);
+
+    /* ---------- utilidades ---------- */
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined && text !== null) n.textContent = String(text);
+      return n;
+    }
+    function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+    function str(v, max) { return typeof v === 'string' ? v.slice(0, max || 200) : ''; }
+    function num(v, d) { return typeof v === 'number' && isFinite(v) ? v : d; }
+    function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+    function reduced() {
+      try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; }
+    }
+    function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    const mem = {};
+    const store = {
+      get(k) {
+        let v = null;
+        try { v = window.localStorage.getItem(k); } catch (_) { v = null; }
+        if (v === null && Object.prototype.hasOwnProperty.call(mem, k)) v = mem[k];
+        try { return v ? JSON.parse(v) : null; } catch (_) { return null; }
+      },
+      set(k, val) {
+        let s = '';
+        try { s = JSON.stringify(val); } catch (_) { return; }
+        mem[k] = s;
+        try { window.localStorage.setItem(k, s); } catch (_) { /* almacenamiento no disponible */ }
+      }
+    };
+
+    function readConfig() {
+      let c = {};
+      try {
+        const w = window.AI_LAB_CONFIG;
+        if (w && typeof w === 'object') c = w;
+      } catch (_) { c = {}; }
+      const raw = typeof c.endpoint === 'string' ? c.endpoint.trim() : '';
+      const siteKey = typeof c.turnstileSiteKey === 'string' ? c.turnstileSiteKey.trim() : '';
+      return { raw: raw, endpoint: cleanEndpoint(raw), siteKey: siteKey };
+    }
+    function cleanEndpoint(v) {
+      if (!v) return '';
+      try {
+        const u = new URL(v);
+        const local = LOCAL_RE.test(u.hostname);
+        if (u.protocol !== 'https:' && !(u.protocol === 'http:' && local)) return '';
+        return (u.origin + u.pathname).replace(/\/+$/, '');
+      } catch (_) { return ''; }
+    }
+
+    /* ---------- estado visible ---------- */
+    function setNote(state, text, sub) {
+      root.setAttribute('data-state', state);
+      els.noteText.textContent = text;
+      els.noteSub.textContent = sub || '';
+      const old = els.head.querySelector('.ail-retry');
+      if (old) old.parentNode.removeChild(old);
+    }
+    function say(text, kind, key) {
+      els.status.textContent = text || '';
+      els.status.className = 'ail-status' + (kind ? ' ' + kind : '');
+      S.statusKey = text ? (key || '') : '';
+    }
+    function placeholder(sel, text) { clear(sel); sel.appendChild(new Option(text, '')); }
+    function limitText() {
+      return S.limit === 1 ? 'Has usado tu mensaje de hoy' : 'Has usado tus ' + S.limit + ' mensajes de hoy';
+    }
+    function summary() {
+      const models = S.providers.reduce((n, p) => n + p.models.length, 0);
+      return plural(S.providers.length, 'proveedor', 'proveedores') + ' · ' + plural(models, 'modelo', 'modelos');
+    }
+
+    function renderQuota() {
+      const q = els.quota;
+      q.hidden = !S.enabled;
+      if (!S.enabled) return;
+      clear(q);
+      const left = Math.max(0, Math.min(S.remaining, S.limit));
+      q.classList.toggle('is-zero', left === 0);
+      if (left === 0) { q.textContent = limitText(); return; }
+      q.appendChild(document.createTextNode(left === 1 ? 'Te queda ' : 'Te quedan '));
+      q.appendChild(el('b', null, left));
+      q.appendChild(document.createTextNode(' de ' + S.limit + (S.limit === 1 ? ' mensaje' : ' mensajes')));
+    }
+
+    function sync() {
+      const open = S.enabled && S.remaining > 0;
+      const can = open && !S.busy;
+      const compare = els.all.checked;
+      els.all.disabled = !can;
+      els.provider.disabled = !can || compare;
+      els.model.disabled = !can || compare;
+      els.pick.classList.toggle('is-off', !can || compare);
+      els.toggle.classList.toggle('is-off', !can);
+      els.text.disabled = !open;
+      els.text.readOnly = S.busy;
+      els.send.disabled = !can;
+      els.send.setAttribute('aria-busy', S.busy ? 'true' : 'false');
+      els.sendLabel.textContent = S.busy
+        ? (compare ? 'Comparando…' : 'Enviando…')
+        : (compare ? 'Comparar respuestas' : 'Enviar');
+      els.hint.textContent = compare
+        ? 'Responden todos los modelos a la vez y verás las respuestas en un carrusel. Cuenta como un solo mensaje.'
+        : 'Responde el modelo que elijas en los selectores.';
+      els.captcha.hidden = !open || !needsToken();
+      renderQuota();
+    }
+
+    function updateCount() {
+      const n = els.text.value.length;
+      els.chars.textContent = n + ' / ' + S.maxChars;
+      els.chars.classList.toggle('is-near', n >= S.maxChars * 0.9);
+    }
+
+    /* ---------- modelos ---------- */
+    function parseProviders(list) {
+      if (!Array.isArray(list)) return [];
+      const out = [];
+      list.slice(0, 12).forEach(p => {
+        if (!p || typeof p !== 'object') return;
+        const id = str(p.id, 40);
+        const name = str(p.name, 80) || id;
+        const models = (Array.isArray(p.models) ? p.models : [])
+          .map(m => (m && typeof m === 'object') ? { id: str(m.id, 120), name: str(m.name, 120) || str(m.id, 120) } : null)
+          .filter(m => m && m.id)
+          .slice(0, 40);
+        if (id && models.length) out.push({ id: id, name: name, models: models });
+      });
+      return out;
+    }
+    function currentProvider() {
+      const id = els.provider.value;
+      for (const p of S.providers) if (p.id === id) return p;
+      return S.providers[0] || null;
+    }
+    function fillProviders() {
+      const saved = store.get(PICK_KEY) || {};
+      clear(els.provider);
+      S.providers.forEach(p => els.provider.appendChild(new Option(p.name, p.id)));
+      if (S.providers.some(p => p.id === saved.p)) els.provider.value = saved.p;
+      fillModels(saved.m);
+    }
+    function fillModels(prefer) {
+      const p = currentProvider();
+      clear(els.model);
+      if (!p) return;
+      p.models.forEach(m => els.model.appendChild(new Option(m.name, m.id)));
+      if (prefer && p.models.some(m => m.id === prefer)) els.model.value = prefer;
+    }
+    function savePick() { store.set(PICK_KEY, { p: els.provider.value, m: els.model.value }); }
+    function modelName() {
+      const o = els.model.options[els.model.selectedIndex];
+      return o ? o.text : 'El modelo';
+    }
+
+    function applyModels(d) {
+      d = d && typeof d === 'object' ? d : {};
+      const lim = d.limits && typeof d.limits === 'object' ? d.limits : {};
+      S.limit = Math.max(1, Math.floor(num(lim.messagesPerVisitor, DEF.limit)));
+      S.maxChars = Math.max(1, Math.min(20000, Math.floor(num(lim.maxChars, DEF.maxChars))));
+      S.remaining = Math.max(0, Math.floor(num(d.remaining, S.limit)));
+      S.providers = parseProviders(d.providers);
+      els.text.maxLength = S.maxChars;
+      updateCount();
+      if (!S.providers.length) { configState(); return; }
+      S.enabled = true;
+      fillProviders();
+      sync();
+    }
+
+    function configState() {
+      S.enabled = false;
+      setNote('config', 'El laboratorio está en configuración', 'Muy pronto podrás probar aquí los modelos de Claude, Gemini y ChatGPT.');
+      placeholder(els.provider, 'No disponible');
+      placeholder(els.model, 'No disponible');
+      say('');
+      sync();
+    }
+    function errorState(text) {
+      S.enabled = false;
+      setNote('error', 'Laboratorio no disponible', text);
+      placeholder(els.provider, 'No disponible');
+      placeholder(els.model, 'No disponible');
+      const b = el('button', 'ail-retry', 'Reintentar');
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        b.disabled = true;
+        boot().catch(() => errorState('No se pudo iniciar el laboratorio. Recarga la página.'));
+      });
+      els.head.appendChild(b);
+      sync();
+    }
+
+    /* ---------- red ---------- */
+    async function request(path, opts, ms) {
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : 0;
+      try {
+        const init = Object.assign({ credentials: 'omit', cache: 'no-store', mode: 'cors' }, opts);
+        if (ctrl) init.signal = ctrl.signal;
+        const r = await fetch(cfg.endpoint + path, init);
+        let data = null;
+        try { data = await r.json(); } catch (_) { data = null; }
+        return { status: r.status, data: data && typeof data === 'object' && !Array.isArray(data) ? data : {} };
+      } catch (_) {
+        return { status: 0, data: {}, timeout: !!(ctrl && ctrl.signal.aborted) };
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    /* ---------- captcha ---------- */
+    function loadTurnstile() {
+      return new Promise((resolve, reject) => {
+        const ready = () => window.turnstile && typeof window.turnstile.render === 'function';
+        if (ready()) { resolve(window.turnstile); return; }
+        let s = document.querySelector('script[src^="https://challenges.cloudflare.com/turnstile/"]');
+        if (!s) {
+          s = document.createElement('script');
+          s.src = TURNSTILE_SRC;
+          s.async = true;
+          document.head.appendChild(s);
+        }
+        const t = setTimeout(() => reject(new Error('timeout')), 20000);
+        s.addEventListener('load', () => { clearTimeout(t); if (ready()) resolve(window.turnstile); else reject(new Error('turnstile')); });
+        s.addEventListener('error', () => { clearTimeout(t); reject(new Error('turnstile')); });
+      });
+    }
+    function startCaptcha() {
+      if (S.captchaStarted || MODE !== 'live' || !cfg.siteKey) return;
+      S.captchaStarted = true;
+      loadTurnstile().then(ts => {
+        if (S.rendered) return;
+        clear(els.captcha);
+        const w = els.captcha.getBoundingClientRect().width || 0;
+        S.widgetId = ts.render(els.captcha, {
+          sitekey: cfg.siteKey,
+          theme: 'dark',
+          language: 'es',
+          size: w >= 300 ? 'flexible' : 'compact',
+          callback: t => {
+            S.token = typeof t === 'string' ? t : '';
+            if (S.token && S.statusKey === 'captcha') say('');
+          },
+          'expired-callback': () => { S.token = ''; },
+          'timeout-callback': () => { S.token = ''; },
+          'error-callback': () => { S.token = ''; return true; }
+        });
+        S.rendered = true;
+      }).catch(() => {
+        S.captchaStarted = false;
+        say('No se pudo cargar el captcha. Desactiva el bloqueador de contenido o recarga la página.', 'err', 'captcha-load');
+      });
+    }
+    function lazyCaptcha() {
+      if (MODE !== 'live' || !cfg.siteKey || S.captchaStarted) return;
+      let io = null;
+      const go = () => {
+        if (io) io.disconnect();
+        root.removeEventListener('focusin', go);
+        startCaptcha();
+      };
+      root.addEventListener('focusin', go);
+      if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) go(); }, { rootMargin: '300px 0px' });
+        io.observe(root);
+      } else {
+        go();
+      }
+    }
+    function mockCaptcha() {
+      clear(els.captcha);
+      const lab = el('label', 'ail-fake');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.id = 'ail-fake-check';
+      const txt = el('span', null, 'No soy un robot');
+      txt.appendChild(el('small', null, 'Captcha simulado · modo demostración'));
+      lab.appendChild(box);
+      lab.appendChild(txt);
+      box.addEventListener('change', () => {
+        S.token = box.checked ? 'demo-token' : '';
+        if (S.token && S.statusKey === 'captcha') say('');
+      });
+      els.captcha.appendChild(lab);
+    }
+    function resetCaptcha() {
+      S.token = '';
+      if (MODE === 'mock') {
+        const c = els.captcha.querySelector('input[type=checkbox]');
+        if (c) c.checked = false;
+        return;
+      }
+      if (S.rendered && window.turnstile && typeof window.turnstile.reset === 'function') {
+        try { window.turnstile.reset(S.widgetId); } catch (_) { /* widget ya no existe */ }
+      }
+    }
+
+    /* ---------- modo demostración ---------- */
+    function today() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function demoUsed() {
+      const q = store.get(DEMO_KEY);
+      return q && q.d === today() ? Math.max(0, Math.floor(num(q.n, 0))) : 0;
+    }
+    function demoComparesUsed() {
+      const q = store.get(DEMO_COMPARE_KEY);
+      return q && q.d === today() ? Math.max(0, Math.floor(num(q.n, 0))) : 0;
+    }
+    function demoRemaining() { return Math.max(0, MOCK.limits.messagesPerVisitor - demoUsed()); }
+    function mockAnswer(p, m, message, i) {
+      const q = message.length > 90 ? message.slice(0, 87) + '…' : message;
+      return [
+        '**' + m.name + '** · ' + MOCK_OPENERS[i % MOCK_OPENERS.length],
+        '',
+        'Has preguntado: «' + q + '». Esta es una **respuesta simulada**: con el laboratorio conectado, el servidor enviaría tu mensaje a ' + p.name + ' y aquí verías la respuesta real de `' + m.id + '`.',
+        '',
+        '- Las claves de API viven solo en el servidor.',
+        '- Cada envío se valida con captcha y cuenta para tu límite diario.',
+        '- Al comparar, todos los modelos responden a la vez.',
+        '',
+        '```js',
+        'await fetch(endpoint + "/api/chat", { method: "POST", body });',
+        '```'
+      ].join('\n');
+    }
+    async function mockChat(body) {
+      const limit = MOCK.limits.messagesPerVisitor;
+      await delay(250);
+      if (!body.token) return { status: 403, data: { error: 'captcha' } };
+      const used = demoUsed();
+      if (used >= limit) return { status: 429, data: { error: 'limit', remaining: 0 } };
+      // Igual que el servidor: una sola comparación por visitante y día.
+      if (body.mode === 'compare' && demoComparesUsed() >= 1) {
+        return { status: 429, data: { error: 'compare_limit', remaining: Math.max(0, limit - used) } };
+      }
+      let targets = [];
+      if (body.mode === 'compare') {
+        MOCK.providers.forEach(p => p.models.forEach(m => targets.push({ p: p, m: m })));
+      } else {
+        const p = MOCK.providers.find(x => x.id === body.provider);
+        const m = p && p.models.find(x => x.id === body.model);
+        if (!m) return { status: 400, data: { error: 'invalid', detail: 'model' } };
+        targets = [{ p: p, m: m }];
+      }
+      store.set(DEMO_KEY, { d: today(), n: used + 1 });
+      if (body.mode === 'compare') store.set(DEMO_COMPARE_KEY, { d: today(), n: demoComparesUsed() + 1 });
+      const results = await Promise.all(targets.map((t, i) => {
+        const ms = 600 + Math.round(Math.random() * 1600);
+        return delay(ms).then(() => ({
+          provider: t.p.id, providerName: t.p.name, model: t.m.id, modelName: t.m.name,
+          ok: true, text: mockAnswer(t.p, t.m, body.message, i), ms: ms
+        }));
+      }));
+      return { status: 200, data: { remaining: Math.max(0, limit - used - 1), results: results } };
+    }
+
+    /* ---------- formato seguro (solo createElement / textContent) ---------- */
+    function inline(text, into) {
+      const re = /`([^`\n]+)`|\*\*([^*\n]+?)\*\*/g;
+      let last = 0;
+      let m;
+      while ((m = re.exec(text))) {
+        if (m.index > last) into.appendChild(document.createTextNode(text.slice(last, m.index)));
+        into.appendChild(m[1] !== undefined ? el('code', null, m[1]) : el('strong', null, m[2]));
+        last = re.lastIndex;
+      }
+      if (last < text.length) into.appendChild(document.createTextNode(text.slice(last)));
+    }
+    function format(src, into) {
+      const lines = String(src).replace(/\r\n?/g, '\n').slice(0, 40000).split('\n');
+      let para = null;
+      let list = null;
+      let lang = null;
+      let code = [];
+      const flushCode = () => {
+        const pre = el('pre');
+        if (lang) pre.setAttribute('data-lang', lang);
+        pre.appendChild(el('code', null, code.join('\n')));
+        into.appendChild(pre);
+        lang = null;
+        code = [];
+      };
+      for (const line of lines) {
+        if (lang !== null) {
+          if (/^\s*```\s*$/.test(line)) flushCode(); else code.push(line);
+          continue;
+        }
+        let m = /^\s*```\s*([\w+#.-]{0,20})\s*$/.exec(line);
+        if (m) { para = null; list = null; lang = m[1] || ''; code = []; continue; }
+        if (!line.trim()) { para = null; list = null; continue; }
+        if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { para = null; list = null; into.appendChild(el('hr')); continue; }
+        if ((m = /^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$/.exec(line))) {
+          para = null; list = null;
+          const h = el('p', 'ail-h');
+          const b = el('strong');
+          inline(m[1], b);
+          h.appendChild(b);
+          into.appendChild(h);
+          continue;
+        }
+        if ((m = /^\s*[-*•]\s+(.*)$/.exec(line))) {
+          para = null;
+          if (!list || list.tagName !== 'UL') { list = el('ul'); into.appendChild(list); }
+          const li = el('li');
+          inline(m[1], li);
+          list.appendChild(li);
+          continue;
+        }
+        if ((m = /^\s*(\d{1,3})[.)]\s+(.*)$/.exec(line))) {
+          para = null;
+          if (!list || list.tagName !== 'OL') {
+            list = el('ol');
+            if (m[1] !== '1') list.start = parseInt(m[1], 10);
+            into.appendChild(list);
+          }
+          const li = el('li');
+          inline(m[2], li);
+          list.appendChild(li);
+          continue;
+        }
+        list = null;
+        if (!para) { para = el('p'); into.appendChild(para); } else { para.appendChild(document.createElement('br')); }
+        inline(line, para);
+      }
+      if (lang !== null) flushCode();
+    }
+
+    /* ---------- resultados ---------- */
+    function parseResults(list) {
+      if (!Array.isArray(list)) return [];
+      return list.slice(0, 30).filter(r => r && typeof r === 'object').map(r => ({
+        provider: str(r.provider, 40),
+        providerName: str(r.providerName, 80) || str(r.provider, 40) || 'IA',
+        model: str(r.model, 120),
+        modelName: str(r.modelName, 120) || str(r.model, 120) || 'Modelo',
+        ok: r.ok === true && typeof r.text === 'string' && r.text.trim() !== '',
+        text: str(r.text, 40000),
+        error: str(r.error, 300),
+        ms: num(r.ms, NaN)
+      }));
+    }
+    function fmtSec(ms) {
+      const s = Math.max(0, ms) / 1000;
+      try { return s.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s'; } catch (_) { return s.toFixed(1) + ' s'; }
+    }
+    function questionNode(ctx) {
+      const q = el('div', 'ail-q');
+      q.appendChild(el('span', 'ail-q-label', ctx.label));
+      q.appendChild(el('p', 'ail-q-text', ctx.message));
+      return q;
+    }
+    function card(r) {
+      const c = el('article', 'ail-card' + (r.ok ? '' : ' is-err'));
+      c.setAttribute('data-p', KNOWN.indexOf(r.provider) >= 0 ? r.provider : 'other');
+      const head = el('header', 'ail-card-head');
+      head.appendChild(el('span', 'ail-badge', r.providerName));
+      head.appendChild(el('h3', 'ail-card-model', r.modelName));
+      if (isFinite(r.ms)) {
+        const t = el('span', 'ail-ms');
+        t.appendChild(el('span', 'ail-sr', 'Tiempo de respuesta: '));
+        t.appendChild(document.createTextNode(fmtSec(r.ms)));
+        head.appendChild(t);
+      }
+      c.appendChild(head);
+      const body = el('div', 'ail-text');
+      if (r.ok) format(r.text, body);
+      else body.appendChild(el('p', 'ail-err', r.error || 'Este modelo no ha podido responder.'));
+      c.appendChild(body);
+      return c;
+    }
+    function finish(nodes) {
+      clear(els.result);
+      nodes.forEach(n => els.result.appendChild(n));
+      els.result.setAttribute('aria-busy', 'false');
+    }
+    function renderAlert(ctx, text) {
+      finish([questionNode(ctx), el('p', 'ail-alert', text)]);
+    }
+    function renderSingle(ctx, r) {
+      finish([questionNode(ctx), card(r)]);
+    }
+    function renderCarousel(ctx, results) {
+      const n = results.length;
+      const wrap = el('div', 'ail-car');
+      wrap.setAttribute('role', 'region');
+      wrap.setAttribute('aria-roledescription', 'carrusel');
+      wrap.setAttribute('aria-label', 'Respuestas de ' + plural(n, 'modelo', 'modelos'));
+
+      const bar = el('div', 'ail-car-bar');
+      const count = el('p', 'ail-car-count');
+      const nav = el('div', 'ail-car-nav');
+      const mkNav = (txt, label) => {
+        const b = el('button', 'ail-nav', txt);
+        b.type = 'button';
+        b.setAttribute('aria-label', label);
+        return b;
+      };
+      const prev = mkNav('←', 'Respuesta anterior');
+      const next = mkNav('→', 'Respuesta siguiente');
+      nav.appendChild(prev);
+      nav.appendChild(next);
+      bar.appendChild(count);
+      bar.appendChild(nav);
+
+      const track = el('div', 'ail-track');
+      track.tabIndex = 0;
+      track.setAttribute('aria-label', 'Respuestas. Usa las flechas izquierda y derecha para cambiar de modelo.');
+      const slides = results.map((r, i) => {
+        const s = card(r);
+        s.classList.add('ail-slide');
+        s.setAttribute('role', 'group');
+        s.setAttribute('aria-roledescription', 'diapositiva');
+        s.setAttribute('aria-label', (i + 1) + ' de ' + n + ': ' + r.modelName);
+        track.appendChild(s);
+        return s;
+      });
+
+      const dots = el('div', 'ail-dots');
+      dots.setAttribute('role', 'group');
+      dots.setAttribute('aria-label', 'Elegir respuesta');
+      const dotBtns = results.map((r, i) => {
+        const b = el('button', 'ail-dot');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Respuesta ' + (i + 1) + ' de ' + n + ': ' + r.modelName);
+        b.addEventListener('click', () => go(i));
+        dots.appendChild(b);
+        return b;
+      });
+
+      let idx = 0;
+      let raf = 0;
+      function set(i) {
+        idx = i;
+        count.textContent = 'Respuesta ' + (i + 1) + ' de ' + n;
+        prev.disabled = i <= 0;
+        next.disabled = i >= n - 1;
+        dotBtns.forEach((b, j) => {
+          if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        });
+      }
+      function go(i) {
+        i = Math.max(0, Math.min(n - 1, i));
+        const left = slides[i].offsetLeft - slides[0].offsetLeft;
+        try { track.scrollTo({ left: left, behavior: reduced() ? 'auto' : 'smooth' }); } catch (_) { track.scrollLeft = left; }
+        set(i);
+      }
+      track.addEventListener('scroll', () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const x = track.scrollLeft;
+          const base = slides[0].offsetLeft;
+          let best = 0;
+          let bd = Infinity;
+          slides.forEach((s, j) => {
+            const d = Math.abs(s.offsetLeft - base - x);
+            if (d < bd) { bd = d; best = j; }
+          });
+          if (best !== idx) set(best);
+        });
+      }, { passive: true });
+      prev.addEventListener('click', () => go(idx - 1));
+      next.addEventListener('click', () => go(idx + 1));
+      wrap.addEventListener('keydown', e => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        let to = null;
+        if (e.key === 'ArrowLeft') to = idx - 1;
+        else if (e.key === 'ArrowRight') to = idx + 1;
+        else if (e.key === 'Home' && e.target === track) to = 0;
+        else if (e.key === 'End' && e.target === track) to = n - 1;
+        if (to === null) return;
+        e.preventDefault();
+        go(to);
+      });
+
+      wrap.appendChild(bar);
+      wrap.appendChild(track);
+      if (n > 1) wrap.appendChild(dots); else { bar.removeChild(nav); }
+      set(0);
+      finish([questionNode(ctx), wrap]);
+    }
+
+    function showLoading(ctx) {
+      clear(els.result);
+      els.result.setAttribute('aria-busy', 'true');
+      const box = el('div', 'ail-loading');
+      const wait = el('p', 'ail-wait');
+      const dots = el('span', 'ail-typing');
+      dots.setAttribute('aria-hidden', 'true');
+      dots.appendChild(el('i'));
+      dots.appendChild(el('i'));
+      dots.appendChild(el('i'));
+      const secs = el('span', 'ail-secs', '0 s');
+      secs.setAttribute('aria-hidden', 'true');
+      wait.appendChild(dots);
+      wait.appendChild(el('span', null, ctx.compare ? 'Consultando todos los modelos a la vez…' : ctx.model + ' está pensando…'));
+      wait.appendChild(secs);
+      const sk = el('div', 'ail-skel');
+      sk.setAttribute('aria-hidden', 'true');
+      sk.appendChild(el('i'));
+      sk.appendChild(el('i'));
+      sk.appendChild(el('i'));
+      box.appendChild(wait);
+      box.appendChild(sk);
+      els.result.appendChild(questionNode(ctx));
+      els.result.appendChild(box);
+      const t0 = Date.now();
+      stopTimer();
+      S.tick = setInterval(() => { secs.textContent = Math.round((Date.now() - t0) / 1000) + ' s'; }, 1000);
+      const r = box.getBoundingClientRect();
+      if (r.bottom > window.innerHeight || r.top < 0) {
+        try { box.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); } catch (_) { /* sin scroll */ }
+      }
+    }
+    function stopTimer() { if (S.tick) { clearInterval(S.tick); S.tick = 0; } }
+
+    function errorText(res) {
+      const code = str(res.data && res.data.error, 40);
+      switch (res.status) {
+        case 0:
+          return res.timeout
+            ? 'La respuesta está tardando demasiado. Inténtalo de nuevo en unos minutos.'
+            : 'No se pudo conectar con el laboratorio. Comprueba tu conexión e inténtalo de nuevo.';
+        case 400:
+          return 'No se pudo procesar el mensaje. Revisa el texto (máximo ' + S.maxChars + ' caracteres) y el modelo elegido, e inténtalo de nuevo.';
+        case 403:
+          return 'No hemos podido verificar el captcha. Complétalo de nuevo y vuelve a enviar tu mensaje.';
+        case 429:
+          if (code === 'compare_limit') return COMPARE_LIMIT_TEXT;
+          return limitText() + '. Vuelve mañana para seguir probando.';
+        case 503:
+          return code === 'budget'
+            ? 'El laboratorio ha alcanzado su límite de uso de hoy. Vuelve mañana para probarlo.'
+            : 'Los modelos no están disponibles en este momento. Inténtalo de nuevo más tarde.';
+        default:
+          return 'Ha ocurrido un error en el servidor. Inténtalo de nuevo en unos minutos.';
+      }
+    }
+
+    function handle(res, ctx) {
+      const d = res.data || {};
+      if (typeof d.remaining === 'number' && isFinite(d.remaining)) S.remaining = Math.max(0, Math.floor(d.remaining));
+      else if (res.status === 200) S.remaining = Math.max(0, S.remaining - 1);
+      if (res.status === 429 && str(d.error, 40) !== 'compare_limit') S.remaining = 0;
+
+      if (res.status === 200) {
+        const results = parseResults(d.results);
+        if (!results.length) { renderAlert(ctx, 'No se ha recibido ninguna respuesta. Inténtalo de nuevo.'); return; }
+        if (ctx.compare) renderCarousel(ctx, results);
+        else renderSingle(ctx, results[0]);
+        return;
+      }
+      renderAlert(ctx, errorText(res));
+    }
+
+    /* ---------- envío ---------- */
+    async function send() {
+      if (S.busy || !S.enabled) return;
+      if (S.remaining <= 0) { sync(); say(limitText() + '.', 'err', 'limit'); return; }
+      const message = els.text.value.trim();
+      if (!message) { say('Escribe un mensaje antes de enviar.', 'err', 'empty'); els.text.focus(); return; }
+      if (message.length > S.maxChars) { say('El mensaje supera los ' + S.maxChars + ' caracteres.', 'err', 'long'); els.text.focus(); return; }
+      const compare = els.all.checked;
+      const provider = els.provider.value;
+      const model = els.model.value;
+      if (!compare && (!provider || !model)) { say('Elige un proveedor y un modelo.', 'err', 'pick'); return; }
+      if (needsToken() && !S.token) {
+        say('Completa el captcha antes de enviar.', 'err', 'captcha');
+        if (MODE === 'live') startCaptcha();
+        return;
+      }
+
+      const body = { mode: compare ? 'compare' : 'single', message: message, token: S.token };
+      if (!compare) { body.provider = provider; body.model = model; savePick(); }
+      const ctx = {
+        compare: compare,
+        message: message,
+        model: compare ? '' : modelName(),
+        label: compare ? 'Tu mensaje · todos los modelos' : 'Tu mensaje · ' + modelName()
+      };
+      const hadFocus = document.activeElement === els.send;
+
+      S.busy = true;
+      say('');
+      sync();
+      showLoading(ctx);
+
+      let res;
+      try {
+        res = MODE === 'mock'
+          ? await mockChat(body)
+          : await request('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(body)
+          }, T_CHAT);
+      } catch (_) {
+        res = { status: 0, data: {} };
+      }
+
+      stopTimer();
+      S.busy = false;
+      resetCaptcha();
+      try { handle(res, ctx); } catch (_) { renderAlert(ctx, errorText({ status: -1, data: {} })); }
+      sync();
+      if (hadFocus && !els.send.disabled) els.send.focus();
+    }
+
+    /* ---------- arranque ---------- */
+    async function boot() {
+      updateCount();
+      if (MODE === 'off') { configState(); return; }
+      if (MODE === 'mock') {
+        applyModels({ providers: MOCK.providers, limits: MOCK.limits, remaining: demoRemaining() });
+        setNote('demo', 'Modo demostración local · respuestas simuladas', summary());
+        mockCaptcha();
+        sync();
+        return;
+      }
+      setNote('loading', 'Cargando modelos…', '');
+      placeholder(els.provider, 'Cargando…');
+      placeholder(els.model, 'Cargando…');
+      sync();
+      const res = await request('/api/models', { method: 'GET', headers: { Accept: 'application/json' } }, T_MODELS);
+      if (res.status === 200) {
+        applyModels(res.data);
+        if (S.enabled) {
+          setNote('ready', 'Laboratorio conectado', summary());
+          if (S.remaining > 0) lazyCaptcha();
+        }
+        return;
+      }
+      if (res.status === 503 && str(res.data.error, 40) !== 'budget') { configState(); return; }
+      if (res.status === 503) { errorState('Se ha alcanzado el límite de uso de hoy. Vuelve mañana para probarlo.'); return; }
+      errorState(res.status === 0 && res.timeout
+        ? 'El servidor está tardando en responder. Inténtalo de nuevo en unos minutos.'
+        : 'No se pudo conectar con el laboratorio. Inténtalo de nuevo en unos minutos.');
+    }
+
+    els.provider.addEventListener('change', () => { fillModels(); savePick(); });
+    els.model.addEventListener('change', savePick);
+    els.all.addEventListener('change', sync);
+    els.text.addEventListener('input', () => {
+      updateCount();
+      if (S.statusKey === 'empty' || S.statusKey === 'long') say('');
+    });
+    els.text.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); }
+    });
+    els.form.addEventListener('submit', e => { e.preventDefault(); send(); });
+
+    boot().catch(() => errorState('No se pudo iniciar el laboratorio. Recarga la página.'));
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();

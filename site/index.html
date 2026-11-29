@@ -156,6 +156,37 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 @media (max-width:860px){.roles{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.roles{grid-template-columns:1fr}}
 
+/* ---------- route (ruta tecnológica) ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.kind{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--ink-3);color:#dbdbdb;background:var(--ink-2)}
+.kind::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--muted))}
+.k-form{--c:#9a9aa3}.k-cert{--c:#f5c542}.k-inv{--c:#4fb6ff}.k-job{--c:#5ee08a}.k-free{--c:var(--red)}.k-ai{--c:#c084fc}
+.route{position:relative;margin-top:52px;display:grid;gap:26px}
+.route::before,.route::after{content:"";position:absolute;left:50%;top:0;width:2px;transform:translateX(-50%)}
+.route::before{bottom:0;background:var(--ink-3)}
+.route::after{height:calc(var(--rp,0) * 100%);background:var(--red);box-shadow:0 0 14px rgba(215,20,31,.7)}
+.stage{position:relative;width:calc(50% - 44px);background:var(--ink);border:1px solid var(--ink-3);padding:22px 24px;transition:border-color .35s,transform .45s var(--ease),box-shadow .45s}
+.stage:nth-child(odd){justify-self:start}
+.stage:nth-child(even){justify-self:end}
+.stage::before{content:"";position:absolute;top:26px;width:14px;height:14px;background:var(--ink);border:3px solid var(--red);transform:rotate(45deg);transition:background .3s}
+.stage:nth-child(odd)::before{right:-53px}
+.stage:nth-child(even)::before{left:-53px}
+.stage:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 20px 44px rgba(0,0,0,.4)}
+.stage:hover::before,.stage.now::before{background:var(--red)}
+.stage.now{border-color:var(--red)}
+.stage .yr{font:800 13px/1 var(--display);letter-spacing:.12em;color:var(--red)}
+.stage .step{float:right;font:800 12px/1 var(--display);color:var(--muted-2)}
+.stage h3{font-size:19px;margin:10px 0 6px}
+.stage p{color:var(--muted);font-size:15px}
+.stage .kinds{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+@media (max-width:760px){
+  .route::before,.route::after{left:8px;transform:none}
+  .stage{width:auto;margin-left:34px}
+  .stage:nth-child(odd)::before,.stage:nth-child(even)::before{left:-35px;right:auto}
+}
+.emp{display:inline-block;margin-left:8px;vertical-align:1px;font:700 10px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border:1px solid var(--ink-3);color:#dbdbdb}
+.emp.free{background:var(--red);border-color:var(--red);color:#fff}
+
 /* ---------- light sections ---------- */
 .light{background:var(--paper);color:#1b1b1e;border-left:10px solid var(--red)}
 .light .lead,.light .muted{color:var(--muted-2)}
@@ -199,6 +230,35 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 .prior .eyebrow{font-size:11px}
 .prior p{color:#c9c9cf;font-size:15px;margin-top:10px}
 @media (max-width:900px){.research{grid-template-columns:1fr}}
+.tabs{display:flex;gap:4px;margin:36px 0 44px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;background:none;border:0;color:var(--muted);font:700 14px/1 var(--body);letter-spacing:.02em;padding:16px 18px;cursor:pointer;white-space:nowrap;transition:color .2s}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.tab:hover{color:#fff}
+.tab[aria-selected="true"]{color:#fff}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.tabpanel{animation:rise .6s var(--ease)}
+.tabpanel[hidden]{display:none}
+.ptitle{font-size:clamp(24px,3.2vw,36px);font-weight:800;margin:14px 0 12px}
+.ptitle .grey{color:var(--muted)}
+.crypto{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:center}
+.medal-wrap{position:relative;width:240px;height:240px;display:grid;place-items:center}
+.dag{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+.medal-wrap .medal{width:132px;height:132px;box-shadow:0 0 0 8px rgba(215,20,31,.15),0 24px 50px rgba(0,0,0,.5)}
+.medal-wrap .medal b{font-size:44px}
+.medal-wrap .medal span{font-size:10px}
+.dag .edges path{fill:none;stroke:var(--red);stroke-width:1.5;stroke-dasharray:6 6;animation:dash 6s linear infinite}
+.dag .nodes circle{fill:var(--ink);stroke:#fff;stroke-width:1.5}
+@keyframes dash{to{stroke-dashoffset:-120}}
+.ticks{list-style:none;display:grid;gap:10px;margin:20px 0 4px;max-width:720px}
+.ticks li{position:relative;padding-left:26px;color:#c9c9cf;font-size:15px}
+.ticks li::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border:2px solid var(--red);transform:rotate(45deg)}
+.ticks b{color:#fff}
+.medal{width:200px;height:200px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 30%,#ff3b45,var(--red) 45%,var(--red-2));box-shadow:0 0 0 10px rgba(215,20,31,.15),0 0 0 22px rgba(215,20,31,.07),0 30px 60px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite}
+.medal b{font:900 64px/1 var(--display)}
+.medal span{font:700 12px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;margin-top:6px}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media (max-width:760px){.crypto{grid-template-columns:1fr;justify-items:start;gap:28px}.medal-wrap{width:190px;height:190px}.medal{width:140px;height:140px}.medal b{font-size:46px}}
 
 /* ---------- timeline ---------- */
 .tl{position:relative;margin-top:48px;border-left:2px solid var(--ink-3);padding-left:30px;display:grid;gap:44px}
@@ -319,6 +379,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   .hero-side{clip-path:none}
 }
 </style>
+<link rel="stylesheet" href="assets/ai-lab.css">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -331,11 +392,13 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     </a>
     <ul>
       <li><a href="#perfil">Perfil</a></li>
+      <li><a href="#ruta">Ruta</a></li>
       <li><a href="#soluciones">Soluciones</a></li>
       <li><a href="#investigacion">Investigación</a></li>
       <li><a href="#experiencia">Experiencia</a></li>
       <li><a href="#formacion">Formación</a></li>
       <li><a href="#academy">Academy</a></li>
+      <li><a href="#laboratorio-ia">IA Lab</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu"><span class="dots"><i></i><i></i><i></i></span>Menú</button>
@@ -345,12 +408,14 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
 <div class="mmenu" id="mmenu" aria-hidden="true">
   <button class="close" id="menuClose" aria-label="Cerrar menú">×</button>
   <a href="#perfil" style="--i:0">Perfil</a>
-  <a href="#soluciones" style="--i:1">Soluciones</a>
-  <a href="#investigacion" style="--i:2">Investigación</a>
-  <a href="#experiencia" style="--i:3">Experiencia</a>
-  <a href="#formacion" style="--i:4">Formación</a>
-  <a href="#academy" style="--i:5">Academy</a>
-  <a href="#contacto" style="--i:6">Contacto</a>
+  <a href="#ruta" style="--i:1">Ruta</a>
+  <a href="#soluciones" style="--i:2">Soluciones</a>
+  <a href="#investigacion" style="--i:3">Investigación</a>
+  <a href="#experiencia" style="--i:4">Experiencia</a>
+  <a href="#formacion" style="--i:5">Formación</a>
+  <a href="#academy" style="--i:6">Academy</a>
+  <a href="#laboratorio-ia" style="--i:7">Laboratorio IA</a>
+  <a href="#contacto" style="--i:8">Contacto</a>
 </div>
 
 <header class="hero" id="inicio">
@@ -374,7 +439,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     </div>
   </div>
   <aside class="hero-side" aria-label="Datos destacados">
-    <div class="stat fade" style="--d:.9s"><b><span data-count="7">7</span> años</b><span>creando soluciones tecnológicas: de C++ y webs en la universidad a automatización e IA para empresas</span></div>
+    <div class="stat fade" style="--d:.9s"><b><span data-count="7">7</span> años</b><span>creando soluciones tecnológicas: de C++ en la universidad a la IA, por cuenta ajena y como autónomo</span></div>
     <div class="stat fade" style="--d:1.05s"><b data-count="4">4</b><span>áreas de servicio: aplicaciones, web, automatización con IA y ciberseguridad</span></div>
     <div class="stat fade" style="--d:1.2s"><b><span data-count="118">118</span> p.</b><span>de investigación aplicada sobre mantenimiento asistido por IA</span></div>
     <div class="badge" aria-hidden="true">
@@ -395,7 +460,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   <div class="wrap">
     <span class="eyebrow reveal">Qué hago</span>
     <h2 class="reveal">Del problema al sistema<br><span class="grey">que lo resuelve.</span></h2>
-    <p class="lead reveal">Combino la visión de un ingeniero de mantenimiento industrial con la de un desarrollador back-end y full stack. Entiendo cómo funciona una operación y cómo se construye el software que la sostiene. Llevo siete años creando implementaciones tecnológicas: empecé con C++ y páginas web en la universidad, seguí con mi proyecto de grado sobre la nube de Google y hoy diseño soluciones para empresas.</p>
+    <p class="lead reveal">Combino la visión de un ingeniero de mantenimiento industrial con la de un desarrollador back-end y full stack. Entiendo cómo funciona una operación y cómo se construye el software que la sostiene. Llevo siete años creando implementaciones tecnológicas, por cuenta ajena y como autónomo; <a class="link" href="#ruta">mira la ruta completa ↓</a></p>
     <div class="roles">
       <div class="role reveal" style="--i:0"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.5h7M17.5 14v7"/></svg><span class="n">01</span></div><h3>Diseño de sistemas</h3><p>Sistemas de información a medida: módulos, flujos, roles y reglas de negocio pensados para crecer.</p></div>
       <div class="role reveal" style="--i:1"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span class="n">02</span></div><h3>Arquitectura de datos</h3><p>Modelos de datos, integraciones vía API y cuadros de mando. Big Data y BI aplicados a decisiones.</p></div>
@@ -403,6 +468,29 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
       <div class="role reveal" style="--i:0"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span class="n">04</span></div><h3>Automatización e IA</h3><p>Flujos con Make, n8n y Google, y asistentes de IA supervisados que ahorran horas cada semana.</p></div>
       <div class="role reveal" style="--i:1"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h11l-1.5 3.5L15 11H4"/></svg><span class="n">05</span></div><h3>Diseño y dirección de proyectos</h3><p>Líder de proyecto y Tech Lead: alcance, viabilidad técnica, planificación y coordinación hasta la entrega.</p></div>
       <div class="role reveal" style="--i:2"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="n">06</span></div><h3>Ciberseguridad</h3><p>Auditorías, bastionado y desarrollo seguro, con análisis asistido por IA e informes que se entienden.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ruta" class="grid-bg">
+  <div class="wrap">
+    <span class="eyebrow reveal">Ruta tecnológica</span>
+    <h2 class="reveal">Siete años construyendo,<br><span class="grey">mucho antes de la IA.</span></h2>
+    <p class="lead reveal">De C++ y las primeras webs en la universidad a la nube, el full stack, las bases de datos y el desarrollo multiplataforma. Cuando llegó la IA generativa ya tenía la base; desde entonces me mantengo al día. Por el camino: cursos, certificaciones y trabajo tanto por cuenta ajena como autónomo.</p>
+    <div class="legend reveal" aria-label="Leyenda">
+      <span class="kind k-form">Formación</span><span class="kind k-cert">Certificación</span><span class="kind k-inv">Investigación</span><span class="kind k-job">Cuenta ajena</span><span class="kind k-free">Autónomo · freelance</span><span class="kind k-ai">IA</span>
+    </div>
+    <div class="route" id="route">
+      <article class="stage reveal"><span class="step">01</span><span class="yr">2013 – 2019 · UNIVERSIDAD</span><h3>Primeros pasos: C++ y la web</h3><p>Programación en C++ y fundamentos de algoritmos durante la carrera de Ingeniería en la Universidad Simón Bolívar. Primeras páginas web y tecnología aplicada al mantenimiento.</p><div class="kinds"><span class="kind k-form">Formación</span></div></article>
+      <article class="stage reveal"><span class="step">02</span><span class="yr">2016 – 2019</span><h3>Trabajo independiente en remoto</h3><p>Primeros encargos como independiente (CrowdFlower Inc.) en paralelo a la carrera: trabajo en remoto, por objetivos y con datos.</p><div class="kinds"><span class="kind k-free">Autónomo · freelance</span></div></article>
+      <article class="stage reveal"><span class="step">03</span><span class="yr">2018 · UNIVERSIDAD</span><h3>Cripto: Byteball, 4.º premio</h3><p>Propuesta en equipo para implantar el Byte (Byteball, tecnología DAG) como moneda local de la universidad frente a la inflación. Cuarto premio.</p><div class="kinds"><span class="kind k-inv">Investigación</span><span class="kind k-form">Cripto · DAG</span></div></article>
+      <article class="stage reveal"><span class="step">04</span><span class="yr">2019 – 2020</span><h3>La nube: proyecto de grado</h3><p>Diseño de un sistema de gestión de mantenimiento sobre los productos cloud de Google. Mención Sobresaliente por unanimidad.</p><div class="kinds"><span class="kind k-inv">Investigación</span><span class="kind k-form">Cloud</span></div></article>
+      <article class="stage reveal"><span class="step">05</span><span class="yr">2020 – 2021 · BARCELONA</span><h3>Formación full stack</h3><p>MigraCode Barcelona: JavaScript, React, Node.js y SQL, con un proyecto real para SOS Racisme Barcelona.</p><div class="kinds"><span class="kind k-form">Formación</span></div></article>
+      <article class="stage reveal"><span class="step">06</span><span class="yr">2021 – 2023</span><h3>Bases de datos y datos</h3><p>SQL, MySQL y PostgreSQL. Certificaciones en Bases de Datos Avanzadas, Big Data, Business Intelligence y análisis de datos.</p><div class="kinds"><span class="kind k-cert">Certificación</span></div></article>
+      <article class="stage reveal"><span class="step">07</span><span class="yr">2022 – 2023</span><h3>Multiplataforma con Dart y Flutter</h3><p>App de gestión operativa para Windows, Android e iOS en ProOil de México: un solo código, tres plataformas, antes de la IA generativa.</p><div class="kinds"><span class="kind k-job">Cuenta ajena</span></div></article>
+      <article class="stage reveal"><span class="step">08</span><span class="yr">2023 – ACTUALIDAD</span><h3>Back-end y Python a escala</h3><p>Desarrollo back-end y extracción de datos con Python, Scrapy y Celery en Kreacia Labs. Certificación PCAP en Python.</p><div class="kinds"><span class="kind k-job">Cuenta ajena</span><span class="kind k-cert">Certificación</span></div></article>
+      <article class="stage reveal"><span class="step">09</span><span class="yr">2023 – ACTUALIDAD</span><h3>Llega la IA: actualización constante</h3><p>Desde las primeras versiones públicas de los asistentes, formación continua: IA aplicada a la empresa (250 h) y práctica diaria con los modelos de Anthropic, Google y OpenAI.</p><div class="kinds"><span class="kind k-ai">IA</span><span class="kind k-form">Formación</span></div></article>
+      <article class="stage now reveal"><span class="step">10</span><span class="yr">2024 – ACTUALIDAD · ATO LABS</span><h3>Soluciones para empresas</h3><p>Como autónomo: diseño de sistemas, arquitectura de datos, cloud y Workspace, automatización con IA, ciberseguridad y dirección de proyectos. Google Cloud DevOps Engineer (2026).</p><div class="kinds"><span class="kind k-free">Autónomo · freelance</span><span class="kind k-ai">IA</span><span class="kind k-cert">Cloud DevOps</span></div></article>
     </div>
   </div>
 </section>
@@ -454,10 +542,21 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
 </section>
 
 <section id="investigacion" class="grid-bg">
-  <div class="wrap research">
+  <div class="wrap">
+    <span class="eyebrow reveal">Investigación</span>
+    <h2 class="reveal">Investigación aplicada<br><span class="grey">desde la universidad.</span></h2>
+    <p class="lead reveal">Una línea de trabajo que empezó en mi proyecto de grado de 2020 y sigue viva: tecnología accesible para gestionar el mantenimiento, ahora con IA. Y, antes aún, la tecnología cripto: el Byte de Byteball como moneda local universitaria.</p>
+    <div class="tabs reveal" role="tablist" aria-label="Trabajos de investigación">
+      <button class="tab" role="tab" id="tab-2026" aria-controls="tp-2026" aria-selected="true">2026 · Edición actualizada</button>
+      <button class="tab" role="tab" id="tab-2020" aria-controls="tp-2020" aria-selected="false" tabindex="-1">2020 · Proyecto de grado</button>
+      <button class="tab" role="tab" id="tab-cripto" aria-controls="tp-cripto" aria-selected="false" tabindex="-1">2018 · Byteball · 4.º premio</button>
+    </div>
+
+    <div class="tabpanel" id="tp-2026" role="tabpanel" aria-labelledby="tab-2026">
+    <div class="research">
     <div>
-      <span class="eyebrow reveal">Investigación aplicada · Edición 2026</span>
-      <h2 class="reveal">Gestión del mantenimiento asistida por IA<br><span class="grey">sobre la nube de Google.</span></h2>
+      <span class="eyebrow">Informe de investigación · Edición 2026</span>
+      <h3 class="ptitle">Gestión del mantenimiento asistida por IA<br><span class="grey">sobre la nube de Google.</span></h3>
       <p class="lead reveal">Informe de investigación que actualiza mi proyecto de grado y lo convierte en una propuesta completa para que pymes gestionen su mantenimiento con servicios de Google e inteligencia artificial supervisada, con costes verificados frente a los GMAO comerciales.</p>
       <div class="facts reveal">
         <div><b>0 €</b><span>en licencias en el escenario de partida</span></div>
@@ -468,6 +567,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
       <div class="prior reveal">
         <span class="eyebrow">Trabajo de origen · 2020</span>
         <p><b>Diseño de un sistema de gestión de mantenimiento fundamentado en las capacidades tecnológicas de los productos de acceso abierto de Cloud Computing propiedad de Google.</b> Proyecto de grado, Ingeniería de Mantenimiento Industrial, Universidad Simón Bolívar. Aprobado con mención Sobresaliente (enero de 2020).</p>
+        <p><button class="link" type="button" data-goto-tab="tab-2020">Ver el proyecto de 2020 →</button></p>
       </div>
       <div class="btns reveal"><a class="btn red" href="#contacto" data-asunto="Información general">Solicitar el informe <span class="arr">→</span></a></div>
     </div>
@@ -475,6 +575,56 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
       <figure data-thesis="0" role="button" tabindex="0" aria-label="Ampliar portada"><img src="assets/tesis-p1.jpg" alt="Portada del informe" loading="lazy"><figcaption>Portada</figcaption></figure>
       <figure data-thesis="1" role="button" tabindex="0" aria-label="Ampliar arquitectura de referencia"><img src="assets/tesis-p47.jpg" alt="Arquitectura de referencia del sistema" loading="lazy"><figcaption>Arquitectura de referencia</figcaption></figure>
       <figure data-thesis="2" role="button" tabindex="0" aria-label="Ampliar comparación de costes"><img src="assets/tesis-p57.jpg" alt="Comparación de costes con GMAO comerciales" loading="lazy"><figcaption>Costes frente a GMAO comerciales</figcaption></figure>
+    </div>
+    </div>
+    </div>
+
+    <div class="tabpanel" id="tp-2020" role="tabpanel" aria-labelledby="tab-2020" hidden>
+      <div class="research">
+        <div>
+          <span class="eyebrow">Proyecto de grado · Universidad Simón Bolívar · 2020</span>
+          <h3 class="ptitle">Un GMAO con productos gratuitos<br><span class="grey">de Google Cloud.</span></h3>
+          <p class="lead">Diseño de un sistema de gestión de mantenimiento fundamentado en las capacidades tecnológicas de los productos de acceso abierto de Cloud Computing de Google: una alternativa flexible y sin coste de licencias a los GMAO comerciales, pensada para pequeñas y medianas organizaciones. Incluye diagnóstico de necesidades, prototipo con plantillas reales y análisis de factibilidad con encuesta.</p>
+          <div class="facts">
+            <div><b>175</b><span>páginas de investigación y prototipo</span></div>
+            <div><b>60 %</b><span>de los encuestados nunca había usado un GMAO</span></div>
+            <div><b>2020</b><span>mención Sobresaliente por unanimidad del jurado</span></div>
+          </div>
+          <div class="note">Ingeniería de Mantenimiento · tutor: Prof. Martín Durán · Camurí Grande, enero de 2020. Es el origen directo del informe de 2026.</div>
+          <div class="btns"><button class="btn" type="button" data-goto-tab="tab-2026">Ver la edición 2026 <span class="arr">→</span></button></div>
+        </div>
+        <div class="pages3">
+          <figure data-thesis2020="0" role="button" tabindex="0" aria-label="Ampliar portada de 2020"><img src="assets/tesis2020-p1.jpg" alt="Portada del proyecto de grado de 2020" loading="lazy"><figcaption>Portada</figcaption></figure>
+          <figure data-thesis2020="1" role="button" tabindex="0" aria-label="Ampliar plantilla de orden de trabajo"><img src="assets/tesis2020-p124.jpg" alt="Plantilla de orden de trabajo del prototipo" loading="lazy"><figcaption>Prototipo: orden de trabajo</figcaption></figure>
+          <figure data-thesis2020="2" role="button" tabindex="0" aria-label="Ampliar resultados de factibilidad"><img src="assets/tesis2020-p148.jpg" alt="Tabla de resultados del análisis de factibilidad" loading="lazy"><figcaption>Resultados de factibilidad</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="tp-cripto" role="tabpanel" aria-labelledby="tab-cripto" hidden>
+      <div class="crypto">
+        <div class="medal-wrap" aria-hidden="true">
+          <svg class="dag" viewBox="0 0 220 220"><g class="edges"><path d="M30 60 L80 40 M30 60 L80 100 M80 40 L130 70 M80 100 L130 70 M80 100 L130 140 M130 70 L180 50 M130 70 L180 120 M130 140 L180 120 M130 140 L180 180 M30 160 L80 100 M30 160 L130 140"/></g><g class="nodes"><circle cx="30" cy="60" r="5"/><circle cx="30" cy="160" r="5"/><circle cx="80" cy="40" r="5"/><circle cx="80" cy="100" r="5"/><circle cx="130" cy="70" r="5"/><circle cx="130" cy="140" r="5"/><circle cx="180" cy="50" r="5"/><circle cx="180" cy="120" r="5"/><circle cx="180" cy="180" r="5"/></g></svg>
+          <div class="medal"><b>4.º</b><span>premio</span></div>
+        </div>
+        <div>
+          <span class="eyebrow">Byteball Project · Team 36 · junio de 2018</span>
+          <h3 class="ptitle">El Byte como moneda local<br><span class="grey">de la Universidad Simón Bolívar.</span></h3>
+          <p class="lead">Propuesta para implantar el Byte, la criptomoneda de la plataforma Byteball, como moneda local complementaria en la sede del Litoral de la USB: un modelo económico autónomo para proteger el poder adquisitivo de estudiantes, profesores y trabajadores frente a la inflación. Ganadora del 4.º premio en «Novedades del mundo cripto».</p>
+          <ul class="ticks">
+            <li><b>Tecnología DAG</b> (grafo acíclico dirigido) en lugar de una cadena de bloques lineal, para pagos rápidos y de bajo coste.</li>
+            <li><b>Pagos y cobros en bytes</b> para el comercio local dentro del campus.</li>
+            <li><b>Casa de cambio universitaria</b> entre la moneda nacional y la moneda local, para evitar el mercado informal.</li>
+            <li><b>Estudio de la comunidad</b> sobre criptomonedas, análisis de viabilidad y bases legales nacionales e internacionales.</li>
+          </ul>
+          <div class="facts">
+            <div><b>4.º</b><span>premio del concurso</span></div>
+            <div><b>58</b><span>páginas de propuesta, método y viabilidad</span></div>
+            <div><b>3</b><span>autores en el equipo 36</span></div>
+          </div>
+          <div class="btns"><a class="btn" href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">Documento completo en LinkedIn ↗</a></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -486,7 +636,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     <div class="tl" id="tl">
       <div class="item now reveal">
         <span class="when">2024 – actualidad · Ato Labs</span>
-        <h3>Consultor de soluciones tecnológicas y director de proyectos</h3>
+        <h3>Consultor de soluciones tecnológicas y director de proyectos <span class="emp free">Autónomo</span></h3>
         <span class="org">Ato Labs · Galicia y remoto</span>
         <p>Dos años diseñando e implantando soluciones tecnológicas y de automatización para distintas empresas: diseño de sistemas, arquitectura de datos, cloud y Google Workspace, ciberseguridad y dirección de proyectos.</p>
         <p>Destacado: consultoría y análisis de viabilidad técnica de un software de gestión multiplataforma (Flutter) para una empresa del sector inmobiliario, con integraciones vía API, indicadores de gestión, escalabilidad SaaS e IA aplicada.</p>
@@ -494,21 +644,21 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
       </div>
       <div class="item reveal">
         <span class="when">dic. 2023 – actualidad · Jornada parcial · Remoto</span>
-        <h3>Desarrollador back-end</h3>
+        <h3>Desarrollador back-end <span class="emp">Cuenta ajena</span></h3>
         <span class="org">Kreacia Labs</span>
         <p>Back-end y web scraping en Python a escala.</p>
         <div class="tags"><span class="tag">Python</span><span class="tag">Scrapy</span><span class="tag">Beautiful Soup</span><span class="tag">Splash</span><span class="tag">Celery</span><span class="tag">GitLab</span></div>
       </div>
       <div class="item reveal">
-        <span class="when">may. 2022 – dic. 2023 · Remoto</span>
-        <h3>Programador full stack</h3>
+        <span class="when">may. 2022 – dic. 2023 · Contrato temporal · Remoto</span>
+        <h3>Programador full stack <span class="emp">Cuenta ajena</span></h3>
         <span class="org">ProOil de México</span>
         <p>Aplicación multiplataforma (Windows, Android e iOS) para la gestión operativa de la empresa.</p>
         <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">JavaScript</span><span class="tag">BI</span></div>
       </div>
       <div class="item reveal">
         <span class="when">dic. 2020 – sept. 2021 · Barcelona</span>
-        <h3>Programador full stack</h3>
+        <h3>Programador full stack <span class="emp">Formación + proyecto</span></h3>
         <span class="org">MigraCode Barcelona</span>
         <p>Web de SOS Racisme Barcelona.</p>
         <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">SQL</span></div>
@@ -516,7 +666,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     </div>
     <div class="other reveal">
       <div><b>Consejo ejecutivo</b><span>Federación Venezolana de Deportes Electrónicos · 2018 – actualidad</span></div>
-      <div><b>Emprendedor independiente</b><span>CrowdFlower Inc. · 2016 – 2019</span></div>
+      <div><b>Emprendedor independiente <span class="emp free">Freelance</span></b><span>CrowdFlower Inc. · 2016 – 2019</span></div>
       <div><b>Asesor de proyectos de mantenimiento</b><span>Club Camurí Grande · 2015 – 2017</span></div>
     </div>
   </div>
@@ -568,6 +718,65 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     <div class="btns reveal">
       <a class="btn red" href="#contacto" data-asunto="Cursos de Ato Labs Academy">Avísame cuando abran <span class="arr">→</span></a>
       <a class="btn" href="https://atolabsofficial.com/academy/" target="_blank" rel="noopener">Ato Labs Academy ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="ail grid-bg" id="laboratorio-ia" aria-labelledby="ail-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">Laboratorio de IA</span>
+    <h2 class="reveal" id="ail-title">Prueba los modelos<br><span class="grey">de cada compañía.</span></h2>
+    <p class="lead reveal">Elige un modelo de Claude, Gemini o ChatGPT, o pregunta a todos a la vez y compara sus respuestas. Tienes 3 mensajes por visitante y cada envío pasa un captcha antispam.</p>
+
+    <div class="ail-panel reveal" style="--i:1" id="ail" data-state="loading">
+      <div class="ail-head" id="ail-head">
+        <span class="ail-led" aria-hidden="true"></span>
+        <p class="ail-note"><b id="ail-note-text">Cargando modelos…</b><span id="ail-note-sub"></span></p>
+      </div>
+
+      <form class="ail-form" id="ail-form" novalidate>
+        <div class="ail-top">
+          <div class="ail-pick" id="ail-pick">
+            <div class="ail-field">
+              <label for="ail-provider">Proveedor</label>
+              <select id="ail-provider" disabled><option value="">Cargando…</option></select>
+            </div>
+            <div class="ail-field">
+              <label for="ail-model">Modelo</label>
+              <select id="ail-model" disabled><option value="">Cargando…</option></select>
+            </div>
+          </div>
+          <label class="ail-toggle is-off" id="ail-toggle" for="ail-all">
+            <input type="checkbox" id="ail-all" disabled aria-describedby="ail-hint">
+            <span class="ail-switch" aria-hidden="true"></span>
+            <span>Preguntar a todos los modelos</span>
+          </label>
+        </div>
+        <p class="ail-hint" id="ail-hint">Responde el modelo que elijas en los selectores.</p>
+
+        <div class="ail-field ail-msg">
+          <label for="ail-text">Tu mensaje</label>
+          <textarea id="ail-text" rows="4" maxlength="1000" placeholder="Por ejemplo: explícame en tres frases qué es la computación en la nube." aria-describedby="ail-chars" disabled></textarea>
+          <div class="ail-meta">
+            <span class="ail-kbd">Ctrl + Enter para enviar</span>
+            <span class="ail-chars" id="ail-chars">0 / 1000</span>
+          </div>
+        </div>
+
+        <div class="ail-captcha" id="ail-captcha" hidden></div>
+
+        <div class="ail-actions">
+          <button class="btn red" type="submit" id="ail-send" disabled><span id="ail-send-label">Enviar</span> <span class="arr" aria-hidden="true">→</span></button>
+          <p class="ail-quota" id="ail-quota" hidden>Te quedan <b>3</b> de 3 mensajes</p>
+        </div>
+        <p class="ail-status" id="ail-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="ail-result" id="ail-result" aria-live="polite">
+        <p class="ail-empty">Aquí aparecerán las respuestas. Si marcas «Preguntar a todos los modelos», podrás compararlas en un carrusel.</p>
+      </div>
+
+      <p class="ail-foot"><span>Tu mensaje se envía al proveedor del modelo elegido; esta web no lo guarda. No incluyas datos personales.</span> <a class="link" href="#contacto" data-asunto="Automatización e IA">¿Quieres integrar IA en tu empresa? Hablemos →</a></p>
     </div>
   </div>
 </section>
@@ -649,16 +858,17 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
 
   /* scroll: progress, nav, back-to-top, timeline */
-  const root = document.documentElement, nav = $('#nav'), totop = $('#totop'), tl = $('#tl');
+  const root = document.documentElement, nav = $('#nav'), totop = $('#totop'), tl = $('#tl'), route = $('#route');
   let ticking = false;
   function onScroll(){
     const max = root.scrollHeight - innerHeight, y = scrollY;
     root.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
     nav.classList.toggle('scrolled', y > 20);
     totop.classList.toggle('show', y > innerHeight * .8);
-    const r = tl.getBoundingClientRect();
-    const t = Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height));
-    tl.style.setProperty('--tp', t.toFixed(3));
+    [[tl, '--tp'], [route, '--rp']].forEach(([el, prop]) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty(prop, Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height)).toFixed(3));
+    });
     ticking = false;
   }
   addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
@@ -724,7 +934,8 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     aplicaciones:{n:13, t:'Aplicaciones a medida'},
     web:{n:13, t:'Webs y presencia digital'},
     automatizacion:{n:13, t:'Automatización e IA'},
-    tesis:{t:'Informe de investigación · vista previa', list:['assets/tesis-p1.jpg','assets/tesis-p47.jpg','assets/tesis-p57.jpg']}
+    tesis:{t:'Informe de investigación 2026 · vista previa', list:['assets/tesis-p1.jpg','assets/tesis-p47.jpg','assets/tesis-p57.jpg']},
+    tesis2020:{t:'Proyecto de grado 2020 · vista previa', list:['assets/tesis2020-p1.jpg','assets/tesis2020-p124.jpg','assets/tesis2020-p148.jpg']}
   };
   const v = $('#viewer'), img = $('#vImg'), strip = $('#vStrip'), title = $('#vTitle'), pdf = $('#vPdf');
   let pages = [], i = 0, cur, lastFocus;
@@ -749,6 +960,24 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   $$('[data-open]').forEach(b => b.onclick = () => open(b.dataset.open));
   $$('[data-deck]').forEach(b => act(b, () => open(b.dataset.deck)));
   $$('[data-thesis]').forEach(f => act(f, () => open('tesis', +f.dataset.thesis)));
+  $$('[data-thesis2020]').forEach(f => act(f, () => open('tesis2020', +f.dataset.thesis2020)));
+
+  /* research tabs */
+  const tabs = $$('.tab[role=tab]');
+  function selectTab(tab, focus){
+    tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      $('#' + t.getAttribute('aria-controls')).hidden = !on; });
+    $$('#' + tab.getAttribute('aria-controls') + ' .reveal').forEach(el => el.classList.add('in'));
+    if(focus) tab.focus();
+  }
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if(d){ e.preventDefault(); selectTab(tabs[(k + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  $$('[data-goto-tab]').forEach(b => b.addEventListener('click', () => selectTab($('#' + b.dataset.gotoTab), true)));
   $('#vPrev').onclick = () => show(i - 1); $('#vNext').onclick = () => show(i + 1); $('#vClose').onclick = close;
   $('#vStage').addEventListener('click', e => { if(e.target.id === 'vStage') close(); });
   let tx = null;
@@ -789,5 +1018,6 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
 })();
 </script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
+<script src="assets/ai-lab.config.js"></script><script src="assets/ai-lab.js" defer></script>
 </body>
 </html>

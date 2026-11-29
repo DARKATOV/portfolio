@@ -1,0 +1,45 @@
+# Laboratorio de IA de atoperez.dev — Cloudflare Worker
+# Despliegue: npx wrangler deploy   ·   Desarrollo local: npx wrangler dev
+name = "atoperez-ai-lab"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Almacén para límites (visitante y tope diario) y caché de la lista de modelos.
+# Crea el namespace con:  npx wrangler kv namespace create LAB_KV
+# y pega aquí el id que devuelve.
+[[kv_namespaces]]
+binding = "LAB_KV"
+id = "REEMPLAZAR_CON_ID_KV"
+
+[vars]
+# Orígenes con permiso CORS (lista separada por comas, sin barra final).
+ALLOWED_ORIGINS = "https://atoperez.dev,https://darkatov.github.io,http://localhost:8766,http://127.0.0.1:8766"
+# Mensajes por visitante y día (UTC). El modo «comparar» cuenta como 1 mensaje.
+MESSAGES_PER_VISITOR = "3"
+# Tope global de llamadas a proveedores por día (UTC). Al superarlo, la API responde 503 "budget".
+DAILY_CALL_CAP = "200"
+# Máximo de modelos consultados en el modo «comparar».
+COMPARE_MAX = "12"
+# Máximo de modelos que se ofrecen por proveedor.
+MAX_MODELS_PER_PROVIDER = "6"
+# Longitud máxima del mensaje (caracteres).
+MAX_CHARS = "1000"
+# Listas blancas de modelos (ids separados por comas). Vacía = filtro automático.
+# Turnstile: el hostname del token debe ser uno de los hosts públicos de ALLOWED_ORIGINS
+# (localhost/127.0.0.1 nunca cuentan). ALLOW_LOCAL_CAPTCHA = "1" desactiva esa comprobación
+# SOLO para desarrollo local (en .dev.vars, con las claves de prueba). No lo definas aquí
+# ni en producción.
+# ALLOW_LOCAL_CAPTCHA = ""
+ANTHROPIC_MODELS ="claude-fable-5-2,claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5"
+GEMINI_MODELS = ""
+OPENAI_MODELS = ""
+
+# SECRETOS — nunca en este archivo ni en el repositorio. Se configuran con:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put OPENAI_API_KEY
+#   npx wrangler secret put TURNSTILE_SECRET
+#   npx wrangler secret put IP_SALT   (obligatoria, ≥ 16 caracteres; sin ella la API responde 503)
+# Un proveedor sin clave simplemente no aparece en la lista de modelos.
+# En local se leen de .dev.vars (ver .dev.vars.example).
