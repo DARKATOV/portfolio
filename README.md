@@ -1,5 +1,7 @@
 # atoperez.dev
 
+> Traspaso del proyecto (estado, arquitectura, reglas y pendientes): [HANDOFF.md](HANDOFF.md)
+
 Web personal de Antonio Leonardo (Ato) Pérez Pereira, con el estilo de [Ato Labs](https://atolabsofficial.com/).
 
 - `site/` — sitio estático (HTML, CSS y JS sin build) y sus `assets/`.
