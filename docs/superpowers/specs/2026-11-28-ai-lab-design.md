@@ -30,7 +30,11 @@ Máximo 3 mensajes por visitante, captcha antes de cada envío. Demuestra la cap
 - `GET /api/models` → `{ providers:[{id,name,models:[{id,name}]}], limits:{messagesPerVisitor,maxChars}, remaining }`.
   Solo aparecen proveedores con clave configurada. Lista de modelos obtenida de cada API de modelos, filtrada y cacheada.
 - `POST /api/chat` `{ mode:"single"|"compare", provider?, model?, message, token }` →
-  `{ remaining, results:[{provider,providerName,model,modelName,ok,text?,error?,ms}] }`.
+  `{ remaining, results:[{provider,providerName,model,modelName,ok,text?,error?,ms,usage?,cost?}] }`.
+  - `usage: {input, output}`: tokens que informa el proveedor (solo si la respuesta es correcta).
+  - `cost: {usd, eur}`: coste aproximado (tabla `src/pricing.js` y tipo `USD_EUR`).
+  - «compare» consulta **un modelo por proveedor**, el mejor (`<PROVEEDOR>_BEST` o el primero no ligero),
+    como mucho `COMPARE_MAX`. (Cambio del 29-11-2026; antes era un reparto por turnos.)
   400 entrada inválida · 403 captcha · 429 límite de visitante · 503 tope diario o sin proveedores.
 - CORS solo para los orígenes permitidos (atoperez.dev, darkatov.github.io, localhost).
 
