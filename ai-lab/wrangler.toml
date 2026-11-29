@@ -31,6 +31,8 @@ MOONSHOT_BEST = ""
 ZAI_BEST = ""
 # Máximo de modelos que se ofrecen por proveedor.
 MAX_MODELS_PER_PROVIDER = "6"
+# Tipo de cambio para el coste aproximado en euros (1 USD = USD_EUR €). Precios en src/pricing.js.
+USD_EUR = "0.87"
 # Longitud máxima del mensaje (caracteres).
 MAX_CHARS = "1000"
 # Listas blancas de modelos (ids separados por comas). Vacía = filtro automático.
