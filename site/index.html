@@ -297,16 +297,6 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 .chips .tag:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px)}
 @media (max-width:760px){.edu{grid-template-columns:1fr}}
 
-/* ---------- academy ---------- */
-.academy{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
-.course{border:1px solid var(--ink-3);padding:30px 26px;position:relative;background:var(--ink);transition:border-color .35s,transform .45s var(--ease),box-shadow .45s}
-.course:hover{border-color:var(--red);transform:translateY(-6px);box-shadow:0 24px 50px rgba(215,20,31,.14)}
-.course .soon{position:absolute;top:-1px;right:-1px;background:var(--red);font:700 11px/1 var(--body);letter-spacing:.14em;padding:7px 10px 7px 22px}
-.course .soon::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.25}}
-.course h3{font-size:20px;margin:18px 0 10px}
-.course p{color:var(--muted);font-size:15px}
-@media (max-width:860px){.academy{grid-template-columns:1fr}}
 
 /* ---------- contact ---------- */
 .cta{background:linear-gradient(160deg,#e01822,var(--red-2));padding:96px 0;overflow:hidden}
@@ -397,7 +387,6 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
       <li><a href="#investigacion">Investigación</a></li>
       <li><a href="#experiencia">Experiencia</a></li>
       <li><a href="#formacion">Formación</a></li>
-      <li><a href="#academy">Academy</a></li>
       <li><a href="#laboratorio-ia">IA Lab</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
@@ -413,9 +402,8 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   <a href="#investigacion" style="--i:3">Investigación</a>
   <a href="#experiencia" style="--i:4">Experiencia</a>
   <a href="#formacion" style="--i:5">Formación</a>
-  <a href="#academy" style="--i:6">Academy</a>
-  <a href="#laboratorio-ia" style="--i:7">Laboratorio IA</a>
-  <a href="#contacto" style="--i:8">Contacto</a>
+  <a href="#laboratorio-ia" style="--i:6">Laboratorio IA</a>
+  <a href="#contacto" style="--i:7">Contacto</a>
 </div>
 
 <header class="hero" id="inicio">
@@ -705,23 +693,6 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   </div>
 </section>
 
-<section id="academy" class="grid-bg">
-  <div class="wrap">
-    <span class="eyebrow reveal">Ato Labs Academy · Próximamente</span>
-    <h2 class="reveal">Cursos en preparación<br><span class="grey">para profesionales y empresas.</span></h2>
-    <p class="lead reveal">Formación práctica basada en proyectos reales. Escríbeme con el asunto «Cursos de Ato Labs Academy» y te aviso cuando abran las plazas.</p>
-    <div class="academy">
-      <div class="course reveal" style="--i:0"><span class="soon">PRÓXIMAMENTE</span><span class="eyebrow">Curso 01</span><h3>Mantenimiento asistido por IA con Google</h3><p>Monta un GMAO para pymes con Hojas de cálculo, Apps Script y un asistente de IA supervisado.</p></div>
-      <div class="course reveal" style="--i:1"><span class="soon">PRÓXIMAMENTE</span><span class="eyebrow">Curso 02</span><h3>Automatización con IA para pymes</h3><p>Make, n8n y Google para eliminar tareas repetitivas: correo, WhatsApp, facturas y datos.</p></div>
-      <div class="course reveal" style="--i:2"><span class="soon">PRÓXIMAMENTE</span><span class="eyebrow">Curso 03</span><h3>Python y datos aplicados a la empresa</h3><p>De la hoja de cálculo al script: extracción, limpieza y cuadros de mando.</p></div>
-    </div>
-    <div class="btns reveal">
-      <a class="btn red" href="#contacto" data-asunto="Cursos de Ato Labs Academy">Avísame cuando abran <span class="arr">→</span></a>
-      <a class="btn" href="https://atolabsofficial.com/academy/" target="_blank" rel="noopener">Ato Labs Academy ↗</a>
-    </div>
-  </div>
-</section>
-
 <section class="ail grid-bg" id="laboratorio-ia" aria-labelledby="ail-title">
   <div class="wrap">
     <span class="eyebrow reveal">Laboratorio de IA</span>
@@ -814,7 +785,6 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
             <option>Automatización e IA</option>
             <option>Propuesta de colaboración</option>
             <option>Oferta de empleo</option>
-            <option>Cursos de Ato Labs Academy</option>
             <option>Información general</option>
             <option value="Otro">Otro</option>
           </select>
