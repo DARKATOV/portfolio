@@ -170,24 +170,23 @@ test("compatibles: errores HTTP, filtros y vacíos → mensajes cortos sin el cu
 
 // ---------- Comparar ----------
 
-test("compare incluye los proveedores nuevos (reparto por turnos) y un fallo queda aislado", async () => {
+test("compare incluye el mejor modelo de los 6 proveedores y un fallo queda aislado", async () => {
   const { env, mock } = env6();
   mock.on(isCompatibleChat("xai"), () => jsonResponse({ error: { message: `caído ${EXTRA_SECRETS.XAI_API_KEY}` } }, 500));
   mock.on(isCompatibleChat("zai"), (r) => {
-    if (r.json().model === "glm-4.5") throw new TypeError("fallo de red");
+    if (r.json().model === "glm-4.6") throw new TypeError("fallo de red");
     return jsonResponse({ choices: [{ message: { role: "assistant", content: `Hola desde ${r.json().model}` }, finish_reason: "stop" }] });
   });
   const { status, body, text } = await call(env, postChat(compare()));
   assert.equal(status, 200);
   assert.equal(body.remaining, 2);
-  // Tope 12 entre 6 proveedores → 2 modelos de cada uno, en orden de proveedor.
-  assert.equal(body.results.length, 12);
+  // Un modelo (el mejor) por compañía, en orden de proveedor.
   assert.deepEqual(
-    [...new Set(body.results.map((r) => r.provider))],
-    ["anthropic", "google", "openai", "xai", "moonshot", "zai"],
+    body.results.map((r) => `${r.provider}/${r.model}`),
+    ["anthropic/claude-fable-5-2", "google/gemini-3-pro-preview", "openai/gpt-5", "xai/grok-4", "moonshot/kimi-k2-thinking", "zai/glm-4.6"],
   );
   const failed = body.results.filter((r) => !r.ok).map((r) => `${r.provider}/${r.model}`);
-  assert.deepEqual(failed, ["xai/grok-4-fast", "xai/grok-4", "zai/glm-4.5"]);
+  assert.deepEqual(failed, ["xai/grok-4", "zai/glm-4.6"]);
   for (const r of body.results) {
     if (r.ok) assert.equal(r.text, `Hola desde ${r.model}`);
     else assert.ok(!("text" in r));

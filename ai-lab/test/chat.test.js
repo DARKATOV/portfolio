@@ -120,7 +120,7 @@ test("tope diario global → 503 budget sin consumir la cuota del visitante", as
 });
 
 test("compare necesita tantas llamadas como modelos: si no caben en el tope → 503 budget", async () => {
-  const { env, kv } = makeEnv({ DAILY_CALL_CAP: "5" });
+  const { env, kv } = makeEnv({ DAILY_CALL_CAP: "2" });
   const { status, body } = await call(env, postChat(compare()));
   assert.equal(status, 503);
   assert.equal(body.error, "budget");
@@ -333,29 +333,14 @@ test("openai: refusal y contenido vacío → ok:false", async () => {
 
 // ---------- Comparar ----------
 
-test("compare: un resultado por modelo (tope COMPARE_MAX), orden proveedor→lista, cuenta como 1 mensaje", async () => {
+test("compare: el mejor modelo de cada compañía (uno por proveedor), cuenta como 1 mensaje", async () => {
   const { env, mock, kv } = makeEnv();
   const { status, body } = await call(env, postChat(compare("¿Qué es la entropía?")));
   assert.equal(status, 200);
   assert.equal(body.remaining, 2, "compare cuenta como UN mensaje");
-  // 4 Anthropic + 6 Google + 4 OpenAI = 14 → tope 12 repartido por turnos (4/4/4).
-  assert.equal(body.results.length, 12);
   assert.deepEqual(
     body.results.map((r) => `${r.provider}/${r.model}`),
-    [
-      "anthropic/claude-fable-5-2",
-      "anthropic/claude-opus-5-5",
-      "anthropic/claude-sonnet-5-5",
-      "anthropic/claude-haiku-5-5",
-      "google/gemini-3-pro-preview",
-      "google/gemini-2.5-pro",
-      "google/gemini-2.5-flash",
-      "google/gemini-2.5-flash-lite",
-      "openai/gpt-5",
-      "openai/gpt-5-mini",
-      "openai/o4-mini",
-      "openai/chatgpt-4o-latest",
-    ],
+    ["anthropic/claude-fable-5-2", "google/gemini-3-pro-preview", "openai/gpt-5"],
   );
   for (const r of body.results) {
     assert.equal(r.ok, true);
@@ -364,15 +349,15 @@ test("compare: un resultado por modelo (tope COMPARE_MAX), orden proveedor→lis
     assert.equal(typeof r.providerName, "string");
     assert.equal(typeof r.modelName, "string");
   }
-  assert.equal(providerCalls(mock).length, 12);
+  assert.equal(providerCalls(mock).length, 3);
   const today = new Date().toISOString().slice(0, 10);
-  assert.equal(kv.map.get(`g:${today}`), "12", "el tope global cuenta llamadas reales");
+  assert.equal(kv.map.get(`g:${today}`), "3", "el tope global cuenta llamadas reales");
 });
 
-test("compare sin tope efectivo: todos los modelos de todos los proveedores", async () => {
-  const { env } = makeEnv({ COMPARE_MAX: "100" });
+test("compare: COMPARE_MAX limita el número de compañías", async () => {
+  const { env } = makeEnv({ COMPARE_MAX: "2" });
   const { body } = await call(env, postChat(compare()));
-  assert.equal(body.results.length, 14);
+  assert.deepEqual(body.results.map((r) => r.provider), ["anthropic", "google"]);
 });
 
 test("compare: si un proveedor falla, solo sus resultados son ok:false", async () => {
@@ -389,7 +374,7 @@ test("compare: si un proveedor falla, solo sus resultados son ok:false", async (
   assert.equal(status, 200);
   assert.equal(body.remaining, 2);
   const failed = body.results.filter((r) => !r.ok).map((r) => r.model);
-  assert.deepEqual(failed, ["gemini-3-pro-preview", "gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.5-flash-lite", "o4-mini"]);
+  assert.deepEqual(failed, ["gemini-3-pro-preview"]);
   for (const r of body.results) {
     if (r.ok) assert.equal(r.text, `Hola desde ${r.model}`);
     else {

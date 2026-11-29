@@ -151,7 +151,7 @@ test("compare: el límite se comprueba y reserva antes de llamar (captcha invál
 });
 
 test("compare: tope global insuficiente → 503 budget sin gastar la comparación", async () => {
-  const { env, kv } = makeEnv({ DAILY_CALL_CAP: "5" });
+  const { env, kv } = makeEnv({ DAILY_CALL_CAP: "2" });
   assert.equal((await call(env, postChat(compare()))).status, 503);
   assert.deepEqual(kv.keys("c:"), []);
 });

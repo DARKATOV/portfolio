@@ -186,23 +186,31 @@ export async function getModelList(env) {
   return providers;
 }
 
+// Modelos «ligeros» (más baratos y rápidos): en «comparar» se prefieren los demás.
+const LIGHT_MODEL = /(^|[-.])(mini|nano|lite|flash|fast|haiku|small|tiny|air|instant)([-.]|$)/i;
+
 /**
- * Modelos a consultar en «comparar»: reparto por turnos entre proveedores hasta
- * COMPARE_MAX (para que ninguno se quede fuera), devueltos en orden proveedor → lista.
+ * Mejor modelo de un proveedor para «comparar»:
+ * 1. `<PROVEEDOR>_BEST` (p. ej. ANTHROPIC_BEST) si está en su lista;
+ * 2. si no, el primero de la lista que no sea una variante ligera;
+ * 3. si todos son ligeros, el primero.
+ * Las listas ya vienen ordenadas de más reciente/capaz a menos.
  */
-export function compareTargets(providers, max) {
-  const picked = providers.map(() => []);
-  let total = 0;
-  for (let round = 0; total < max; round++) {
-    let added = false;
-    providers.forEach((p, i) => {
-      if (total < max && round < p.models.length) {
-        picked[i].push(p.models[round]);
-        total++;
-        added = true;
-      }
-    });
-    if (!added) break;
-  }
-  return providers.flatMap((p, i) => picked[i].map((m) => ({ provider: p, model: m })));
+export function bestModel(provider, env = {}) {
+  const models = provider.models || [];
+  const wanted = String(env[`${provider.id.toUpperCase()}_BEST`] ?? "").trim();
+  return (wanted && models.find((m) => m.id === wanted))
+    || models.find((m) => !LIGHT_MODEL.test(m.id))
+    || models[0];
+}
+
+/**
+ * Modelos a consultar en «comparar»: el mejor modelo de cada compañía (uno por
+ * proveedor), en el orden fijo de proveedores y como mucho `max`.
+ */
+export function compareTargets(providers, max, env = {}) {
+  return providers
+    .map((p) => ({ provider: p, model: bestModel(p, env) }))
+    .filter((t) => t.model)
+    .slice(0, Math.max(0, max));
 }

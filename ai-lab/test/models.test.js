@@ -13,7 +13,7 @@ import {
   jsonResponse,
   makeEnv,
 } from "./_helpers.js";
-import { CACHE_KEY, CACHE_TTL, compareTargets, filterGoogleModels, filterOpenAIModels, selectAnthropicModels } from "../src/models.js";
+import { CACHE_KEY, CACHE_TTL, bestModel, compareTargets, filterGoogleModels, filterOpenAIModels, selectAnthropicModels } from "../src/models.js";
 
 const ids = (list) => list.map((m) => m.id);
 const byProvider = (body, id) => body.providers.find((p) => p.id === id);
@@ -163,15 +163,26 @@ test("la caché se ignora si cambia la configuración de claves", async () => {
   assert.ok(mock.calls.length > 0);
 });
 
-test("compareTargets reparte por turnos hasta el tope y respeta el orden", () => {
+test("compareTargets: el mejor modelo de cada compañía, uno por proveedor, en orden y con tope", () => {
   const providers = [
-    { id: "anthropic", models: [{ id: "a1" }, { id: "a2" }, { id: "a3" }, { id: "a4" }] },
-    { id: "google", models: [{ id: "g1" }, { id: "g2" }, { id: "g3" }, { id: "g4" }, { id: "g5" }, { id: "g6" }] },
-    { id: "openai", models: [{ id: "o1" }] },
+    { id: "anthropic", models: [{ id: "claude-fable-5-2" }, { id: "claude-haiku-5-5" }] },
+    { id: "google", models: [{ id: "gemini-3-flash" }, { id: "gemini-3-pro" }] },
+    { id: "openai", models: [{ id: "gpt-5-mini" }, { id: "gpt-5" }] },
+    { id: "xai", models: [{ id: "grok-4-fast" }, { id: "grok-4" }] },
+    { id: "zai", models: [{ id: "glm-4.5-flash" }] },
   ];
-  const picked = compareTargets(providers, 7).map((t) => t.model.id);
-  assert.deepEqual(picked, ["a1", "a2", "a3", "g1", "g2", "g3", "o1"]);
-  assert.equal(compareTargets(providers, 100).length, 11);
+  const pick = (max, env) => compareTargets(providers, max, env).map((t) => `${t.provider.id}/${t.model.id}`);
+  assert.deepEqual(pick(12), ["anthropic/claude-fable-5-2", "google/gemini-3-pro", "openai/gpt-5", "xai/grok-4", "zai/glm-4.5-flash"]);
+  assert.deepEqual(pick(2), ["anthropic/claude-fable-5-2", "google/gemini-3-pro"]);
+  // <PROVEEDOR>_BEST manda si el modelo está en la lista; si no, se ignora.
+  assert.deepEqual(pick(12, { ANTHROPIC_BEST: "claude-haiku-5-5", OPENAI_BEST: "no-existe" }).slice(0, 3),
+    ["anthropic/claude-haiku-5-5", "google/gemini-3-pro", "openai/gpt-5"]);
+});
+
+test("bestModel: evita variantes ligeras (mini, nano, lite, flash, fast, haiku, air)", () => {
+  const ids = ["x-mini", "x-nano", "x-flash-lite", "x-fast", "claude-haiku-5-5", "glm-4.5-air", "x-pro"];
+  assert.equal(bestModel({ id: "p", models: ids.map((id) => ({ id })) }).id, "x-pro");
+  assert.equal(bestModel({ id: "p", models: [{ id: "a-mini" }, { id: "b-nano" }] }).id, "a-mini");
 });
 
 test("rutas: 404 desconocida, 405 método incorrecto", async () => {
