@@ -439,7 +439,8 @@
         const ms = 600 + Math.round(Math.random() * 1600);
         return delay(ms).then(() => ({
           provider: t.p.id, providerName: t.p.name, model: t.m.id, modelName: t.m.name,
-          ok: true, text: mockAnswer(t.p, t.m, body.message, i), ms: ms
+          ok: true, text: mockAnswer(t.p, t.m, body.message, i), ms: ms,
+          usage: { input: 60 + Math.round(body.message.length / 4), output: 120 + Math.round(Math.random() * 180) }
         }));
       }));
       return { status: 200, data: { remaining: Math.max(0, limit - used - 1), results: results } };
@@ -527,12 +528,25 @@
         ok: r.ok === true && typeof r.text === 'string' && r.text.trim() !== '',
         text: str(r.text, 40000),
         error: str(r.error, 300),
-        ms: num(r.ms, NaN)
+        ms: num(r.ms, NaN),
+        usage: parseUsage(r.usage)
       }));
+    }
+    function parseUsage(u) {
+      if (!u || typeof u !== 'object') return null;
+      const i = Math.max(0, Math.floor(num(u.input, 0)));
+      const o = Math.max(0, Math.floor(num(u.output, 0)));
+      return (i || o) ? { input: i, output: o } : null;
     }
     function fmtSec(ms) {
       const s = Math.max(0, ms) / 1000;
       try { return s.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s'; } catch (_) { return s.toFixed(1) + ' s'; }
+    }
+    function fmtInt(n) {
+      try { return n.toLocaleString('es-ES'); } catch (_) { return String(n); }
+    }
+    function tokensText(u) {
+      return fmtInt(u.input + u.output) + ' tokens';
     }
     function questionNode(ctx) {
       const q = el('div', 'ail-q');
@@ -546,12 +560,22 @@
       const head = el('header', 'ail-card-head');
       head.appendChild(el('span', 'ail-badge', r.providerName));
       head.appendChild(el('h3', 'ail-card-model', r.modelName));
+      const meta = el('div', 'ail-meta');
       if (isFinite(r.ms)) {
         const t = el('span', 'ail-ms');
         t.appendChild(el('span', 'ail-sr', 'Tiempo de respuesta: '));
         t.appendChild(document.createTextNode(fmtSec(r.ms)));
-        head.appendChild(t);
+        meta.appendChild(t);
       }
+      if (r.usage) {
+        const k = el('span', 'ail-tok');
+        k.title = 'Entrada: ' + fmtInt(r.usage.input) + ' · Salida: ' + fmtInt(r.usage.output) + ' (tokens medidos por el proveedor)';
+        k.appendChild(el('span', 'ail-sr', 'Tokens consumidos: '));
+        k.appendChild(document.createTextNode(tokensText(r.usage)));
+        k.appendChild(el('small', null, fmtInt(r.usage.input) + ' entrada · ' + fmtInt(r.usage.output) + ' salida'));
+        meta.appendChild(k);
+      }
+      if (meta.firstChild) head.appendChild(meta);
       c.appendChild(head);
       const body = el('div', 'ail-text');
       if (r.ok) format(r.text, body);

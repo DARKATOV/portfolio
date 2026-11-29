@@ -413,3 +413,29 @@ test("ningún secreto aparece en ninguna respuesta (éxitos, errores y fallos de
     assert.ok(!text.includes("echo "), "no se reenvía el cuerpo del proveedor");
   }
 });
+
+// ---------- Uso de tokens ----------
+
+test("usage: cada resultado trae los tokens de entrada y salida de su proveedor", async () => {
+  const { env, mock } = makeEnv();
+  mock.on(isGoogleGen, () => jsonResponse({
+    candidates: [{ content: { parts: [{ text: "Hola" }] }, finishReason: "STOP" }],
+    usageMetadata: { promptTokenCount: 7, candidatesTokenCount: 3, thoughtsTokenCount: 4 },
+  }));
+  mock.on(isOpenAIChat, () => jsonResponse({
+    choices: [{ message: { role: "assistant", content: "Hola" }, finish_reason: "stop" }],
+    usage: { prompt_tokens: 12, completion_tokens: 8, total_tokens: 20 },
+  }));
+  const { body } = await call(env, postChat(compare()));
+  const byProvider = Object.fromEntries(body.results.map((r) => [r.provider, r.usage]));
+  assert.deepEqual(byProvider.anthropic, { input: 10, output: 5 });
+  assert.deepEqual(byProvider.google, { input: 7, output: 7 }, "el pensamiento cuenta como salida");
+  assert.deepEqual(byProvider.openai, { input: 12, output: 8 });
+});
+
+test("usage: si la API no informa del uso, el resultado no trae el campo", async () => {
+  const { env } = makeEnv();
+  const { body } = await call(env, postChat(single("openai", "gpt-5")));
+  assert.equal(body.results[0].ok, true);
+  assert.ok(!("usage" in body.results[0]));
+});

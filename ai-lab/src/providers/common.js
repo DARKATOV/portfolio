@@ -35,3 +35,12 @@ export function errorForStatus(status) {
   if (status >= 500) return ERRORS.unavailable;
   return ERRORS.unknown;
 }
+
+/** Uso de tokens normalizado {input, output} (enteros ≥ 0) o undefined si no hay datos. */
+export function normalizeUsage(input, output) {
+  const n = (v) => (Number.isFinite(Number(v)) && Number(v) >= 0 ? Math.round(Number(v)) : null);
+  const i = n(input);
+  const o = n(output);
+  if (i === null && o === null) return undefined;
+  return { input: i ?? 0, output: o ?? 0 };
+}

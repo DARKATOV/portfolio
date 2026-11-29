@@ -1,7 +1,7 @@
 // Google (Gemini) vía REST: generativelanguage.googleapis.com/v1beta.
 
 import { TimeoutError, fetchWithTimeout, getFetch } from "../util.js";
-import { ERRORS, SYSTEM, TIMEOUT_MS, errorForStatus } from "./common.js";
+import { ERRORS, SYSTEM, TIMEOUT_MS, errorForStatus, normalizeUsage } from "./common.js";
 
 export const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
 
@@ -27,7 +27,7 @@ export async function listGoogleModels(env) {
   return out;
 }
 
-/** Envía un mensaje a un modelo de Gemini. Nunca lanza: devuelve {ok, text|error}. */
+/** Envía un mensaje a un modelo de Gemini. Nunca lanza: devuelve {ok, text, usage?|error}. */
 export async function callGoogle(env, model, message) {
   const url = `${GEMINI_BASE}/models/${encodeURIComponent(model)}:generateContent`;
   const body = {
@@ -72,5 +72,10 @@ export async function callGoogle(env, model, message) {
     return { ok: false, error: ERRORS.empty };
   }
   if (SAFETY_FINISH.has(candidate.finishReason)) return { ok: false, error: ERRORS.safety };
-  return { ok: true, text };
+  // Los tokens de pensamiento se facturan como salida.
+  const meta = data.usageMetadata || {};
+  const hasOutput = meta.candidatesTokenCount !== undefined || meta.thoughtsTokenCount !== undefined;
+  const output = hasOutput ? (Number(meta.candidatesTokenCount) || 0) + (Number(meta.thoughtsTokenCount) || 0) : undefined;
+  const usage = normalizeUsage(meta.promptTokenCount, output);
+  return usage ? { ok: true, text, usage } : { ok: true, text };
 }

@@ -161,7 +161,9 @@ async function runOne(env, target, message) {
   }
   const ms = Date.now() - started;
   const result = { ...describe(target), ok: out?.ok === true, ms };
-  if (result.ok) result.text = String(out.text);
-  else result.error = typeof out?.error === "string" ? out.error : ERRORS.unknown;
+  if (result.ok) {
+    result.text = String(out.text);
+    if (out.usage) result.usage = { input: out.usage.input, output: out.usage.output };
+  } else result.error = typeof out?.error === "string" ? out.error : ERRORS.unknown;
   return result;
 }

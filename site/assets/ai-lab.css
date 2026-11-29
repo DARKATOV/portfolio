@@ -105,7 +105,10 @@
 .ail-badge{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:6px 9px;border:1px solid currentColor;font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ail-c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ail-badge::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
 .ail-card-model{min-width:0;margin:0;font:800 17px/1.2 var(--display);color:#fff;overflow-wrap:anywhere}
-.ail-ms{margin-left:auto;font:600 12px/1 var(--body);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ail-meta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right}
+.ail-ms{font:600 12px/1 var(--body);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ail-tok{font:700 12px/1.2 var(--body);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ail-tok small{display:block;margin-top:2px;font:500 11px/1.2 var(--body);color:var(--muted)}
 
 /* formatted answer */
 .ail-text{max-width:78ch;font-size:15px;line-height:1.7;color:#dbdbdb;overflow-wrap:anywhere}
