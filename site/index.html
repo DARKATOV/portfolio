@@ -260,26 +260,21 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 @keyframes float{50%{transform:translateY(-10px)}}
 @media (max-width:760px){.crypto{grid-template-columns:1fr;justify-items:start;gap:28px}.medal-wrap{width:190px;height:190px}.medal{width:140px;height:140px}.medal b{font-size:46px}}
 
-/* ---------- timeline ---------- */
-.tl{position:relative;margin-top:48px;border-left:2px solid var(--ink-3);padding-left:30px;display:grid;gap:44px}
-.tl::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:calc(var(--tp,0) * 100%);background:var(--red);box-shadow:0 0 12px rgba(215,20,31,.7)}
-.tl .item{position:relative}
-.tl .item::before{content:"";position:absolute;left:-39px;top:5px;width:16px;height:16px;background:var(--ink);border:3px solid var(--red);transition:transform .4s var(--ease)}
-.tl .item:hover::before{transform:rotate(45deg)}
-.tl .item.now::before{background:var(--red);box-shadow:0 0 0 0 rgba(215,20,31,.6);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 12px rgba(215,20,31,0)}100%{box-shadow:0 0 0 0 rgba(215,20,31,0)}}
-.tl .when{font:600 12px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.tl h3{font-size:21px;margin:10px 0 2px}
-.tl .org{color:var(--red);font-weight:600}
-.tl p{color:#c9c9cf;margin-top:8px;max-width:760px}
-.tl .tags{margin-top:12px}
-.tl .tag{background:var(--ink-2);border-color:var(--ink-3);color:#dbdbdb}
-.other{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.other div{background:var(--ink);padding:18px;transition:background .3s}
-.other div:hover{background:#141417}
-.other b{display:block;font-size:15px}
-.other span{font-size:13px;color:var(--muted)}
-@media (max-width:760px){.other{grid-template-columns:1fr}}
+/* ---------- trayectoria: franja de empresas ---------- */
+.logos{margin-top:44px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.logos-row{display:flex;width:max-content;animation:marquee 46s linear infinite}
+.logos:hover .logos-row,.logos:focus-within .logos-row{animation-play-state:paused}
+.logos ul{display:flex;gap:18px;padding-right:18px;list-style:none}
+.co{flex:none;display:flex;align-items:center;gap:14px;min-width:250px;padding:16px 20px;border:1px solid var(--ink-3);background:var(--ink);transition:border-color .3s,transform .4s var(--ease)}
+.co:hover{border-color:var(--red);transform:translateY(-3px)}
+.co-mark{flex:none;display:grid;place-items:center;width:46px;height:46px;background:var(--red);color:#fff;font:800 16px/1 var(--display);letter-spacing:.02em}
+.co-mark.alt{background:#fff;color:var(--ink)}
+.co img.co-mark{border-radius:50%;background:none;box-shadow:0 0 0 1.5px #fff}
+.co b{display:block;font:700 15px/1.25 var(--display)}
+.co small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.tl-sum{margin-top:26px;color:var(--muted);font-size:15px}
+.tl-sum b{color:#fff}
 
 /* ---------- education ---------- */
 .edu{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
@@ -367,6 +362,10 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   .fade{opacity:1}
   .rot b:first-child{opacity:1;transform:none}
   .hero-side{clip-path:none}
+  .logos{-webkit-mask-image:none;mask-image:none}
+  .logos-row{width:auto}
+  .logos ul{flex-wrap:wrap;padding-right:0}
+  .logos ul[aria-hidden]{display:none}
 }
 </style>
 <link rel="stylesheet" href="assets/ai-lab.css">
@@ -621,42 +620,32 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   <div class="wrap">
     <span class="eyebrow reveal">Experiencia</span>
     <h2 class="reveal">Trayectoria</h2>
-    <div class="tl" id="tl">
-      <div class="item now reveal">
-        <span class="when">2024 – actualidad · Ato Labs</span>
-        <h3>Consultor de soluciones tecnológicas y director de proyectos <span class="emp free">Autónomo</span></h3>
-        <span class="org">Ato Labs · Galicia y remoto</span>
-        <p>Dos años diseñando e implantando soluciones tecnológicas y de automatización para distintas empresas: diseño de sistemas, arquitectura de datos, cloud y Google Workspace, ciberseguridad y dirección de proyectos.</p>
-        <p>Destacado: consultoría y análisis de viabilidad técnica de un software de gestión multiplataforma (Flutter) para una empresa del sector inmobiliario, con integraciones vía API, indicadores de gestión, escalabilidad SaaS e IA aplicada.</p>
-        <div class="tags"><span class="tag">Arquitectura</span><span class="tag">Google Cloud</span><span class="tag">Workspace</span><span class="tag">Flutter</span><span class="tag">Make · n8n</span><span class="tag">IA</span></div>
-      </div>
-      <div class="item reveal">
-        <span class="when">dic. 2023 – actualidad · Jornada parcial · Remoto</span>
-        <h3>Desarrollador back-end <span class="emp">Cuenta ajena</span></h3>
-        <span class="org">Kreacia Labs</span>
-        <p>Back-end y web scraping en Python a escala.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Scrapy</span><span class="tag">Beautiful Soup</span><span class="tag">Splash</span><span class="tag">Celery</span><span class="tag">GitLab</span></div>
-      </div>
-      <div class="item reveal">
-        <span class="when">may. 2022 – dic. 2023 · Contrato temporal · Remoto</span>
-        <h3>Programador full stack <span class="emp">Cuenta ajena</span></h3>
-        <span class="org">ProOil de México</span>
-        <p>Aplicación multiplataforma (Windows, Android e iOS) para la gestión operativa de la empresa.</p>
-        <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">JavaScript</span><span class="tag">BI</span></div>
-      </div>
-      <div class="item reveal">
-        <span class="when">dic. 2020 – sept. 2021 · Barcelona</span>
-        <h3>Programador full stack <span class="emp">Formación + proyecto</span></h3>
-        <span class="org">MigraCode Barcelona</span>
-        <p>Web de SOS Racisme Barcelona.</p>
-        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">SQL</span></div>
-      </div>
+    <p class="lead reveal">Más de diez años entre ingeniería, desarrollo de software y consultoría: back-end y scraping en Python, apps multiplataforma con Flutter, web y dirección de proyectos tecnológicos.</p>
+  </div>
+  <div class="logos reveal" role="region" aria-label="Empresas y organizaciones con las que he trabajado">
+    <div class="logos-row">
+      <ul>
+        <li class="co"><img class="co-mark" src="assets/logo-atolabs.png" alt="" width="46" height="46"><span><b>Ato Labs</b><small>Consultoría · 2024 – hoy</small></span></li>
+        <li class="co"><span class="co-mark" aria-hidden="true">KL</span><span><b>Kreacia Labs</b><small>Back-end · 2023 – hoy</small></span></li>
+        <li class="co"><span class="co-mark alt" aria-hidden="true">PO</span><span><b>ProOil de México</b><small>Full stack · 2022 – 2023</small></span></li>
+        <li class="co"><span class="co-mark" aria-hidden="true">MC</span><span><b>MigraCode Barcelona</b><small>Full stack · 2020 – 2021</small></span></li>
+        <li class="co"><span class="co-mark alt" aria-hidden="true">FV</span><span><b>Fed. Venezolana de eSports</b><small>Consejo ejecutivo · 2018 – hoy</small></span></li>
+        <li class="co"><span class="co-mark" aria-hidden="true">CF</span><span><b>CrowdFlower</b><small>Freelance · 2016 – 2019</small></span></li>
+        <li class="co"><span class="co-mark alt" aria-hidden="true">CG</span><span><b>Club Camurí Grande</b><small>Mantenimiento · 2015 – 2017</small></span></li>
+      </ul>
+      <ul aria-hidden="true">
+        <li class="co"><img class="co-mark" src="assets/logo-atolabs.png" alt="" width="46" height="46"><span><b>Ato Labs</b><small>Consultoría · 2024 – hoy</small></span></li>
+        <li class="co"><span class="co-mark" aria-hidden="true">KL</span><span><b>Kreacia Labs</b><small>Back-end · 2023 – hoy</small></span></li>
+        <li class="co"><span class="co-mark alt" aria-hidden="true">PO</span><span><b>ProOil de México</b><small>Full stack · 2022 – 2023</small></span></li>
+        <li class="co"><span class="co-mark" aria-hidden="true">MC</span><span><b>MigraCode Barcelona</b><small>Full stack · 2020 – 2021</small></span></li>
+        <li class="co"><span class="co-mark alt" aria-hidden="true">FV</span><span><b>Fed. Venezolana de eSports</b><small>Consejo ejecutivo · 2018 – hoy</small></span></li>
+        <li class="co"><span class="co-mark" aria-hidden="true">CF</span><span><b>CrowdFlower</b><small>Freelance · 2016 – 2019</small></span></li>
+        <li class="co"><span class="co-mark alt" aria-hidden="true">CG</span><span><b>Club Camurí Grande</b><small>Mantenimiento · 2015 – 2017</small></span></li>
+      </ul>
     </div>
-    <div class="other reveal">
-      <div><b>Consejo ejecutivo</b><span>Federación Venezolana de Deportes Electrónicos · 2018 – actualidad</span></div>
-      <div><b>Emprendedor independiente <span class="emp free">Freelance</span></b><span>CrowdFlower Inc. · 2016 – 2019</span></div>
-      <div><b>Asesor de proyectos de mantenimiento</b><span>Club Camurí Grande · 2015 – 2017</span></div>
-    </div>
+  </div>
+  <div class="wrap">
+    <p class="tl-sum reveal">Hoy: <b>consultor y director de proyectos en Ato Labs</b> y <b>desarrollador back-end en Kreacia Labs</b>. Detalle completo en <a class="link" href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">LinkedIn ↗</a>.</p>
   </div>
 </section>
 
@@ -828,14 +817,14 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
 
   /* scroll: progress, nav, back-to-top, timeline */
-  const root = document.documentElement, nav = $('#nav'), totop = $('#totop'), tl = $('#tl'), route = $('#route');
+  const root = document.documentElement, nav = $('#nav'), totop = $('#totop'), route = $('#route');
   let ticking = false;
   function onScroll(){
     const max = root.scrollHeight - innerHeight, y = scrollY;
     root.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
     nav.classList.toggle('scrolled', y > 20);
     totop.classList.toggle('show', y > innerHeight * .8);
-    [[tl, '--tp'], [route, '--rp']].forEach(([el, prop]) => {
+    [[route, '--rp']].forEach(([el, prop]) => {
       const r = el.getBoundingClientRect();
       el.style.setProperty(prop, Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height)).toFixed(3));
     });
