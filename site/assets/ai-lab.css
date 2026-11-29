@@ -218,3 +218,9 @@
 .ail-dd-opt{display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:14.5px;color:#dbdbdb;cursor:pointer;border-left:2px solid transparent;overflow-wrap:anywhere}
 .ail-dd-opt.is-active{background:var(--ink-2);color:#fff;border-left-color:var(--red)}
 .ail-dd-opt[aria-selected=true]{color:#fff;font-weight:600}
+
+/* ---------- exportar a PDF ---------- */
+.ail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px}
+.ail-pdf{cursor:pointer}
+.ail-pdf:disabled{opacity:.5;cursor:progress}
+.ail-pdf-note{font-size:13px;color:var(--muted);overflow-wrap:anywhere}

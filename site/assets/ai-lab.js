@@ -757,8 +757,32 @@
     function renderAlert(ctx, text) {
       finish([questionNode(ctx), el('p', 'ail-alert', text)]);
     }
+    function pdfBar(ctx, results) {
+      const bar = el('div', 'ail-actions');
+      const b = el('button', 'btn ail-pdf');
+      b.type = 'button';
+      b.appendChild(el('span', null, 'Descargar PDF'));
+      b.appendChild(el('span', 'arr', '↓'));
+      const note = el('span', 'ail-pdf-note', 'Guarda tu consulta con la marca Ato Labs.');
+      note.setAttribute('role', 'status');
+      b.addEventListener('click', () => {
+        if (!window.AiLabPdf || typeof window.AiLabPdf.download !== 'function') {
+          note.textContent = 'No se pudo preparar el PDF. Recarga la página e inténtalo de nuevo.';
+          return;
+        }
+        b.disabled = true;
+        note.textContent = 'Preparando el PDF…';
+        window.AiLabPdf.download({ question: ctx.message, compare: ctx.compare, results: results, logoBase: LOGO_BASE.replace(/logos\/$/, '') })
+          .then(name => { note.textContent = 'PDF descargado: ' + name; })
+          .catch(() => { note.textContent = 'No se pudo generar el PDF. Inténtalo de nuevo.'; })
+          .then(() => { b.disabled = false; });
+      });
+      bar.appendChild(b);
+      bar.appendChild(note);
+      return bar;
+    }
     function renderSingle(ctx, r) {
-      finish([questionNode(ctx), card(r)]);
+      finish([questionNode(ctx), card(r), pdfBar(ctx, [r])]);
     }
     function renderCarousel(ctx, results) {
       const n = results.length;
@@ -858,7 +882,7 @@
       wrap.appendChild(track);
       if (n > 1) wrap.appendChild(dots); else { bar.removeChild(nav); }
       set(0);
-      finish([questionNode(ctx), wrap]);
+      finish([questionNode(ctx), wrap, pdfBar(ctx, results)]);
     }
 
     function showLoading(ctx) {
