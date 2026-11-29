@@ -190,7 +190,7 @@
         ? (compare ? tr('Comparando…', 'Comparing…') : tr('Enviando…', 'Sending…'))
         : (compare ? tr('Comparar respuestas', 'Compare answers') : tr('Enviar', 'Send'));
       els.hint.textContent = compare
-        ? tr('Responden todos los modelos a la vez y verás las respuestas en un carrusel. Cuenta como un solo mensaje.', 'All models answer at once and you will see the answers in a carousel. It counts as one message.')
+        ? tr('Responde a la vez el mejor modelo de cada compañía (uno por proveedor) y verás las respuestas en un carrusel. Cuenta como un solo mensaje.', 'The best model of each company (one per provider) answers at once and you will see the answers in a carousel. It counts as one message.')
         : tr('Responde el modelo que elijas en los selectores.', 'The model you choose in the selectors answers.');
       els.captcha.hidden = !open || !needsToken();
       renderQuota();
@@ -409,7 +409,7 @@
         '',
         tr('- Las claves de API viven solo en el servidor.', '- API keys live only on the server.'),
         tr('- Cada envío se valida con captcha y cuenta para tu límite diario.', '- Every request is checked with a captcha and counts towards your daily limit.'),
-        tr('- Al comparar, todos los modelos responden a la vez.', '- When comparing, all models answer at once.'),
+        tr('- Al comparar, responde a la vez el mejor modelo de cada compañía.', '- When comparing, the best model of each company answers at once.'),
         '',
         '```js',
         'await fetch(endpoint + "/api/chat", { method: "POST", body });',
@@ -428,7 +428,7 @@
       }
       let targets = [];
       if (body.mode === 'compare') {
-        MOCK.providers.forEach(p => p.models.forEach(m => targets.push({ p: p, m: m })));
+        MOCK.providers.forEach(p => targets.push({ p: p, m: p.models[0] }));
       } else {
         const p = MOCK.providers.find(x => x.id === body.provider);
         const m = p && p.models.find(x => x.id === body.model);
@@ -601,7 +601,7 @@
       const wrap = el('div', 'ail-car');
       wrap.setAttribute('role', 'region');
       wrap.setAttribute('aria-roledescription', 'carrusel');
-      wrap.setAttribute('aria-label', tr('Respuestas de ', 'Answers from ') + plural(n, tr('modelo', 'model'), tr('modelos', 'models')));
+      wrap.setAttribute('aria-label', tr('Respuestas del mejor modelo de ', 'Answers from the best model of ') + plural(n, tr('compañía', 'company'), tr('compañías', 'companies')));
 
       const bar = el('div', 'ail-car-bar');
       const count = el('p', 'ail-car-count');
@@ -648,7 +648,7 @@
       let raf = 0;
       function set(i) {
         idx = i;
-        count.textContent = tr('Respuesta ', 'Answer ') + (i + 1) + tr(' de ', ' of ') + n;
+        count.textContent = tr('Mejor modelo de cada compañía · ', 'Best model of each company · ') + (i + 1) + tr(' de ', ' of ') + n;
         prev.disabled = i <= 0;
         next.disabled = i >= n - 1;
         dotBtns.forEach((b, j) => {
@@ -710,7 +710,7 @@
       const secs = el('span', 'ail-secs', '0 s');
       secs.setAttribute('aria-hidden', 'true');
       wait.appendChild(dots);
-      wait.appendChild(el('span', null, ctx.compare ? tr('Consultando todos los modelos a la vez…', 'Asking all models at once…') : ctx.model + tr(' está pensando…', ' is thinking…')));
+      wait.appendChild(el('span', null, ctx.compare ? tr('Consultando el mejor modelo de cada compañía…', 'Asking the best model of each company…') : ctx.model + tr(' está pensando…', ' is thinking…')));
       wait.appendChild(secs);
       const sk = el('div', 'ail-skel');
       sk.setAttribute('aria-hidden', 'true');
@@ -793,7 +793,7 @@
         compare: compare,
         message: message,
         model: compare ? '' : modelName(),
-        label: compare ? tr('Tu mensaje · todos los modelos', 'Your message · all models') : tr('Tu mensaje · ', 'Your message · ') + modelName()
+        label: compare ? tr('Tu mensaje · el mejor modelo de cada compañía', 'Your message · the best model of each company') : tr('Tu mensaje · ', 'Your message · ') + modelName()
       };
       const hadFocus = document.activeElement === els.send;
 
