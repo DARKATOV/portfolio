@@ -10,7 +10,7 @@ compatibility_flags = ["nodejs_compat"]
 # y pega aquí el id que devuelve.
 [[kv_namespaces]]
 binding = "LAB_KV"
-id = "REEMPLAZAR_CON_ID_KV"
+id = "8f82a6b1279747a799513693ae9bdb00"
 
 [vars]
 # Orígenes con permiso CORS (lista separada por comas, sin barra final).
@@ -43,3 +43,6 @@ OPENAI_MODELS = ""
 #   npx wrangler secret put IP_SALT   (obligatoria, ≥ 16 caracteres; sin ella la API responde 503)
 # Un proveedor sin clave simplemente no aparece en la lista de modelos.
 # En local se leen de .dev.vars (ver .dev.vars.example).
+
+[observability]
+enabled = true
