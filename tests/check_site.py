@@ -77,6 +77,8 @@ def main() -> int:
     for slug in PROJECTS:
         if f'assets/proyectos/{slug}.webp' not in html:
             errors.append(f"falta la tarjeta del proyecto {slug}")
+    if 'id="inicios-pre-ia"' not in html:
+        errors.append("falta el bloque de inicios pre-IA")
     if 'href="#proyectos"' not in html:
         errors.append("falta el enlace a #proyectos en el menú")
     for key, n in DECKS.items():
