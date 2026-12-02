@@ -11,8 +11,9 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent / "site"
-SECTIONS = ["inicio", "perfil", "ruta", "soluciones", "investigacion", "laboratorio-ia",
+SECTIONS = ["inicio", "perfil", "ruta", "soluciones", "proyectos", "investigacion", "laboratorio-ia",
             "experiencia", "formacion", "academy", "contacto"]
+PROJECTS = ["kalkulathor", "meteo", "pokedex", "contacts-api", "python", "tareas-django", "contador", "palabras"]
 DECKS = {"ciberseguridad": 12, "aplicaciones": 13, "web": 13, "automatizacion": 13}
 TEXT_EXT = {".html", ".css", ".js", ".txt", ".md", ""}
 # Anything shaped like a provider API key must never ship in the static site.
@@ -73,6 +74,11 @@ def main() -> int:
             errors.append(f"ruta absoluta: {ref}")
         elif not re.match(r"^(https?:|mailto:)", ref) and not (ROOT / ref).exists():
             errors.append(f"enlace roto: {ref}")
+    for slug in PROJECTS:
+        if f'assets/proyectos/{slug}.webp' not in html:
+            errors.append(f"falta la tarjeta del proyecto {slug}")
+    if 'href="#proyectos"' not in html:
+        errors.append("falta el enlace a #proyectos en el menú")
     for key, n in DECKS.items():
         for i in range(1, n + 1):
             if not (ROOT / "assets" / key / f"{i:02d}.jpg").exists():

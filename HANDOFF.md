@@ -1,7 +1,7 @@
 # HANDOFF · atoperez.dev
 
 Documento de traspaso para cualquier persona o asistente de IA que continúe este proyecto.
-Léelo entero antes de tocar nada. Estado a **29 de noviembre de 2026** (6 proveedores de IA activos).
+Léelo entero antes de tocar nada. Estado a **2 de diciembre de 2026** (6 proveedores de IA activos y sección de proyectos).
 
 ---
 
@@ -39,7 +39,7 @@ docs/superpowers/  Especificaciones y plan de diseño.
 
 ## 3. Contenido de la web (secciones, en orden)
 
-`inicio` · `perfil` · `ruta` · `soluciones` · `investigacion` · `laboratorio-ia` · `experiencia` ·
+`inicio` · `perfil` · `ruta` · `soluciones` · `proyectos` · `investigacion` · `laboratorio-ia` · `experiencia` ·
 `formacion` · `academy` · `contacto`
 
 - **Ruta tecnológica:** 10 etapas, de C++ en la universidad (2013) a Ato Labs (2024–actualidad).
@@ -50,6 +50,31 @@ docs/superpowers/  Especificaciones y plan de diseño.
   Solo 3 páginas de vista previa por documento, con marca de agua.
 - **Laboratorio de IA:** ver sección 4.
 - **Contacto:** formulario Web3Forms con hCaptcha; el email del propietario NO aparece en el código.
+
+### Sección Proyectos
+
+Ocho repositorios reescritos en diciembre de 2026, cada uno con milestone «v2.0 · Portfolio 2026»,
+issues, una PR fusionada con commit de merge y CI. Las tarjetas están en `site/index.html`
+(`#proyectos`) y sus capturas en `site/assets/proyectos/` (WebP 960×600).
+
+| Proyecto | Repo | Demo | Publicación |
+|---|---|---|---|
+| Kalkulathor (Flutter) | `calculadora` | darkatov.github.io/calculadora | CI → rama `gh-pages` |
+| Meteo (JS + Open-Meteo) | `wheather-api` | darkatov.github.io/wheather-api | Pages desde `master` (raíz) |
+| Pokédex (React 19) | `pokedex` | darkatov.github.io/pokedex | CI → rama `gh-pages` |
+| Contacts API (Express 5) | `expressProject` | darkatov.github.io/expressProject (referencia) | CI → rama `gh-pages` |
+| Proyectos de Python | `pythonUdemy` | — (terminal) | — |
+| Tareas (Django 6.1) | `djangocrud` | — (Docker) | — |
+| Contador | `html-css-counter` | darkatov.github.io/html-css-counter | Pages desde `main` (raíz) |
+| Palabras del día | `vocabularyBank` | darkatov.github.io/vocabularyBank | Pages desde `master` (raíz) |
+
+**Pasos manuales pendientes** (la sesión de IA no puede cambiar ajustes de repositorio):
+- *Settings → Pages* en `calculadora`, `pokedex` y `expressProject`: «Deploy from a branch» → `gh-pages` / root.
+- *Settings → Pages* en `vocabularyBank`: «Deploy from a branch» → `master` / root.
+- Hacer **público** `djangocrud` (antes, cambiar la contraseña antigua de PostgreSQL si se reutiliza en algún sitio:
+  sigue en su historial).
+- Revocar la clave antigua de Weatherbit (sigue en el historial de `wheather-api`).
+- Descripción, web y *topics* de cada repo (opcional).
 
 ## 4. Laboratorio de IA
 
@@ -91,7 +116,10 @@ docs/superpowers/  Especificaciones y plan de diseño.
    Turnstile sí puede estar en `ai-lab.config.js`.
 6. **Código limpio:** HTML/CSS/JS sin dependencias en la web; sin `innerHTML` con texto externo;
    respetar `prefers-reduced-motion`; probar a 375 px sin desbordes.
-7. **Commits:** mensajes en inglés, cuerpo descriptivo, trailer de coautoría si aplica.
+7. **Commits y PR como trabajo propio:** mensajes en inglés y cuerpo descriptivo, firmados solo como
+   DARKATOV con el email `76508674+DARKATOV@users.noreply.github.com` (nunca el personal), **sin**
+   `Co-Authored-By`, sin enlaces de sesión y sin pies «Generated with…». El historial de `main` se
+   reescribió el 2-12-2026 para cumplirlo (contenido idéntico).
 
 ## 6. Historial
 
@@ -101,8 +129,10 @@ docs/superpowers/  Especificaciones y plan de diseño.
 | #7 | Despliegue del backend y conexión de la web | #4 |
 | #9 | Proveedores Grok, Kimi y Z.ai | #8 |
 | — | Dominio atoperez.dev (configuración DNS/GitHub, sin código) | #5 |
+| #26 | Sección Proyectos y regla de autoría | #24 #25 |
 
-Milestone: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfolio/milestone/1).
+Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfolio/milestone/1) y
+**Portfolio v2.1 · Proyectos** (https://github.com/DARKATOV/portfolio/milestone/2).
 
 ## 7. Pendiente / ideas
 

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths: ["site/**", "tests/check_site.py", "ai-lab/**", ".github/workflows/pages.yml"]
+  pull_request:
+    paths: ["site/**", "tests/check_site.py", "ai-lab/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -12,14 +14,14 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -31,8 +33,8 @@ jobs:
       run:
         working-directory: ai-lab
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
       - run: npm ci
@@ -40,12 +42,13 @@ jobs:
 
   deploy:
     needs: [check, ai-lab-tests]
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
