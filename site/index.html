@@ -212,6 +212,25 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 .link:hover{background-size:100% 1.5px}
 @media (max-width:760px){.sol-grid{grid-template-columns:1fr}}
 
+/* ---------- proyectos ---------- */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:48px}
+.proj{display:flex;flex-direction:column;background:var(--ink-2);border:1px solid var(--line);transition:transform .45s var(--ease),border-color .45s}
+.proj:hover{transform:translateY(-6px);border-color:var(--red)}
+.proj .shot{display:block;position:relative;overflow:hidden;background:#000;aspect-ratio:16/10}
+.proj .shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.proj .shot:hover img,.proj .shot:focus-visible img{transform:scale(1.04)}
+.proj-kind{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.8);color:#fff;font:600 12px/1 var(--body);padding:7px 10px}
+.proj .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj .stack{font:700 12px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.proj h3{font-size:22px}
+.proj p{color:var(--muted);font-size:15px}
+.proj-facts{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;font-size:13px;color:#dbdbdb}
+.proj-facts li::before{content:"✓ ";color:var(--red)}
+.proj .tags .tag{background:var(--ink-3);border-color:var(--ink-3);color:#dbdbdb}
+.proj .actions{display:flex;flex-wrap:wrap;gap:18px;margin-top:auto;padding-top:8px}
+.proj-more{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;color:var(--muted);font-size:15px}
+@media (max-width:760px){.proj-grid{grid-template-columns:1fr}}
+
 /* ---------- research ---------- */
 .research{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin:28px 0;border:1px solid var(--line)}
@@ -394,6 +413,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
       <li><a href="#perfil">Perfil</a></li>
       <li><a href="#ruta">Ruta</a></li>
       <li><a href="#soluciones">Soluciones</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="#investigacion">Investigación</a></li>
       <li><a href="#experiencia">Experiencia</a></li>
       <li><a href="#formacion">Formación</a></li>
@@ -410,12 +430,13 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   <a href="#perfil" style="--i:0">Perfil</a>
   <a href="#ruta" style="--i:1">Ruta</a>
   <a href="#soluciones" style="--i:2">Soluciones</a>
-  <a href="#investigacion" style="--i:3">Investigación</a>
-  <a href="#experiencia" style="--i:4">Experiencia</a>
-  <a href="#formacion" style="--i:5">Formación</a>
-  <a href="#academy" style="--i:6">Academy</a>
-  <a href="#laboratorio-ia" style="--i:7">Laboratorio IA</a>
-  <a href="#contacto" style="--i:8">Contacto</a>
+  <a href="#proyectos" style="--i:3">Proyectos</a>
+  <a href="#investigacion" style="--i:4">Investigación</a>
+  <a href="#experiencia" style="--i:5">Experiencia</a>
+  <a href="#formacion" style="--i:6">Formación</a>
+  <a href="#academy" style="--i:7">Academy</a>
+  <a href="#laboratorio-ia" style="--i:8">Laboratorio IA</a>
+  <a href="#contacto" style="--i:9">Contacto</a>
 </div>
 
 <header class="hero" id="inicio">
@@ -537,6 +558,108 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
           <div class="actions"><button class="link" data-open="automatizacion">Ver presentación →</button><a class="link" href="assets/automatizacion.pdf" download>PDF</a></div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <span class="eyebrow reveal">Proyectos · Código abierto</span>
+    <h2 class="reveal">Ocho proyectos reescritos en 2026,<br><span class="grey">con tests, CI y demo.</span></h2>
+    <p class="lead reveal">Prácticas y ejercicios de 2021 a 2023 llevados a sus versiones actuales: Flutter, React, Express, Django y Python. Cada uno pasó por su milestone, sus issues y una pull request con la integración continua en verde.</p>
+    <div class="proj-grid">
+      <article class="proj reveal" style="--i:0">
+        <a class="shot" href="https://darkatov.github.io/calculadora/" target="_blank" rel="noopener" aria-label="Abrir la demo de Kalkulathor"><img src="assets/proyectos/kalkulathor.webp" alt="Captura de Kalkulathor" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Android · iOS · Escritorio</span></a>
+        <div class="body">
+          <span class="stack">Flutter 3.50 · Dart 3.14 · Material 3</span>
+          <h3>Kalkulathor</h3>
+          <p>Calculadora con precedencia de operadores, resultado en vivo, historial y teclado físico. El motor de cálculo es Dart puro, separado de la interfaz.</p>
+          <ul class="proj-facts"><li>55 tests</li><li>Análisis estricto</li><li>CI y demo web</li></ul>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Material 3</span><span class="tag">Responsive</span></div>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/calculadora/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/calculadora" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="proj reveal" style="--i:1">
+        <a class="shot" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener" aria-label="Abrir la demo de Meteo"><img src="assets/proyectos/meteo.webp" alt="Captura de Meteo" width="960" height="600" loading="lazy"><span class="proj-kind">Web</span></a>
+        <div class="body">
+          <span class="stack">JavaScript · Open-Meteo</span>
+          <h3>Meteo</h3>
+          <p>El tiempo de cualquier ciudad, tu ubicación o unas coordenadas: previsión por horas y a 7 días, °C/°F y enlaces para compartir. Sin dependencias ni claves.</p>
+          <ul class="proj-facts"><li>43 tests unitarios</li><li>18 e2e</li><li>Accesible</li></ul>
+          <div class="tags"><span class="tag">Módulos ES</span><span class="tag">Playwright</span><span class="tag">API REST</span><span class="tag">SVG</span></div>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/wheather-api" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="proj reveal" style="--i:0">
+        <a class="shot" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener" aria-label="Abrir la demo de Pokédex"><img src="assets/proyectos/pokedex.webp" alt="Captura de Pokédex" width="960" height="600" loading="lazy"><span class="proj-kind">Web</span></a>
+        <div class="body">
+          <span class="stack">React 19 · TypeScript 7 · Vite 8</span>
+          <h3>Pokédex</h3>
+          <p>Los 1025 Pokémon con filtro por tipo, buscador accesible y ficha completa: estadísticas, habilidades en español y evoluciones con ramas.</p>
+          <ul class="proj-facts"><li>44 tests</li><li>use() + Suspense</li><li>Sin librerías de estado</li></ul>
+          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vitest</span><span class="tag">PokeAPI</span></div>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/pokedex" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="proj reveal" style="--i:1">
+        <a class="shot" href="https://darkatov.github.io/expressProject/" target="_blank" rel="noopener" aria-label="Abrir la demo de Contacts API"><img src="assets/proyectos/contacts-api.webp" alt="Captura de Contacts API" width="960" height="600" loading="lazy"><span class="proj-kind">Backend · API REST</span></a>
+        <div class="body">
+          <span class="stack">Express 5 · Zod 4 · SQLite · OpenAPI 3.1</span>
+          <h3>Contacts API</h3>
+          <p>API de contactos con validación, errores RFC 9457, rate limiting, cabeceras de seguridad y referencia interactiva generada desde el contrato OpenAPI.</p>
+          <ul class="proj-facts"><li>48 tests</li><li>Imagen Docker</li><li>Node 22 y 24</li></ul>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Docker</span><span class="tag">OpenAPI</span></div>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/expressProject/" target="_blank" rel="noopener">Referencia de la API →</a><a class="link" href="https://github.com/DARKATOV/expressProject" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="proj reveal" style="--i:0">
+        <a class="shot" href="https://github.com/DARKATOV/pythonUdemy" target="_blank" rel="noopener" aria-label="Abrir el código de Proyectos de Python"><img src="assets/proyectos/python.webp" alt="Captura de Proyectos de Python" width="960" height="600" loading="lazy"><span class="proj-kind">Terminal</span></a>
+        <div class="body">
+          <span class="stack">Python 3.12–3.14 · Rich · uv</span>
+          <h3>Proyectos de Python</h3>
+          <p>Seis proyectos de un curso convertidos en un paquete tipado con menú de terminal: juegos, una calculadora de comisiones, un analizador de texto y un recetario.</p>
+          <ul class="proj-facts"><li>62 tests · 99 %</li><li>mypy estricto</li><li>Ruff</li></ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Rich</span><span class="tag">pytest</span><span class="tag">pathlib</span></div>
+          <div class="actions"><a class="link" href="https://github.com/DARKATOV/pythonUdemy" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="proj reveal" style="--i:1">
+        <a class="shot" href="https://github.com/DARKATOV/djangocrud" target="_blank" rel="noopener" aria-label="Abrir el código de Tareas"><img src="assets/proyectos/tareas-django.webp" alt="Captura de Tareas" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Backend</span></a>
+        <div class="body">
+          <span class="stack">Django 6.1 · PostgreSQL · Docker</span>
+          <h3>Tareas</h3>
+          <p>Gestor de tareas multiusuario con prioridades, vencimientos, búsqueda y filtros. Configuración por entorno y endurecido para producción.</p>
+          <ul class="proj-facts"><li>29 tests · 99 %</li><li>check --deploy</li><li>PostgreSQL en CI</li></ul>
+          <div class="tags"><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">gunicorn</span><span class="tag">Docker</span></div>
+          <div class="actions"><a class="link" href="https://github.com/DARKATOV/djangocrud" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="proj reveal" style="--i:0">
+        <a class="shot" href="https://darkatov.github.io/html-css-counter/" target="_blank" rel="noopener" aria-label="Abrir la demo de Contador"><img src="assets/proyectos/contador.webp" alt="Captura de Contador" width="960" height="600" loading="lazy"><span class="proj-kind">Web · PWA</span></a>
+        <div class="body">
+          <span class="stack">HTML · CSS · JavaScript</span>
+          <h3>Contador</h3>
+          <p>Varios contadores con nombre, paso configurable, deshacer y atajos de teclado. Se instala en el móvil y no depende de ninguna librería.</p>
+          <ul class="proj-facts"><li>24 tests</li><li>0 dependencias</li><li>Instalable</li></ul>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">Accesible</span><span class="tag">Playwright</span></div>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/html-css-counter/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/html-css-counter" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="proj reveal" style="--i:1">
+        <a class="shot" href="https://darkatov.github.io/vocabularyBank/" target="_blank" rel="noopener" aria-label="Abrir la demo de Palabras del día"><img src="assets/proyectos/palabras.webp" alt="Captura de Palabras del día" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Terminal</span></a>
+        <div class="body">
+          <span class="stack">JavaScript · Node.js</span>
+          <h3>Palabras del día</h3>
+          <p>Una palabra al día de inglés, terminal, Git, JavaScript, HTML e informática, con su significado en español y seguimiento de lo aprendido.</p>
+          <ul class="proj-facts"><li>20 tests</li><li>También en terminal</li><li>0 dependencias</li></ul>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">localStorage</span><span class="tag">Playwright</span></div>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/vocabularyBank/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/vocabularyBank" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+    </div>
+    <div class="proj-more reveal">
+      <span>Todo el código, la historia de cada cambio y los pipelines están en GitHub.</span>
+      <a class="btn" href="https://github.com/DARKATOV" target="_blank" rel="noopener">Ver perfil de GitHub <span class="arr">→</span></a>
     </div>
   </div>
 </section>
