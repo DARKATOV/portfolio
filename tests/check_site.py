@@ -77,6 +77,8 @@ def main() -> int:
     for slug in PROJECTS:
         if f'assets/proyectos/{slug}.webp' not in html:
             errors.append(f"falta la tarjeta del proyecto {slug}")
+    if html.count('class="proj-date"') != len(PROJECTS):
+        errors.append("cada proyecto debe mostrar su fecha de creación")
     if 'id="inicios-pre-ia"' not in html:
         errors.append("falta el bloque de inicios pre-IA")
     if 'href="#proyectos"' not in html:

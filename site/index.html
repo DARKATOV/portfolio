@@ -222,6 +222,7 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 .proj-kind{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.8);color:#fff;font:600 12px/1 var(--body);padding:7px 10px}
 .proj .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
 .proj .stack{font:700 12px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.proj-date{font-size:13px;color:var(--muted);margin-top:-4px}
 .proj h3{font-size:22px}
 .proj p{color:var(--muted);font-size:15px}
 .proj-facts{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;font-size:13px;color:#dbdbdb}
@@ -235,7 +236,7 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 .origins{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
 .origins h3{font-size:clamp(22px,3vw,28px);margin:10px 0 0}
 .origin-list{list-style:none;margin-top:24px;display:grid}
-.origin-list li{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.origin-list li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 .origin-list li:last-child{border-bottom:1px solid var(--line)}
 .origin-list .o-year{font:800 15px/1.4 var(--display);color:var(--red)}
 .origin-list a{color:var(--text);font-weight:600;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1.5px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .35s var(--ease)}
@@ -583,6 +584,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
         <a class="shot" href="https://darkatov.github.io/calculadora/" target="_blank" rel="noopener" aria-label="Abrir la demo de Kalkulathor"><img src="assets/proyectos/kalkulathor.webp" alt="Captura de Kalkulathor" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Android · iOS · Escritorio</span></a>
         <div class="body">
           <span class="stack">Flutter 3.50 · Dart 3.14 · Material 3</span>
+          <span class="proj-date">Creado en octubre de 2023 · reescrito en diciembre de 2026</span>
           <h3>Kalkulathor</h3>
           <p>Calculadora con precedencia de operadores, resultado en vivo, historial y teclado físico. El motor de cálculo es Dart puro, separado de la interfaz.</p>
           <ul class="proj-facts"><li>55 tests</li><li>Análisis estricto</li><li>CI y demo web</li></ul>
@@ -594,6 +596,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
         <a class="shot" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener" aria-label="Abrir la demo de Meteo"><img src="assets/proyectos/meteo.webp" alt="Captura de Meteo" width="960" height="600" loading="lazy"><span class="proj-kind">Web</span></a>
         <div class="body">
           <span class="stack">JavaScript · Open-Meteo</span>
+          <span class="proj-date">Creado en mayo de 2021 · reescrito en diciembre de 2026</span>
           <h3>Meteo</h3>
           <p>El tiempo de cualquier ciudad, tu ubicación o unas coordenadas: previsión por horas y a 7 días, °C/°F y enlaces para compartir. Sin dependencias ni claves.</p>
           <ul class="proj-facts"><li>43 tests unitarios</li><li>18 e2e</li><li>Accesible</li></ul>
@@ -605,6 +608,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
         <a class="shot" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener" aria-label="Abrir la demo de Pokédex"><img src="assets/proyectos/pokedex.webp" alt="Captura de Pokédex" width="960" height="600" loading="lazy"><span class="proj-kind">Web</span></a>
         <div class="body">
           <span class="stack">React 19 · TypeScript 7 · Vite 8</span>
+          <span class="proj-date">Creado en abril de 2021 · reescrito en diciembre de 2026</span>
           <h3>Pokédex</h3>
           <p>Los 1025 Pokémon con filtro por tipo, buscador accesible y ficha completa: estadísticas, habilidades en español y evoluciones con ramas.</p>
           <ul class="proj-facts"><li>44 tests</li><li>use() + Suspense</li><li>Sin librerías de estado</li></ul>
@@ -616,6 +620,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
         <a class="shot" href="https://darkatov.github.io/expressProject/" target="_blank" rel="noopener" aria-label="Abrir la demo de Contacts API"><img src="assets/proyectos/contacts-api.webp" alt="Captura de Contacts API" width="960" height="600" loading="lazy"><span class="proj-kind">Backend · API REST</span></a>
         <div class="body">
           <span class="stack">Express 5 · Zod 4 · SQLite · OpenAPI 3.1</span>
+          <span class="proj-date">Creado en octubre de 2023 · reescrito en diciembre de 2026</span>
           <h3>Contacts API</h3>
           <p>API de contactos con validación, errores RFC 9457, rate limiting, cabeceras de seguridad y referencia interactiva generada desde el contrato OpenAPI.</p>
           <ul class="proj-facts"><li>48 tests</li><li>Imagen Docker</li><li>Node 22 y 24</li></ul>
@@ -627,6 +632,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
         <a class="shot" href="https://github.com/DARKATOV/pythonUdemy" target="_blank" rel="noopener" aria-label="Abrir el código de Proyectos de Python"><img src="assets/proyectos/python.webp" alt="Captura de Proyectos de Python" width="960" height="600" loading="lazy"><span class="proj-kind">Terminal</span></a>
         <div class="body">
           <span class="stack">Python 3.12–3.14 · Rich · uv</span>
+          <span class="proj-date">Creado en mayo de 2023 · reescrito en diciembre de 2026</span>
           <h3>Proyectos de Python</h3>
           <p>Seis proyectos de un curso convertidos en un paquete tipado con menú de terminal: juegos, una calculadora de comisiones, un analizador de texto y un recetario.</p>
           <ul class="proj-facts"><li>62 tests · 99 %</li><li>mypy estricto</li><li>Ruff</li></ul>
@@ -638,6 +644,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
         <a class="shot" href="https://github.com/DARKATOV/djangocrud" target="_blank" rel="noopener" aria-label="Abrir el código de Tareas"><img src="assets/proyectos/tareas-django.webp" alt="Captura de Tareas" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Backend</span></a>
         <div class="body">
           <span class="stack">Django 6.1 · PostgreSQL · Docker</span>
+          <span class="proj-date">Creado en octubre de 2023 · reescrito en diciembre de 2026</span>
           <h3>Tareas</h3>
           <p>Gestor de tareas multiusuario con prioridades, vencimientos, búsqueda y filtros. Configuración por entorno y endurecido para producción.</p>
           <ul class="proj-facts"><li>29 tests · 99 %</li><li>check --deploy</li><li>PostgreSQL en CI</li></ul>
@@ -649,6 +656,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
         <a class="shot" href="https://darkatov.github.io/html-css-counter/" target="_blank" rel="noopener" aria-label="Abrir la demo de Contador"><img src="assets/proyectos/contador.webp" alt="Captura de Contador" width="960" height="600" loading="lazy"><span class="proj-kind">Web · PWA</span></a>
         <div class="body">
           <span class="stack">HTML · CSS · JavaScript</span>
+          <span class="proj-date">Creado en octubre de 2023 · reescrito en diciembre de 2026</span>
           <h3>Contador</h3>
           <p>Varios contadores con nombre, paso configurable, deshacer y atajos de teclado. Se instala en el móvil y no depende de ninguna librería.</p>
           <ul class="proj-facts"><li>24 tests</li><li>0 dependencias</li><li>Instalable</li></ul>
@@ -660,6 +668,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
         <a class="shot" href="https://darkatov.github.io/vocabularyBank/" target="_blank" rel="noopener" aria-label="Abrir la demo de Palabras del día"><img src="assets/proyectos/palabras.webp" alt="Captura de Palabras del día" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Terminal</span></a>
         <div class="body">
           <span class="stack">JavaScript · Node.js</span>
+          <span class="proj-date">Creado en enero de 2022 · reescrito en diciembre de 2026</span>
           <h3>Palabras del día</h3>
           <p>Una palabra al día de inglés, terminal, Git, JavaScript, HTML e informática, con su significado en español y seguimiento de lo aprendido.</p>
           <ul class="proj-facts"><li>20 tests</li><li>También en terminal</li><li>0 dependencias</li></ul>
@@ -671,15 +680,15 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     <div class="origins reveal" id="inicios-pre-ia">
       <span class="eyebrow">Inicios · antes de la IA</span>
       <h3>Así empezaron: las versiones originales</h3>
-      <p class="lead">Desarrollos anteriores a la IA, publicados tal como se escribieron entre 2021 y 2023. Cada enlace abre el código original en GitHub; el proyecto de arriba es su reescritura de 2026.</p>
+      <p class="lead">Desarrollos anteriores a la IA, publicados tal como se escribieron entre 2021 y 2023; la fecha es la de creación del repositorio. Cada enlace abre el código original en GitHub; el proyecto de arriba es su reescritura de 2026.</p>
       <ul class="origin-list">
-        <li><span class="o-year">2021</span><span><a href="https://github.com/DARKATOV/pokedex/tree/2f37d1b" target="_blank" rel="noopener">Pokédex</a> · Buscador de Pokémon con PokeAPI en HTML y JavaScript, con variables globales.</span></li>
-        <li><span class="o-year">2021</span><span><a href="https://github.com/DARKATOV/wheather-api/tree/6fd204d" target="_blank" rel="noopener">Meteo</a> · Clima por ciudad, coordenadas o GPS con Weatherbit, en un único script.</span></li>
-        <li><span class="o-year">2022</span><span><a href="https://github.com/DARKATOV/vocabularyBank/tree/936e532" target="_blank" rel="noopener">Palabras del día</a> · Script de consola que elegía una palabra al azar de cada lista.</span></li>
-        <li><span class="o-year">2023</span><span><a href="https://github.com/DARKATOV/pythonUdemy/tree/eac125d" target="_blank" rel="noopener">Proyectos de Python</a> · Ejercicios de los días 1 a 6 de un curso de Python, como scripts sueltos.</span></li>
-        <li><span class="o-year">2023</span><span><a href="https://github.com/DARKATOV/calculadora/tree/a2e2790" target="_blank" rel="noopener">Kalkulathor</a> · Calculadora en Flutter con toda la lógica dentro del widget.</span></li>
-        <li><span class="o-year">2023</span><span><a href="https://github.com/DARKATOV/expressProject/tree/bc979e1" target="_blank" rel="noopener">Contacts API</a> · Tutorial de Express 4 cuyas rutas solo devolvían mensajes de prueba.</span></li>
-        <li><span class="o-year">2023</span><span><a href="https://github.com/DARKATOV/html-css-counter/tree/9f284b3" target="_blank" rel="noopener">Contador</a> · Contador con jQuery y un framework CSS, unos 210 KB para sumar y restar.</span></li>
+        <li><span class="o-year">abr 2021</span><span><a href="https://github.com/DARKATOV/pokedex/tree/2f37d1b" target="_blank" rel="noopener">Pokédex</a> · Buscador de Pokémon con PokeAPI en HTML y JavaScript, con variables globales.</span></li>
+        <li><span class="o-year">may 2021</span><span><a href="https://github.com/DARKATOV/wheather-api/tree/6fd204d" target="_blank" rel="noopener">Meteo</a> · Clima por ciudad, coordenadas o GPS con Weatherbit, en un único script.</span></li>
+        <li><span class="o-year">ene 2022</span><span><a href="https://github.com/DARKATOV/vocabularyBank/tree/936e532" target="_blank" rel="noopener">Palabras del día</a> · Script de consola que elegía una palabra al azar de cada lista.</span></li>
+        <li><span class="o-year">may 2023</span><span><a href="https://github.com/DARKATOV/pythonUdemy/tree/eac125d" target="_blank" rel="noopener">Proyectos de Python</a> · Ejercicios de los días 1 a 6 de un curso de Python, como scripts sueltos.</span></li>
+        <li><span class="o-year">oct 2023</span><span><a href="https://github.com/DARKATOV/calculadora/tree/a2e2790" target="_blank" rel="noopener">Kalkulathor</a> · Calculadora en Flutter con toda la lógica dentro del widget.</span></li>
+        <li><span class="o-year">oct 2023</span><span><a href="https://github.com/DARKATOV/expressProject/tree/bc979e1" target="_blank" rel="noopener">Contacts API</a> · Tutorial de Express 4 cuyas rutas solo devolvían mensajes de prueba.</span></li>
+        <li><span class="o-year">oct 2023</span><span><a href="https://github.com/DARKATOV/html-css-counter/tree/9f284b3" target="_blank" rel="noopener">Contador</a> · Contador con jQuery y un framework CSS, unos 210 KB para sumar y restar.</span></li>
       </ul>
     </div>
     <div class="proj-more reveal">
