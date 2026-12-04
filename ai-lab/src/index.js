@@ -7,6 +7,7 @@ import { corsHeaders, isAllowedOrigin, preflight } from "./cors.js";
 import { getRemaining, hasValidSalt, limitsConfig, reserve } from "./limits.js";
 import { compareTargets, getModelList, providerById } from "./models.js";
 import { ERRORS } from "./providers/common.js";
+import { estimateCost } from "./pricing.js";
 import { verifyTurnstile } from "./turnstile.js";
 import { TimeoutError, clientIp, intVar, json, withTimeout } from "./util.js";
 
@@ -118,7 +119,7 @@ async function handleChat(request, env, cors) {
     if (!p || !m) return invalid("Modelo no disponible.", cors);
     targets = [{ provider: p, model: m }];
   } else {
-    targets = compareTargets(providers, Math.max(1, intVar(env, "COMPARE_MAX", 12)));
+    targets = compareTargets(providers, Math.max(1, intVar(env, "COMPARE_MAX", 12)), env);
   }
 
   // 3. Captcha verificado en el servidor ANTES de consumir cuota.
@@ -161,7 +162,13 @@ async function runOne(env, target, message) {
   }
   const ms = Date.now() - started;
   const result = { ...describe(target), ok: out?.ok === true, ms };
-  if (result.ok) result.text = String(out.text);
-  else result.error = typeof out?.error === "string" ? out.error : ERRORS.unknown;
+  if (result.ok) {
+    result.text = String(out.text);
+    if (out.usage) {
+      result.usage = { input: out.usage.input, output: out.usage.output };
+      const cost = estimateCost(target.provider.id, target.model.id, result.usage, Number.parseFloat(env.USD_EUR));
+      if (cost) result.cost = cost;
+    }
+  } else result.error = typeof out?.error === "string" ? out.error : ERRORS.unknown;
   return result;
 }

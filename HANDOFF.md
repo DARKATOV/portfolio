@@ -22,7 +22,7 @@ site/              Web estática (HTML + CSS + JS, sin build). index.html es la 
   assets/          Imágenes, PDFs de presentaciones, previas de tesis, logo, widget del laboratorio IA.
 ai-lab/            Backend del laboratorio de IA: Cloudflare Worker (JS, ES modules).
   src/             index.js (router), cors, turnstile, limits, models, util, providers/*.
-  test/            node:test (77 tests). `npm test` dentro de ai-lab/.
+  test/            node:test (83 tests). `npm test` dentro de ai-lab/.
   wrangler.toml    Configuración del Worker (KV, variables públicas). Los secretos NO están aquí.
 tools/build_cv.py  Genera los CV en PDF (site/assets/cv-ato-perez-es|en.pdf) desde el contenido público.
 tools/build_social_previews.py  Genera las imágenes 1280×640 de vista previa social de los repos (requiere Pillow).
@@ -103,6 +103,13 @@ creación del repo y enlace al commit original en GitHub. Está en ES y EN; si s
   (`GET /api/models`, `POST /api/chat`). Contrato y diseño: `docs/superpowers/specs/2026-11-28-ai-lab-design.md`.
 - **Widget:** `site/assets/ai-lab.js|css|config.js`. Config pública: endpoint + site key de Turnstile.
   En localhost funciona en **modo demostración** (respuestas simuladas).
+- **Comparar:** consulta solo el **mejor modelo de cada compañía** (uno por proveedor, máx. `COMPARE_MAX`).
+  «Mejor» = `<PROVEEDOR>_BEST` (`ANTHROPIC_BEST`, `GOOGLE_BEST`, `OPENAI_BEST`, `XAI_BEST`, `MOONSHOT_BEST`, `ZAI_BEST`)
+  si está en la lista; si no, el primero que no sea ligero (mini, flash, lite…).
+- **Tokens y coste:** cada resultado trae `usage {input, output}` (lo que informa la API) y `cost {usd, eur}`
+  aproximado con las tarifas de `ai-lab/src/pricing.js` y `USD_EUR` (`wrangler.toml`). La tarjeta los muestra bajo el
+  tiempo de respuesta y lleva el logo del proveedor abajo a la derecha; los selectores son desplegables con logo
+  (`site/assets/logos/`, de `@lobehub/icons`, MIT). Todo bilingüe ES/EN.
 - **Límites:** 3 mensajes y 1 comparación por visitante y día; tope diario global de llamadas;
   captcha Turnstile verificado en servidor; CORS solo para atoperez.dev, darkatov.github.io y localhost.
 - **Proveedores** (aparecen solo si su secreto existe):
@@ -156,14 +163,15 @@ creación del repo y enlace al commit original en GitHub. Está en ES y EN; si s
 | #33 | Versión en inglés y CV en PDF (ES/EN) | #31 #32 |
 | #35 | Carrusel de proyectos en móvil y escritorio | #34 |
 | #37 | Vistas previas sociales de los repos y `build_social_previews.py` | #36 |
-| — | Sincronización del HANDOFF con el estado actual | #38 |
+| #39 | Sincronización del HANDOFF con el estado actual | #38 |
+| este | Laboratorio v2: mejor modelo por compañía, tokens, coste y logos (recuperado de `claude/busy-mccarthy-erzwaq`) | #16 #17 #18 #19 |
 
 Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfolio/milestone/1) y
 **Portfolio v2.1 · Proyectos** (https://github.com/DARKATOV/portfolio/milestone/2).
 
 ## 7. Pendiente / ideas
 
-- **Probar en producción** «Preguntar a todos los modelos» con los 6 proveedores (requiere resolver el captcha en la web).
+- **Desplegar el Worker** (`npx wrangler deploy` en `ai-lab/`) tras fusionar el PR del laboratorio v2: la web se publica sola, el Worker no. Después, probar en producción «Comparar el mejor modelo de cada compañía» con los 6 proveedores (requiere resolver el captcha en la web).
 - **Z.ai:** confirmar en su consola el id del modelo (gratuito si existe) y ajustar `ZAI_MODELS` (rama `chore/zai-models`). No usar la clave del «GLM Coding Plan» (otro endpoint).
 - Consolas: Z.ai https://z.ai/manage-apikey/apikey-list · Kimi https://platform.moonshot.ai · Grok https://console.x.ai.
 - Poner **límites de gasto** en las consolas de Anthropic y OpenAI.
@@ -172,6 +180,10 @@ Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfo
 - Revisar en la web los textos marcados como decisión del asistente: fecha «2024 – actualidad» de
   Ato Labs, año del curso Google Cloud DevOps (2026), títulos de los cursos de Academy y el nombre
   del concurso de Byteball («Novedades del mundo cripto», aportado por el propietario).
+- **Ciclo «laboratorio v2» sin fusionar todavía** (la rama `claude/busy-mccarthy-erzwaq` nació del historial anterior
+  a la reescritura del 2-12 y por eso nunca entró en `main`; hay que portar sus commits, no fusionarla):
+  #14 quitar Academy, #15 franja de logos de empresas en la trayectoria, #20 llamada a la acción más inclusiva,
+  #21 descarga de la consulta en PDF (`ai-lab-pdf.js`, necesita versión inglesa). #16–#19 ya van en el PR del laboratorio v2.
 - El propietario planea una **nueva versión de la web** con más funcionalidades y **apps privadas**
   en otros repos.
 
@@ -203,7 +215,7 @@ Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfo
 ```bash
 git clone https://github.com/DARKATOV/portfolio && cd portfolio
 python tests/check_site.py                 # crea antes tests/private-terms.txt (sección 5.4)
-cd ai-lab && npm ci && npm test            # 77 tests
+cd ai-lab && npm ci && npm test            # 83 tests
 python -m http.server 8766 -d ../site      # vista local (laboratorio en modo demostración)
 ```
 

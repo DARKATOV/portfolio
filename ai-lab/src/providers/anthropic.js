@@ -2,7 +2,7 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { getFetch } from "../util.js";
-import { ERRORS, SYSTEM, TIMEOUT_MS, errorForStatus } from "./common.js";
+import { ERRORS, SYSTEM, TIMEOUT_MS, errorForStatus, normalizeUsage } from "./common.js";
 
 // Modelos que aceptan output_config.effort. Para cualquier otro id se omite.
 export const EFFORT_MODELS = new Set([
@@ -37,7 +37,7 @@ export async function listAnthropicModels(env) {
   return out;
 }
 
-/** Envía un mensaje a un modelo de Claude. Nunca lanza: devuelve {ok, text|error}. */
+/** Envía un mensaje a un modelo de Claude. Nunca lanza: devuelve {ok, text, usage?|error}. */
 export async function callAnthropic(env, model, message) {
   const client = anthropicClient(env);
   const params = {
@@ -63,7 +63,8 @@ export async function callAnthropic(env, model, message) {
     if (!text) {
       return { ok: false, error: response.stop_reason === "max_tokens" ? ERRORS.length : ERRORS.empty };
     }
-    return { ok: true, text };
+    const usage = normalizeUsage(response.usage?.input_tokens, response.usage?.output_tokens);
+    return usage ? { ok: true, text, usage } : { ok: true, text };
   } catch (err) {
     return { ok: false, error: anthropicErrorMessage(err) };
   } finally {

@@ -22,6 +22,9 @@
   const PICK_KEY = 'ailab-pick';
   const DEMO_KEY = 'ailab-demo-quota';
   const DEMO_COMPARE_KEY = 'ailab-demo-compare';
+  const LOGO_BASE = (function () {
+    try { return new URL('logos/', document.currentScript.src).href; } catch (_) { return 'assets/logos/'; }
+  })();
   const COMPARE_LIMIT_TEXT = tr('Ya has usado la comparación de hoy; puedes seguir preguntando a un modelo.', 'You have already used today\'s comparison; you can keep asking one model.');
 
   const MOCK = {
@@ -138,6 +141,137 @@
       } catch (_) { return ''; }
     }
 
+
+    /* ---------- logos y desplegables con logo ---------- */
+    function logo(pid, alt, cls) {
+      const box = el('span', 'ail-logo' + (cls ? ' ' + cls : ''));
+      if (KNOWN.indexOf(pid) < 0) { box.classList.add('is-empty'); return box; }
+      const img = document.createElement('img');
+      img.src = LOGO_BASE + pid + '.svg';
+      img.alt = alt || '';
+      img.width = 20;
+      img.height = 20;
+      img.decoding = 'async';
+      box.appendChild(img);
+      return box;
+    }
+    let ddSeq = 0;
+    /*
+      Desplegable propio (botón + listbox ARIA) que refleja un <select> nativo.
+      El <select> sigue siendo la fuente de verdad (value, disabled, change);
+      queda oculto y fuera del orden de tabulación.
+    */
+    function dropdown(select, iconOf) {
+      const id = 'ail-dd-' + (++ddSeq);
+      const label = document.querySelector('label[for="' + select.id + '"]');
+      if (label && !label.id) label.id = select.id + '-label';
+      const box = el('div', 'ail-dd');
+      const btn = el('button', 'ail-dd-btn');
+      btn.type = 'button';
+      btn.id = id + '-btn';
+      btn.setAttribute('aria-haspopup', 'listbox');
+      btn.setAttribute('aria-expanded', 'false');
+      if (label) btn.setAttribute('aria-labelledby', label.id + ' ' + btn.id);
+      const face = el('span', 'ail-dd-face');
+      btn.appendChild(face);
+      const list = el('ul', 'ail-dd-list');
+      list.id = id + '-list';
+      list.setAttribute('role', 'listbox');
+      list.tabIndex = -1;
+      if (label) list.setAttribute('aria-labelledby', label.id);
+      list.hidden = true;
+      btn.setAttribute('aria-controls', list.id);
+      box.appendChild(btn);
+      box.appendChild(list);
+      select.classList.add('ail-native');
+      select.tabIndex = -1;
+      select.setAttribute('aria-hidden', 'true');
+      select.parentNode.insertBefore(box, select.nextSibling);
+      if (label) label.addEventListener('click', e => { e.preventDefault(); if (!btn.disabled) btn.focus(); });
+
+      let active = -1;
+      const opts = () => Array.prototype.slice.call(select.options).filter(o => o.value);
+      function refresh() {
+        clear(face);
+        const o = select.options[select.selectedIndex];
+        const v = o ? o.value : '';
+        if (v) face.appendChild(logo(iconOf(v)));
+        face.appendChild(el('span', 'ail-dd-text', o ? o.text : ''));
+        btn.disabled = select.disabled || !opts().length;
+        if (btn.disabled) close(false);
+      }
+      function mark(i) {
+        const items = list.children;
+        if (!items.length) return;
+        active = Math.max(0, Math.min(items.length - 1, i));
+        for (let j = 0; j < items.length; j++) items[j].classList.toggle('is-active', j === active);
+        list.setAttribute('aria-activedescendant', items[active].id);
+        const it = items[active];
+        if (it.offsetTop < list.scrollTop) list.scrollTop = it.offsetTop;
+        else if (it.offsetTop + it.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = it.offsetTop + it.offsetHeight - list.clientHeight;
+      }
+      function open() {
+        if (btn.disabled || !list.hidden) return;
+        clear(list);
+        opts().forEach((o, i) => {
+          const li = el('li', 'ail-dd-opt');
+          li.id = id + '-o' + i;
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', o.value === select.value ? 'true' : 'false');
+          li.appendChild(logo(iconOf(o.value)));
+          li.appendChild(el('span', null, o.text));
+          li.addEventListener('mousedown', e => e.preventDefault());
+          li.addEventListener('click', () => pick(i));
+          li.addEventListener('mousemove', () => { if (active !== i) mark(i); });
+          list.appendChild(li);
+        });
+        list.hidden = false;
+        box.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        const cur = opts().findIndex(o => o.value === select.value);
+        list.focus();
+        mark(cur < 0 ? 0 : cur);
+      }
+      function close(focus) {
+        if (list.hidden) return;
+        list.hidden = true;
+        box.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        list.removeAttribute('aria-activedescendant');
+        if (focus) btn.focus();
+      }
+      function pick(i) {
+        const o = opts()[i];
+        close(true);
+        if (!o || o.value === select.value) return;
+        select.value = o.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        refresh();
+      }
+      btn.addEventListener('click', () => { if (list.hidden) open(); else close(true); });
+      btn.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); }
+      });
+      list.addEventListener('keydown', e => {
+        const n = list.children.length;
+        if (e.key === 'ArrowDown') { e.preventDefault(); mark(active + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); mark(active - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); mark(0); }
+        else if (e.key === 'End') { e.preventDefault(); mark(n - 1); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(active); }
+        else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+        else if (e.key === 'Tab') { close(false); }
+      });
+      list.addEventListener('blur', () => setTimeout(() => { if (!box.contains(document.activeElement)) close(false); }, 0));
+      document.addEventListener('click', e => { if (!box.contains(e.target)) close(false); });
+      select.addEventListener('change', refresh);
+      refresh();
+      return { refresh: refresh };
+    }
+    const ddProvider = dropdown(els.provider, v => v);
+    const ddModel = dropdown(els.model, () => els.provider.value);
+    function refreshPickers() { ddProvider.refresh(); ddModel.refresh(); }
+
     /* ---------- estado visible ---------- */
     function setNote(state, text, sub) {
       root.setAttribute('data-state', state);
@@ -151,7 +285,7 @@
       els.status.className = 'ail-status' + (kind ? ' ' + kind : '');
       S.statusKey = text ? (key || '') : '';
     }
-    function placeholder(sel, text) { clear(sel); sel.appendChild(new Option(text, '')); }
+    function placeholder(sel, text) { clear(sel); sel.appendChild(new Option(text, '')); refreshPickers(); }
     function limitText() {
       return S.limit === 1 ? tr('Has usado tu mensaje de hoy', 'You have used your message for today') : tr('Has usado tus ', 'You have used your ') + S.limit + tr(' mensajes de hoy', ' messages for today');
     }
@@ -190,10 +324,11 @@
         ? (compare ? tr('Comparando…', 'Comparing…') : tr('Enviando…', 'Sending…'))
         : (compare ? tr('Comparar respuestas', 'Compare answers') : tr('Enviar', 'Send'));
       els.hint.textContent = compare
-        ? tr('Responden todos los modelos a la vez y verás las respuestas en un carrusel. Cuenta como un solo mensaje.', 'All models answer at once and you will see the answers in a carousel. It counts as one message.')
+        ? tr('Responde a la vez el mejor modelo de cada compañía (uno por proveedor) y verás las respuestas en un carrusel. Cuenta como un solo mensaje.', 'The best model of each company (one per provider) answers at once and you will see the answers in a carousel. It counts as one message.')
         : tr('Responde el modelo que elijas en los selectores.', 'The model you choose in the selectors answers.');
       els.captcha.hidden = !open || !needsToken();
       renderQuota();
+      refreshPickers();
     }
 
     function updateCount() {
@@ -236,6 +371,7 @@
       if (!p) return;
       p.models.forEach(m => els.model.appendChild(new Option(m.name, m.id)));
       if (prefer && p.models.some(m => m.id === prefer)) els.model.value = prefer;
+      refreshPickers();
     }
     function savePick() { store.set(PICK_KEY, { p: els.provider.value, m: els.model.value }); }
     function modelName() {
@@ -409,7 +545,7 @@
         '',
         tr('- Las claves de API viven solo en el servidor.', '- API keys live only on the server.'),
         tr('- Cada envío se valida con captcha y cuenta para tu límite diario.', '- Every request is checked with a captcha and counts towards your daily limit.'),
-        tr('- Al comparar, todos los modelos responden a la vez.', '- When comparing, all models answer at once.'),
+        tr('- Al comparar, responde a la vez el mejor modelo de cada compañía.', '- When comparing, the best model of each company answers at once.'),
         '',
         '```js',
         'await fetch(endpoint + "/api/chat", { method: "POST", body });',
@@ -428,7 +564,7 @@
       }
       let targets = [];
       if (body.mode === 'compare') {
-        MOCK.providers.forEach(p => p.models.forEach(m => targets.push({ p: p, m: m })));
+        MOCK.providers.forEach(p => targets.push({ p: p, m: p.models[0] }));
       } else {
         const p = MOCK.providers.find(x => x.id === body.provider);
         const m = p && p.models.find(x => x.id === body.model);
@@ -441,8 +577,13 @@
         const ms = 600 + Math.round(Math.random() * 1600);
         return delay(ms).then(() => ({
           provider: t.p.id, providerName: t.p.name, model: t.m.id, modelName: t.m.name,
-          ok: true, text: mockAnswer(t.p, t.m, body.message, i), ms: ms
-        }));
+          ok: true, text: mockAnswer(t.p, t.m, body.message, i), ms: ms,
+          usage: { input: 60 + Math.round(body.message.length / 4), output: 120 + Math.round(Math.random() * 180) }
+        })).then(r => {
+          const usd = (r.usage.input * 2 + r.usage.output * 10) / 1e6;
+          r.cost = { usd: usd, eur: usd * 0.87 };
+          return r;
+        });
       }));
       return { status: 200, data: { remaining: Math.max(0, limit - used - 1), results: results } };
     }
@@ -529,12 +670,41 @@
         ok: r.ok === true && typeof r.text === 'string' && r.text.trim() !== '',
         text: str(r.text, 40000),
         error: str(r.error, 300),
-        ms: num(r.ms, NaN)
+        ms: num(r.ms, NaN),
+        usage: parseUsage(r.usage),
+        cost: parseCost(r.cost)
       }));
+    }
+    function parseCost(c) {
+      if (!c || typeof c !== 'object') return null;
+      const usd = num(c.usd, NaN);
+      const eur = num(c.eur, NaN);
+      return isFinite(usd) && isFinite(eur) && usd >= 0 && eur >= 0 ? { usd: usd, eur: eur } : null;
+    }
+    function parseUsage(u) {
+      if (!u || typeof u !== 'object') return null;
+      const i = Math.max(0, Math.floor(num(u.input, 0)));
+      const o = Math.max(0, Math.floor(num(u.output, 0)));
+      return (i || o) ? { input: i, output: o } : null;
     }
     function fmtSec(ms) {
       const s = Math.max(0, ms) / 1000;
       try { return s.toLocaleString(EN ? 'en-GB' : 'es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s'; } catch (_) { return s.toFixed(1) + ' s'; }
+    }
+    function fmtInt(n) {
+      try { return n.toLocaleString(EN ? 'en-GB' : 'es-ES'); } catch (_) { return String(n); }
+    }
+    function fmtMoney(v, cur) {
+      const opts = { style: 'currency', currency: cur };
+      if (v > 0 && v < 0.01) { opts.maximumSignificantDigits = 2; } else { opts.minimumFractionDigits = 2; opts.maximumFractionDigits = 4; }
+      try { return v.toLocaleString(EN ? 'en-GB' : 'es-ES', opts); } catch (_) { return v.toFixed(4) + (cur === 'EUR' ? ' €' : ' $'); }
+    }
+    function costText(c) {
+      if (c.usd === 0) return tr('Gratis', 'Free');
+      return '≈ ' + fmtMoney(c.eur, 'EUR') + ' · ' + fmtMoney(c.usd, 'USD');
+    }
+    function tokensText(u) {
+      return fmtInt(u.input + u.output) + ' tokens';
     }
     function questionNode(ctx) {
       const q = el('div', 'ail-q');
@@ -548,17 +718,37 @@
       const head = el('header', 'ail-card-head');
       head.appendChild(el('span', 'ail-badge', r.providerName));
       head.appendChild(el('h3', 'ail-card-model', r.modelName));
+      const meta = el('div', 'ail-meta');
       if (isFinite(r.ms)) {
         const t = el('span', 'ail-ms');
         t.appendChild(el('span', 'ail-sr', tr('Tiempo de respuesta: ', 'Response time: ')));
         t.appendChild(document.createTextNode(fmtSec(r.ms)));
-        head.appendChild(t);
+        meta.appendChild(t);
       }
+      if (r.usage) {
+        const k = el('span', 'ail-tok');
+        k.title = tr('Entrada: ', 'Input: ') + fmtInt(r.usage.input) + tr(' · Salida: ', ' · Output: ') + fmtInt(r.usage.output) + tr(' (tokens medidos por el proveedor)', ' (tokens measured by the provider)');
+        k.appendChild(el('span', 'ail-sr', tr('Tokens consumidos: ', 'Tokens used: ')));
+        k.appendChild(document.createTextNode(tokensText(r.usage)));
+        k.appendChild(el('small', null, fmtInt(r.usage.input) + tr(' entrada · ', ' in · ') + fmtInt(r.usage.output) + tr(' salida', ' out')));
+        meta.appendChild(k);
+      }
+      if (r.cost) {
+        const m = el('span', 'ail-cost');
+        m.title = tr('Coste aproximado según las tarifas públicas del proveedor', 'Approximate cost based on the provider\'s public pricing');
+        m.appendChild(el('span', 'ail-sr', tr('Coste aproximado: ', 'Approximate cost: ')));
+        m.appendChild(document.createTextNode(costText(r.cost)));
+        meta.appendChild(m);
+      }
+      if (meta.firstChild) head.appendChild(meta);
       c.appendChild(head);
       const body = el('div', 'ail-text');
       if (r.ok) format(r.text, body);
       else body.appendChild(el('p', 'ail-err', r.error || tr('Este modelo no ha podido responder.', 'This model could not answer.')));
       c.appendChild(body);
+      const foot = el('footer', 'ail-card-foot');
+      foot.appendChild(logo(r.provider, tr('Logo de ', 'Logo of ') + r.providerName, 'is-lg'));
+      c.appendChild(foot);
       return c;
     }
     function finish(nodes) {
@@ -577,7 +767,7 @@
       const wrap = el('div', 'ail-car');
       wrap.setAttribute('role', 'region');
       wrap.setAttribute('aria-roledescription', 'carrusel');
-      wrap.setAttribute('aria-label', tr('Respuestas de ', 'Answers from ') + plural(n, tr('modelo', 'model'), tr('modelos', 'models')));
+      wrap.setAttribute('aria-label', tr('Respuestas del mejor modelo de ', 'Answers from the best model of ') + plural(n, tr('compañía', 'company'), tr('compañías', 'companies')));
 
       const bar = el('div', 'ail-car-bar');
       const count = el('p', 'ail-car-count');
@@ -624,7 +814,7 @@
       let raf = 0;
       function set(i) {
         idx = i;
-        count.textContent = tr('Respuesta ', 'Answer ') + (i + 1) + tr(' de ', ' of ') + n;
+        count.textContent = tr('Mejor modelo de cada compañía · ', 'Best model of each company · ') + (i + 1) + tr(' de ', ' of ') + n;
         prev.disabled = i <= 0;
         next.disabled = i >= n - 1;
         dotBtns.forEach((b, j) => {
@@ -686,7 +876,7 @@
       const secs = el('span', 'ail-secs', '0 s');
       secs.setAttribute('aria-hidden', 'true');
       wait.appendChild(dots);
-      wait.appendChild(el('span', null, ctx.compare ? tr('Consultando todos los modelos a la vez…', 'Asking all models at once…') : ctx.model + tr(' está pensando…', ' is thinking…')));
+      wait.appendChild(el('span', null, ctx.compare ? tr('Consultando el mejor modelo de cada compañía…', 'Asking the best model of each company…') : ctx.model + tr(' está pensando…', ' is thinking…')));
       wait.appendChild(secs);
       const sk = el('div', 'ail-skel');
       sk.setAttribute('aria-hidden', 'true');
@@ -769,7 +959,7 @@
         compare: compare,
         message: message,
         model: compare ? '' : modelName(),
-        label: compare ? tr('Tu mensaje · todos los modelos', 'Your message · all models') : tr('Tu mensaje · ', 'Your message · ') + modelName()
+        label: compare ? tr('Tu mensaje · el mejor modelo de cada compañía', 'Your message · the best model of each company') : tr('Tu mensaje · ', 'Your message · ') + modelName()
       };
       const hadFocus = document.activeElement === els.send;
 
