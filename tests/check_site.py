@@ -90,6 +90,32 @@ def main() -> int:
         if not (ROOT / "assets" / f"{key}.pdf").exists():
             errors.append(f"falta assets/{key}.pdf")
 
+    for cv in ("cv-ato-perez-es.pdf", "cv-ato-perez-en.pdf"):
+        if not (ROOT / "assets" / cv).exists():
+            errors.append(f"falta assets/{cv}")
+
+    # English version: same structure, relative links resolved from site/en/
+    en = ROOT / "en" / "index.html"
+    if not en.exists():
+        errors.append("falta site/en/index.html (versión en inglés)")
+    else:
+        en_html = en.read_text(encoding="utf-8")
+        if '<html lang="en"' not in en_html:
+            errors.append("en/index.html debe declarar lang=\"en\"")
+        for sid in SECTIONS:
+            if f'id="{sid}"' not in en_html:
+                errors.append(f"en: falta sección #{sid}")
+        for slug in PROJECTS:
+            if f'assets/proyectos/{slug}.webp' not in en_html:
+                errors.append(f"en: falta la tarjeta del proyecto {slug}")
+        for ref in set(re.findall(r'(?:src|href)="([^"#]+)"', en_html)):
+            if ref.startswith("/"):
+                errors.append(f"en: ruta absoluta: {ref}")
+            elif not re.match(r"^(https?:|mailto:)", ref) and not (ROOT / "en" / ref).resolve().exists():
+                errors.append(f"en: enlace roto: {ref}")
+        if 'hreflang="en"' not in html or 'hreflang="es"' not in en_html:
+            errors.append("faltan los enlaces entre idiomas (hreflang)")
+
     for path in ROOT.rglob("*"):
         rel = path.relative_to(ROOT).as_posix()
         for bad in FORBIDDEN:

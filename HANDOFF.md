@@ -17,12 +17,14 @@ con la estética de su marca **Ato Labs** (https://atolabsofficial.com).
 ## 2. Arquitectura
 
 ```
-site/              Web estática (HTML + CSS + JS, sin build). index.html es la página completa.
+site/              Web estática (HTML + CSS + JS, sin build). index.html es la página completa (español).
+  en/index.html    Versión en inglés (misma estructura; rutas relativas con ../assets/).
   assets/          Imágenes, PDFs de presentaciones, previas de tesis, logo, widget del laboratorio IA.
 ai-lab/            Backend del laboratorio de IA: Cloudflare Worker (JS, ES modules).
   src/             index.js (router), cors, turnstile, limits, models, util, providers/*.
   test/            node:test (77 tests). `npm test` dentro de ai-lab/.
   wrangler.toml    Configuración del Worker (KV, variables públicas). Los secretos NO están aquí.
+tools/build_cv.py  Genera los CV en PDF (site/assets/cv-ato-perez-es|en.pdf) desde el contenido público.
 tests/check_site.py  Comprobación del sitio: secciones, enlaces locales, sin datos personales ni claves.
 .github/workflows/pages.yml  CI: check_site + tests de ai-lab → despliegue de site/ a GitHub Pages.
 docs/superpowers/  Especificaciones y plan de diseño.
@@ -75,6 +77,16 @@ issues, una PR fusionada con commit de merge y CI. Las tarjetas están en `site/
   sigue en su historial).
 - Revocar la clave antigua de Weatherbit (sigue en el historial de `wheather-api`).
 - Descripción, web y *topics* de cada repo (opcional).
+
+### Versión en inglés y CV
+
+- **`site/en/index.html`** es la traducción completa de `site/index.html`. **Cualquier cambio de contenido en la
+  versión española debe repetirse en la inglesa** (el check exige las mismas secciones y tarjetas, `lang="en"`,
+  enlaces relativos válidos y los `hreflang` cruzados). Las presentaciones y documentos siguen en español y la
+  página inglesa lo indica.
+- El widget del laboratorio (`assets/ai-lab.js`) sigue el idioma de la página con `tr('es', 'en')`.
+- **CV:** `python tools/build_cv.py site/assets` regenera los dos PDF. Sin email, teléfono ni dirección: el
+  contacto es el formulario. Si cambia la experiencia o la formación en la web, actualiza también `tools/build_cv.py`.
 
 ## 4. Laboratorio de IA
 

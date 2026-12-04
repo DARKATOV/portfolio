@@ -7,6 +7,9 @@
 <meta name="description" content="Ingeniero industrial y de software. Diseño de sistemas, arquitectura de datos, cloud, automatización con IA y ciberseguridad para empresas. Galicia y remoto en toda España.">
 <meta name="theme-color" content="#0e0e10">
 <link rel="canonical" href="https://atoperez.dev/">
+<link rel="alternate" hreflang="es" href="https://atoperez.dev/">
+<link rel="alternate" hreflang="en" href="https://atoperez.dev/en/">
+<link rel="alternate" hreflang="x-default" href="https://atoperez.dev/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -76,7 +79,7 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 .mmenu a:hover{color:var(--red)}
 .mmenu.open a{opacity:1;transform:none;transition-delay:calc(.15s + var(--i) * 60ms)}
 .mmenu .close{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1}
-@media (max-width:900px){nav ul{display:none}.menu-btn{display:flex}}
+@media (max-width:1080px){nav ul{display:none}.menu-btn{display:flex}}
 
 /* ---------- buttons ---------- */
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -432,6 +435,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
       <li><a href="#academy">Academy</a></li>
       <li><a href="#laboratorio-ia">IA Lab</a></li>
       <li><a href="#contacto">Contacto</a></li>
+      <li><a class="lang-switch" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a></li>
     </ul>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu"><span class="dots"><i></i><i></i><i></i></span>Menú</button>
   </div>
@@ -449,6 +453,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   <a href="#academy" style="--i:7">Academy</a>
   <a href="#laboratorio-ia" style="--i:8">Laboratorio IA</a>
   <a href="#contacto" style="--i:9">Contacto</a>
+  <a href="en/" hreflang="en" lang="en" style="--i:10">English</a>
 </div>
 
 <header class="hero" id="inicio">
@@ -467,6 +472,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     <div class="btns fade" style="--d:1.4s">
       <a class="btn red" href="#soluciones">Ver soluciones <span class="arr">→</span></a>
       <a class="btn" href="#contacto">Contactar</a>
+      <a class="btn" href="assets/cv-ato-perez-es.pdf" download>Descargar CV</a>
       <a class="btn" href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="https://github.com/DARKATOV" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
