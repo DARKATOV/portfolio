@@ -1,7 +1,7 @@
 # HANDOFF · atoperez.dev
 
 Documento de traspaso para cualquier persona o asistente de IA que continúe este proyecto.
-Léelo entero antes de tocar nada. Estado a **2 de diciembre de 2026** (6 proveedores de IA activos y sección de proyectos).
+Léelo entero antes de tocar nada. Estado a **4 de diciembre de 2026** (6 proveedores de IA activos, sección de proyectos con carrusel, versión en inglés, CV y vistas previas sociales).
 
 ---
 
@@ -25,9 +25,11 @@ ai-lab/            Backend del laboratorio de IA: Cloudflare Worker (JS, ES modu
   test/            node:test (77 tests). `npm test` dentro de ai-lab/.
   wrangler.toml    Configuración del Worker (KV, variables públicas). Los secretos NO están aquí.
 tools/build_cv.py  Genera los CV en PDF (site/assets/cv-ato-perez-es|en.pdf) desde el contenido público.
+tools/build_social_previews.py  Genera las imágenes 1280×640 de vista previa social de los repos (requiere Pillow).
 tests/check_site.py  Comprobación del sitio: secciones, enlaces locales, sin datos personales ni claves.
 .github/workflows/pages.yml  CI: check_site + tests de ai-lab → despliegue de site/ a GitHub Pages.
 docs/superpowers/  Especificaciones y plan de diseño.
+docs/social-previews/  PNG de vista previa social de 10 repos (`_src/` = capturas de origen).
 ```
 
 ### Despliegue
@@ -58,7 +60,11 @@ docs/superpowers/  Especificaciones y plan de diseño.
 Ocho repositorios reescritos en diciembre de 2026, cada uno con milestone «v2.0 · Portfolio 2026»,
 issues, una PR fusionada con commit de merge y CI. Las tarjetas están en `site/index.html`
 (`#proyectos`) y sus capturas en `site/assets/proyectos/` (WebP 960×600).
+Cada tarjeta indica cuándo se creó el repositorio y que se reescribió en diciembre de 2026.
 Se muestran en un **carrusel** (`#proj-carousel`: scroll-snap, botones, puntos y teclado; 1 tarjeta en móvil, 2 en escritorio), sin dependencias.
+
+**Inicios · antes de la IA** (`#inicios-pre-ia`, bajo el carrusel): lista de 7 versiones originales de 2021 a 2023, con mes y año de
+creación del repo y enlace al commit original en GitHub. Está en ES y EN; si se añade o cambia un proyecto, repetirlo en las dos.
 
 | Proyecto | Repo | Demo | Publicación |
 |---|---|---|---|
@@ -78,6 +84,8 @@ Se muestran en un **carrusel** (`#proj-carousel`: scroll-snap, botones, puntos y
   sigue en su historial).
 - Revocar la clave antigua de Weatherbit (sigue en el historial de `wheather-api`).
 - Descripción, web y *topics* de cada repo (opcional).
+- Subir la **vista previa social** de cada repo (*Settings → Social preview*) desde `docs/social-previews/<repo>-social-preview.png`.
+  Son 10: los 8 proyectos más `sos-racisme-redesign` y `portfolio`. GitHub no permite hacerlo por API.
 
 ### Versión en inglés y CV
 
@@ -143,6 +151,12 @@ Se muestran en un **carrusel** (`#proj-carousel`: scroll-snap, botones, puntos y
 | #9 | Proveedores Grok, Kimi y Z.ai | #8 |
 | — | Dominio atoperez.dev (configuración DNS/GitHub, sin código) | #5 |
 | #26 | Sección Proyectos y regla de autoría | #24 #25 |
+| #28 | Bloque «Inicios · antes de la IA» (7 versiones originales) | #27 |
+| #30 | Fecha de creación en cada tarjeta de proyecto | #29 |
+| #33 | Versión en inglés y CV en PDF (ES/EN) | #31 #32 |
+| #35 | Carrusel de proyectos en móvil y escritorio | #34 |
+| #37 | Vistas previas sociales de los repos y `build_social_previews.py` | #36 |
+| — | Sincronización del HANDOFF con el estado actual | #38 |
 
 Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfolio/milestone/1) y
 **Portfolio v2.1 · Proyectos** (https://github.com/DARKATOV/portfolio/milestone/2).
