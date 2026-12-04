@@ -10,6 +10,8 @@
 */
 (function () {
   'use strict';
+  const EN = /^en\b/i.test(document.documentElement.lang || '');
+  const tr = (es, en) => (EN ? en : es);
 
   const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   const KNOWN = ['anthropic', 'google', 'openai', 'xai', 'moonshot', 'zai'];
@@ -20,7 +22,7 @@
   const PICK_KEY = 'ailab-pick';
   const DEMO_KEY = 'ailab-demo-quota';
   const DEMO_COMPARE_KEY = 'ailab-demo-compare';
-  const COMPARE_LIMIT_TEXT = 'Ya has usado la comparación de hoy; puedes seguir preguntando a un modelo.';
+  const COMPARE_LIMIT_TEXT = tr('Ya has usado la comparación de hoy; puedes seguir preguntando a un modelo.', 'You have already used today\'s comparison; you can keep asking one model.');
 
   const MOCK = {
     providers: [
@@ -50,11 +52,11 @@
     limits: { messagesPerVisitor: 3, maxChars: 1000 }
   };
   const MOCK_OPENERS = [
-    'Te lo resumo en pocas líneas.',
-    'Vamos por partes para que quede claro.',
-    'Aquí tienes una respuesta breve y práctica.',
-    'Te propongo verlo con un enfoque práctico.',
-    'Respuesta corta, con lo esencial.'
+    tr('Te lo resumo en pocas líneas.', 'Here it is in a few lines.'),
+    tr('Vamos por partes para que quede claro.', 'Let\'s take it step by step.'),
+    tr('Aquí tienes una respuesta breve y práctica.', 'Here is a short, practical answer.'),
+    tr('Te propongo verlo con un enfoque práctico.', 'Let\'s look at it from a practical angle.'),
+    tr('Respuesta corta, con lo esencial.', 'Short answer, just the essentials.')
   ];
 
   function start() {
@@ -151,11 +153,11 @@
     }
     function placeholder(sel, text) { clear(sel); sel.appendChild(new Option(text, '')); }
     function limitText() {
-      return S.limit === 1 ? 'Has usado tu mensaje de hoy' : 'Has usado tus ' + S.limit + ' mensajes de hoy';
+      return S.limit === 1 ? tr('Has usado tu mensaje de hoy', 'You have used your message for today') : tr('Has usado tus ', 'You have used your ') + S.limit + tr(' mensajes de hoy', ' messages for today');
     }
     function summary() {
       const models = S.providers.reduce((n, p) => n + p.models.length, 0);
-      return plural(S.providers.length, 'proveedor', 'proveedores') + ' · ' + plural(models, 'modelo', 'modelos');
+      return plural(S.providers.length, tr('proveedor', 'provider'), tr('proveedores', 'providers')) + ' · ' + plural(models, tr('modelo', 'model'), tr('modelos', 'models'));
     }
 
     function renderQuota() {
@@ -166,9 +168,9 @@
       const left = Math.max(0, Math.min(S.remaining, S.limit));
       q.classList.toggle('is-zero', left === 0);
       if (left === 0) { q.textContent = limitText(); return; }
-      q.appendChild(document.createTextNode(left === 1 ? 'Te queda ' : 'Te quedan '));
+      q.appendChild(document.createTextNode(left === 1 ? tr('Te queda ', 'You have ') : tr('Te quedan ', 'You have ')));
       q.appendChild(el('b', null, left));
-      q.appendChild(document.createTextNode(' de ' + S.limit + (S.limit === 1 ? ' mensaje' : ' mensajes')));
+      q.appendChild(document.createTextNode(tr(' de ', ' of ') + S.limit + (S.limit === 1 ? tr(' mensaje', ' message left') : tr(' mensajes', ' messages left'))));
     }
 
     function sync() {
@@ -185,11 +187,11 @@
       els.send.disabled = !can;
       els.send.setAttribute('aria-busy', S.busy ? 'true' : 'false');
       els.sendLabel.textContent = S.busy
-        ? (compare ? 'Comparando…' : 'Enviando…')
-        : (compare ? 'Comparar respuestas' : 'Enviar');
+        ? (compare ? tr('Comparando…', 'Comparing…') : tr('Enviando…', 'Sending…'))
+        : (compare ? tr('Comparar respuestas', 'Compare answers') : tr('Enviar', 'Send'));
       els.hint.textContent = compare
-        ? 'Responden todos los modelos a la vez y verás las respuestas en un carrusel. Cuenta como un solo mensaje.'
-        : 'Responde el modelo que elijas en los selectores.';
+        ? tr('Responden todos los modelos a la vez y verás las respuestas en un carrusel. Cuenta como un solo mensaje.', 'All models answer at once and you will see the answers in a carousel. It counts as one message.')
+        : tr('Responde el modelo que elijas en los selectores.', 'The model you choose in the selectors answers.');
       els.captcha.hidden = !open || !needsToken();
       renderQuota();
     }
@@ -238,7 +240,7 @@
     function savePick() { store.set(PICK_KEY, { p: els.provider.value, m: els.model.value }); }
     function modelName() {
       const o = els.model.options[els.model.selectedIndex];
-      return o ? o.text : 'El modelo';
+      return o ? o.text : tr('El modelo', 'The model');
     }
 
     function applyModels(d) {
@@ -258,22 +260,22 @@
 
     function configState() {
       S.enabled = false;
-      setNote('config', 'El laboratorio está en configuración', 'Muy pronto podrás probar aquí los modelos de Claude, Gemini y ChatGPT.');
-      placeholder(els.provider, 'No disponible');
-      placeholder(els.model, 'No disponible');
+      setNote('config', tr('El laboratorio está en configuración', 'The lab is being set up'), tr('Muy pronto podrás probar aquí los modelos de Claude, Gemini y ChatGPT.', 'Very soon you will be able to try Claude, Gemini and ChatGPT models here.'));
+      placeholder(els.provider, tr('No disponible', 'Not available'));
+      placeholder(els.model, tr('No disponible', 'Not available'));
       say('');
       sync();
     }
     function errorState(text) {
       S.enabled = false;
-      setNote('error', 'Laboratorio no disponible', text);
-      placeholder(els.provider, 'No disponible');
-      placeholder(els.model, 'No disponible');
-      const b = el('button', 'ail-retry', 'Reintentar');
+      setNote('error', tr('Laboratorio no disponible', 'Lab not available'), text);
+      placeholder(els.provider, tr('No disponible', 'Not available'));
+      placeholder(els.model, tr('No disponible', 'Not available'));
+      const b = el('button', 'ail-retry', tr('Reintentar', 'Retry'));
       b.type = 'button';
       b.addEventListener('click', () => {
         b.disabled = true;
-        boot().catch(() => errorState('No se pudo iniciar el laboratorio. Recarga la página.'));
+        boot().catch(() => errorState(tr('No se pudo iniciar el laboratorio. Recarga la página.', 'The lab could not start. Reload the page.')));
       });
       els.head.appendChild(b);
       sync();
@@ -324,7 +326,7 @@
         S.widgetId = ts.render(els.captcha, {
           sitekey: cfg.siteKey,
           theme: 'dark',
-          language: 'es',
+          language: EN ? 'en' : 'es',
           size: w >= 300 ? 'flexible' : 'compact',
           callback: t => {
             S.token = typeof t === 'string' ? t : '';
@@ -337,7 +339,7 @@
         S.rendered = true;
       }).catch(() => {
         S.captchaStarted = false;
-        say('No se pudo cargar el captcha. Desactiva el bloqueador de contenido o recarga la página.', 'err', 'captcha-load');
+        say(tr('No se pudo cargar el captcha. Desactiva el bloqueador de contenido o recarga la página.', 'The captcha could not load. Turn off your content blocker or reload the page.'), 'err', 'captcha-load');
       });
     }
     function lazyCaptcha() {
@@ -362,8 +364,8 @@
       const box = document.createElement('input');
       box.type = 'checkbox';
       box.id = 'ail-fake-check';
-      const txt = el('span', null, 'No soy un robot');
-      txt.appendChild(el('small', null, 'Captcha simulado · modo demostración'));
+      const txt = el('span', null, tr('No soy un robot', 'I\'m not a robot'));
+      txt.appendChild(el('small', null, tr('Captcha simulado · modo demostración', 'Simulated captcha · demo mode')));
       lab.appendChild(box);
       lab.appendChild(txt);
       box.addEventListener('change', () => {
@@ -403,11 +405,11 @@
       return [
         '**' + m.name + '** · ' + MOCK_OPENERS[i % MOCK_OPENERS.length],
         '',
-        'Has preguntado: «' + q + '». Esta es una **respuesta simulada**: con el laboratorio conectado, el servidor enviaría tu mensaje a ' + p.name + ' y aquí verías la respuesta real de `' + m.id + '`.',
+        tr('Has preguntado: «', 'You asked: «') + q + tr('». Esta es una **respuesta simulada**: con el laboratorio conectado, el servidor enviaría tu mensaje a ', '». This is a **simulated answer**: with the lab connected, the server would send your message to ') + p.name + tr(' y aquí verías la respuesta real de `', ' and you would see the real answer from `') + m.id + '`.',
         '',
-        '- Las claves de API viven solo en el servidor.',
-        '- Cada envío se valida con captcha y cuenta para tu límite diario.',
-        '- Al comparar, todos los modelos responden a la vez.',
+        tr('- Las claves de API viven solo en el servidor.', '- API keys live only on the server.'),
+        tr('- Cada envío se valida con captcha y cuenta para tu límite diario.', '- Every request is checked with a captcha and counts towards your daily limit.'),
+        tr('- Al comparar, todos los modelos responden a la vez.', '- When comparing, all models answer at once.'),
         '',
         '```js',
         'await fetch(endpoint + "/api/chat", { method: "POST", body });',
@@ -523,7 +525,7 @@
         provider: str(r.provider, 40),
         providerName: str(r.providerName, 80) || str(r.provider, 40) || 'IA',
         model: str(r.model, 120),
-        modelName: str(r.modelName, 120) || str(r.model, 120) || 'Modelo',
+        modelName: str(r.modelName, 120) || str(r.model, 120) || tr('Modelo', 'Model'),
         ok: r.ok === true && typeof r.text === 'string' && r.text.trim() !== '',
         text: str(r.text, 40000),
         error: str(r.error, 300),
@@ -532,7 +534,7 @@
     }
     function fmtSec(ms) {
       const s = Math.max(0, ms) / 1000;
-      try { return s.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s'; } catch (_) { return s.toFixed(1) + ' s'; }
+      try { return s.toLocaleString(EN ? 'en-GB' : 'es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s'; } catch (_) { return s.toFixed(1) + ' s'; }
     }
     function questionNode(ctx) {
       const q = el('div', 'ail-q');
@@ -548,14 +550,14 @@
       head.appendChild(el('h3', 'ail-card-model', r.modelName));
       if (isFinite(r.ms)) {
         const t = el('span', 'ail-ms');
-        t.appendChild(el('span', 'ail-sr', 'Tiempo de respuesta: '));
+        t.appendChild(el('span', 'ail-sr', tr('Tiempo de respuesta: ', 'Response time: ')));
         t.appendChild(document.createTextNode(fmtSec(r.ms)));
         head.appendChild(t);
       }
       c.appendChild(head);
       const body = el('div', 'ail-text');
       if (r.ok) format(r.text, body);
-      else body.appendChild(el('p', 'ail-err', r.error || 'Este modelo no ha podido responder.'));
+      else body.appendChild(el('p', 'ail-err', r.error || tr('Este modelo no ha podido responder.', 'This model could not answer.')));
       c.appendChild(body);
       return c;
     }
@@ -575,7 +577,7 @@
       const wrap = el('div', 'ail-car');
       wrap.setAttribute('role', 'region');
       wrap.setAttribute('aria-roledescription', 'carrusel');
-      wrap.setAttribute('aria-label', 'Respuestas de ' + plural(n, 'modelo', 'modelos'));
+      wrap.setAttribute('aria-label', tr('Respuestas de ', 'Answers from ') + plural(n, tr('modelo', 'model'), tr('modelos', 'models')));
 
       const bar = el('div', 'ail-car-bar');
       const count = el('p', 'ail-car-count');
@@ -586,8 +588,8 @@
         b.setAttribute('aria-label', label);
         return b;
       };
-      const prev = mkNav('←', 'Respuesta anterior');
-      const next = mkNav('→', 'Respuesta siguiente');
+      const prev = mkNav('←', tr('Respuesta anterior', 'Previous answer'));
+      const next = mkNav('→', tr('Respuesta siguiente', 'Next answer'));
       nav.appendChild(prev);
       nav.appendChild(next);
       bar.appendChild(count);
@@ -595,24 +597,24 @@
 
       const track = el('div', 'ail-track');
       track.tabIndex = 0;
-      track.setAttribute('aria-label', 'Respuestas. Usa las flechas izquierda y derecha para cambiar de modelo.');
+      track.setAttribute('aria-label', tr('Respuestas. Usa las flechas izquierda y derecha para cambiar de modelo.', 'Answers. Use the left and right arrows to switch model.'));
       const slides = results.map((r, i) => {
         const s = card(r);
         s.classList.add('ail-slide');
         s.setAttribute('role', 'group');
         s.setAttribute('aria-roledescription', 'diapositiva');
-        s.setAttribute('aria-label', (i + 1) + ' de ' + n + ': ' + r.modelName);
+        s.setAttribute('aria-label', (i + 1) + tr(' de ', ' of ') + n + ': ' + r.modelName);
         track.appendChild(s);
         return s;
       });
 
       const dots = el('div', 'ail-dots');
       dots.setAttribute('role', 'group');
-      dots.setAttribute('aria-label', 'Elegir respuesta');
+      dots.setAttribute('aria-label', tr('Elegir respuesta', 'Choose answer'));
       const dotBtns = results.map((r, i) => {
         const b = el('button', 'ail-dot');
         b.type = 'button';
-        b.setAttribute('aria-label', 'Respuesta ' + (i + 1) + ' de ' + n + ': ' + r.modelName);
+        b.setAttribute('aria-label', tr('Respuesta ', 'Answer ') + (i + 1) + tr(' de ', ' of ') + n + ': ' + r.modelName);
         b.addEventListener('click', () => go(i));
         dots.appendChild(b);
         return b;
@@ -622,7 +624,7 @@
       let raf = 0;
       function set(i) {
         idx = i;
-        count.textContent = 'Respuesta ' + (i + 1) + ' de ' + n;
+        count.textContent = tr('Respuesta ', 'Answer ') + (i + 1) + tr(' de ', ' of ') + n;
         prev.disabled = i <= 0;
         next.disabled = i >= n - 1;
         dotBtns.forEach((b, j) => {
@@ -684,7 +686,7 @@
       const secs = el('span', 'ail-secs', '0 s');
       secs.setAttribute('aria-hidden', 'true');
       wait.appendChild(dots);
-      wait.appendChild(el('span', null, ctx.compare ? 'Consultando todos los modelos a la vez…' : ctx.model + ' está pensando…'));
+      wait.appendChild(el('span', null, ctx.compare ? tr('Consultando todos los modelos a la vez…', 'Asking all models at once…') : ctx.model + tr(' está pensando…', ' is thinking…')));
       wait.appendChild(secs);
       const sk = el('div', 'ail-skel');
       sk.setAttribute('aria-hidden', 'true');
@@ -710,21 +712,21 @@
       switch (res.status) {
         case 0:
           return res.timeout
-            ? 'La respuesta está tardando demasiado. Inténtalo de nuevo en unos minutos.'
-            : 'No se pudo conectar con el laboratorio. Comprueba tu conexión e inténtalo de nuevo.';
+            ? tr('La respuesta está tardando demasiado. Inténtalo de nuevo en unos minutos.', 'The answer is taking too long. Please try again in a few minutes.')
+            : tr('No se pudo conectar con el laboratorio. Comprueba tu conexión e inténtalo de nuevo.', 'Could not connect to the lab. Check your connection and try again.');
         case 400:
-          return 'No se pudo procesar el mensaje. Revisa el texto (máximo ' + S.maxChars + ' caracteres) y el modelo elegido, e inténtalo de nuevo.';
+          return tr('No se pudo procesar el mensaje. Revisa el texto (máximo ', 'The message could not be processed. Check the text (up to ') + S.maxChars + tr(' caracteres) y el modelo elegido, e inténtalo de nuevo.', ' characters) and the chosen model, and try again.');
         case 403:
-          return 'No hemos podido verificar el captcha. Complétalo de nuevo y vuelve a enviar tu mensaje.';
+          return tr('No hemos podido verificar el captcha. Complétalo de nuevo y vuelve a enviar tu mensaje.', 'We could not verify the captcha. Complete it again and resend your message.');
         case 429:
           if (code === 'compare_limit') return COMPARE_LIMIT_TEXT;
-          return limitText() + '. Vuelve mañana para seguir probando.';
+          return limitText() + tr('. Vuelve mañana para seguir probando.', '. Come back tomorrow to keep trying.');
         case 503:
           return code === 'budget'
-            ? 'El laboratorio ha alcanzado su límite de uso de hoy. Vuelve mañana para probarlo.'
-            : 'Los modelos no están disponibles en este momento. Inténtalo de nuevo más tarde.';
+            ? tr('El laboratorio ha alcanzado su límite de uso de hoy. Vuelve mañana para probarlo.', 'The lab has reached today\'s usage limit. Come back tomorrow to try it.')
+            : tr('Los modelos no están disponibles en este momento. Inténtalo de nuevo más tarde.', 'The models are not available right now. Please try again later.');
         default:
-          return 'Ha ocurrido un error en el servidor. Inténtalo de nuevo en unos minutos.';
+          return tr('Ha ocurrido un error en el servidor. Inténtalo de nuevo en unos minutos.', 'A server error occurred. Please try again in a few minutes.');
       }
     }
 
@@ -736,7 +738,7 @@
 
       if (res.status === 200) {
         const results = parseResults(d.results);
-        if (!results.length) { renderAlert(ctx, 'No se ha recibido ninguna respuesta. Inténtalo de nuevo.'); return; }
+        if (!results.length) { renderAlert(ctx, tr('No se ha recibido ninguna respuesta. Inténtalo de nuevo.', 'No answer was received. Please try again.')); return; }
         if (ctx.compare) renderCarousel(ctx, results);
         else renderSingle(ctx, results[0]);
         return;
@@ -749,14 +751,14 @@
       if (S.busy || !S.enabled) return;
       if (S.remaining <= 0) { sync(); say(limitText() + '.', 'err', 'limit'); return; }
       const message = els.text.value.trim();
-      if (!message) { say('Escribe un mensaje antes de enviar.', 'err', 'empty'); els.text.focus(); return; }
-      if (message.length > S.maxChars) { say('El mensaje supera los ' + S.maxChars + ' caracteres.', 'err', 'long'); els.text.focus(); return; }
+      if (!message) { say(tr('Escribe un mensaje antes de enviar.', 'Write a message before sending.'), 'err', 'empty'); els.text.focus(); return; }
+      if (message.length > S.maxChars) { say(tr('El mensaje supera los ', 'The message is longer than ') + S.maxChars + tr(' caracteres.', ' characters.'), 'err', 'long'); els.text.focus(); return; }
       const compare = els.all.checked;
       const provider = els.provider.value;
       const model = els.model.value;
-      if (!compare && (!provider || !model)) { say('Elige un proveedor y un modelo.', 'err', 'pick'); return; }
+      if (!compare && (!provider || !model)) { say(tr('Elige un proveedor y un modelo.', 'Choose a provider and a model.'), 'err', 'pick'); return; }
       if (needsToken() && !S.token) {
-        say('Completa el captcha antes de enviar.', 'err', 'captcha');
+        say(tr('Completa el captcha antes de enviar.', 'Complete the captcha before sending.'), 'err', 'captcha');
         if (MODE === 'live') startCaptcha();
         return;
       }
@@ -767,7 +769,7 @@
         compare: compare,
         message: message,
         model: compare ? '' : modelName(),
-        label: compare ? 'Tu mensaje · todos los modelos' : 'Tu mensaje · ' + modelName()
+        label: compare ? tr('Tu mensaje · todos los modelos', 'Your message · all models') : tr('Tu mensaje · ', 'Your message · ') + modelName()
       };
       const hadFocus = document.activeElement === els.send;
 
@@ -803,29 +805,29 @@
       if (MODE === 'off') { configState(); return; }
       if (MODE === 'mock') {
         applyModels({ providers: MOCK.providers, limits: MOCK.limits, remaining: demoRemaining() });
-        setNote('demo', 'Modo demostración local · respuestas simuladas', summary());
+        setNote('demo', tr('Modo demostración local · respuestas simuladas', 'Local demo mode · simulated answers'), summary());
         mockCaptcha();
         sync();
         return;
       }
-      setNote('loading', 'Cargando modelos…', '');
-      placeholder(els.provider, 'Cargando…');
-      placeholder(els.model, 'Cargando…');
+      setNote('loading', tr('Cargando modelos…', 'Loading models…'), '');
+      placeholder(els.provider, tr('Cargando…', 'Loading…'));
+      placeholder(els.model, tr('Cargando…', 'Loading…'));
       sync();
       const res = await request('/api/models', { method: 'GET', headers: { Accept: 'application/json' } }, T_MODELS);
       if (res.status === 200) {
         applyModels(res.data);
         if (S.enabled) {
-          setNote('ready', 'Laboratorio conectado', summary());
+          setNote('ready', tr('Laboratorio conectado', 'Lab connected'), summary());
           if (S.remaining > 0) lazyCaptcha();
         }
         return;
       }
       if (res.status === 503 && str(res.data.error, 40) !== 'budget') { configState(); return; }
-      if (res.status === 503) { errorState('Se ha alcanzado el límite de uso de hoy. Vuelve mañana para probarlo.'); return; }
+      if (res.status === 503) { errorState(tr('Se ha alcanzado el límite de uso de hoy. Vuelve mañana para probarlo.', 'Today\'s usage limit has been reached. Come back tomorrow to try it.')); return; }
       errorState(res.status === 0 && res.timeout
-        ? 'El servidor está tardando en responder. Inténtalo de nuevo en unos minutos.'
-        : 'No se pudo conectar con el laboratorio. Inténtalo de nuevo en unos minutos.');
+        ? tr('El servidor está tardando en responder. Inténtalo de nuevo en unos minutos.', 'The server is slow to respond. Please try again in a few minutes.')
+        : tr('No se pudo conectar con el laboratorio. Inténtalo de nuevo en unos minutos.', 'Could not connect to the lab. Please try again in a few minutes.'));
     }
 
     els.provider.addEventListener('change', () => { fillModels(); savePick(); });
@@ -840,7 +842,7 @@
     });
     els.form.addEventListener('submit', e => { e.preventDefault(); send(); });
 
-    boot().catch(() => errorState('No se pudo iniciar el laboratorio. Recarga la página.'));
+    boot().catch(() => errorState(tr('No se pudo iniciar el laboratorio. Recarga la página.', 'The lab could not start. Reload the page.')));
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
