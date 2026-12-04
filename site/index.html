@@ -216,7 +216,19 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 @media (max-width:760px){.sol-grid{grid-template-columns:1fr}}
 
 /* ---------- proyectos ---------- */
-.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:48px}
+.carousel{margin-top:48px}
+.proj-track{display:flex;gap:28px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 0 4px;margin-top:-8px;outline-offset:4px}
+.proj-track::-webkit-scrollbar{display:none}
+.proj-track:focus-visible{outline:2px solid var(--red)}
+.proj{flex:0 0 calc((100% - 28px) / 2);scroll-snap-align:start}
+.car-ctrl{display:none;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.js .car-ctrl{display:flex}
+.car-dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.car-dot{width:10px;height:10px;padding:0;border:1.5px solid #fff;border-radius:50%;background:transparent;cursor:pointer;transition:background .3s,transform .3s,border-color .3s}
+.car-dot[aria-current="true"]{background:var(--red);border-color:var(--red);transform:scale(1.25)}
+.car-btn{width:46px;height:46px;display:grid;place-items:center;border:1.5px solid #fff;border-radius:50%;background:transparent;color:#fff;font:600 18px/1 var(--body);cursor:pointer;transition:background .3s,border-color .3s,opacity .3s}
+.car-btn:hover:not(:disabled){background:var(--red);border-color:var(--red)}
+.car-btn:disabled{opacity:.3;cursor:default}
 .proj{display:flex;flex-direction:column;background:var(--ink-2);border:1px solid var(--line);transition:transform .45s var(--ease),border-color .45s}
 .proj:hover{transform:translateY(-6px);border-color:var(--red)}
 .proj .shot{display:block;position:relative;overflow:hidden;background:#000;aspect-ratio:16/10}
@@ -233,7 +245,7 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 .proj .tags .tag{background:var(--ink-3);border-color:var(--ink-3);color:#dbdbdb}
 .proj .actions{display:flex;flex-wrap:wrap;gap:18px;margin-top:auto;padding-top:8px}
 .proj-more{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;color:var(--muted);font-size:15px}
-@media (max-width:760px){.proj-grid{grid-template-columns:1fr}}
+@media (max-width:760px){.proj-track{gap:16px}.proj{flex-basis:86%}}
 
 /* ---------- inicios pre-IA ---------- */
 .origins{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
@@ -585,8 +597,9 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     <span class="eyebrow reveal">Proyectos · Código abierto</span>
     <h2 class="reveal">Ocho proyectos reescritos en 2026,<br><span class="grey">con tests, CI y demo.</span></h2>
     <p class="lead reveal">Prácticas y ejercicios de 2021 a 2023 llevados a sus versiones actuales: Flutter, React, Express, Django y Python. Cada uno pasó por su milestone, sus issues y una pull request con la integración continua en verde.</p>
-    <div class="proj-grid">
-      <article class="proj reveal" style="--i:0">
+    <div class="carousel reveal" id="proj-carousel" role="region" aria-roledescription="carousel" aria-label="Proyectos" data-dot="Ir al proyecto {n}">
+    <div class="proj-track" tabindex="0">
+      <article class="proj">
         <a class="shot" href="https://darkatov.github.io/calculadora/" target="_blank" rel="noopener" aria-label="Abrir la demo de Kalkulathor"><img src="assets/proyectos/kalkulathor.webp" alt="Captura de Kalkulathor" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Android · iOS · Escritorio</span></a>
         <div class="body">
           <span class="stack">Flutter 3.50 · Dart 3.14 · Material 3</span>
@@ -598,7 +611,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
           <div class="actions"><a class="link" href="https://darkatov.github.io/calculadora/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/calculadora" target="_blank" rel="noopener">Código</a></div>
         </div>
       </article>
-      <article class="proj reveal" style="--i:1">
+      <article class="proj">
         <a class="shot" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener" aria-label="Abrir la demo de Meteo"><img src="assets/proyectos/meteo.webp" alt="Captura de Meteo" width="960" height="600" loading="lazy"><span class="proj-kind">Web</span></a>
         <div class="body">
           <span class="stack">JavaScript · Open-Meteo</span>
@@ -610,7 +623,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
           <div class="actions"><a class="link" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/wheather-api" target="_blank" rel="noopener">Código</a></div>
         </div>
       </article>
-      <article class="proj reveal" style="--i:0">
+      <article class="proj">
         <a class="shot" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener" aria-label="Abrir la demo de Pokédex"><img src="assets/proyectos/pokedex.webp" alt="Captura de Pokédex" width="960" height="600" loading="lazy"><span class="proj-kind">Web</span></a>
         <div class="body">
           <span class="stack">React 19 · TypeScript 7 · Vite 8</span>
@@ -622,7 +635,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
           <div class="actions"><a class="link" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/pokedex" target="_blank" rel="noopener">Código</a></div>
         </div>
       </article>
-      <article class="proj reveal" style="--i:1">
+      <article class="proj">
         <a class="shot" href="https://darkatov.github.io/expressProject/" target="_blank" rel="noopener" aria-label="Abrir la demo de Contacts API"><img src="assets/proyectos/contacts-api.webp" alt="Captura de Contacts API" width="960" height="600" loading="lazy"><span class="proj-kind">Backend · API REST</span></a>
         <div class="body">
           <span class="stack">Express 5 · Zod 4 · SQLite · OpenAPI 3.1</span>
@@ -634,7 +647,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
           <div class="actions"><a class="link" href="https://darkatov.github.io/expressProject/" target="_blank" rel="noopener">Referencia de la API →</a><a class="link" href="https://github.com/DARKATOV/expressProject" target="_blank" rel="noopener">Código</a></div>
         </div>
       </article>
-      <article class="proj reveal" style="--i:0">
+      <article class="proj">
         <a class="shot" href="https://github.com/DARKATOV/pythonUdemy" target="_blank" rel="noopener" aria-label="Abrir el código de Proyectos de Python"><img src="assets/proyectos/python.webp" alt="Captura de Proyectos de Python" width="960" height="600" loading="lazy"><span class="proj-kind">Terminal</span></a>
         <div class="body">
           <span class="stack">Python 3.12–3.14 · Rich · uv</span>
@@ -646,7 +659,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
           <div class="actions"><a class="link" href="https://github.com/DARKATOV/pythonUdemy" target="_blank" rel="noopener">Código</a></div>
         </div>
       </article>
-      <article class="proj reveal" style="--i:1">
+      <article class="proj">
         <a class="shot" href="https://github.com/DARKATOV/djangocrud" target="_blank" rel="noopener" aria-label="Abrir el código de Tareas"><img src="assets/proyectos/tareas-django.webp" alt="Captura de Tareas" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Backend</span></a>
         <div class="body">
           <span class="stack">Django 6.1 · PostgreSQL · Docker</span>
@@ -658,7 +671,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
           <div class="actions"><a class="link" href="https://github.com/DARKATOV/djangocrud" target="_blank" rel="noopener">Código</a></div>
         </div>
       </article>
-      <article class="proj reveal" style="--i:0">
+      <article class="proj">
         <a class="shot" href="https://darkatov.github.io/html-css-counter/" target="_blank" rel="noopener" aria-label="Abrir la demo de Contador"><img src="assets/proyectos/contador.webp" alt="Captura de Contador" width="960" height="600" loading="lazy"><span class="proj-kind">Web · PWA</span></a>
         <div class="body">
           <span class="stack">HTML · CSS · JavaScript</span>
@@ -670,7 +683,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
           <div class="actions"><a class="link" href="https://darkatov.github.io/html-css-counter/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/html-css-counter" target="_blank" rel="noopener">Código</a></div>
         </div>
       </article>
-      <article class="proj reveal" style="--i:1">
+      <article class="proj">
         <a class="shot" href="https://darkatov.github.io/vocabularyBank/" target="_blank" rel="noopener" aria-label="Abrir la demo de Palabras del día"><img src="assets/proyectos/palabras.webp" alt="Captura de Palabras del día" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Terminal</span></a>
         <div class="body">
           <span class="stack">JavaScript · Node.js</span>
@@ -682,6 +695,8 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
           <div class="actions"><a class="link" href="https://darkatov.github.io/vocabularyBank/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/vocabularyBank" target="_blank" rel="noopener">Código</a></div>
         </div>
       </article>
+    </div>
+    <div class="car-ctrl"><button class="car-btn" type="button" data-dir="-1" aria-label="Proyecto anterior">←</button><div class="car-dots"></div><button class="car-btn" type="button" data-dir="1" aria-label="Proyecto siguiente">→</button></div>
     </div>
     <div class="origins reveal" id="inicios-pre-ia">
       <span class="eyebrow">Inicios · antes de la IA</span>
@@ -1043,6 +1058,41 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
   }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
   $$('.reveal').forEach(el => io.observe(el));
+
+  /* projects carousel */
+  (function(){
+    const root = $('#proj-carousel'); if(!root) return;
+    const track = $('.proj-track', root), cards = $$('.proj', track);
+    const prev = $('[data-dir="-1"]', root), next = $('[data-dir="1"]', root), dotsBox = $('.car-dots', root);
+    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+    const step = () => cards[0].getBoundingClientRect().width + gap();
+    const perView = () => Math.max(1, Math.floor((track.clientWidth + gap()) / step() + .01));
+    const pages = () => Math.max(1, cards.length - perView() + 1);
+    const goTo = i => track.scrollTo({left: i * step(), behavior: reduce ? 'auto' : 'smooth'});
+    let dots = [];
+    function build(){
+      const n = pages();
+      if(dots.length === n) return;
+      dotsBox.textContent = '';
+      dots = Array.from({length:n}, (_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'car-dot';
+        b.setAttribute('aria-label', root.dataset.dot.replace('{n}', i + 1));
+        b.addEventListener('click', () => goTo(i));
+        dotsBox.appendChild(b); return b;
+      });
+    }
+    function sync(){
+      build();
+      const n = dots.length, i = Math.min(n - 1, Math.max(0, Math.round(track.scrollLeft / step())));
+      dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+      prev.disabled = i === 0; next.disabled = i === n - 1;
+    }
+    prev.addEventListener('click', () => goTo(Math.round(track.scrollLeft / step()) - 1));
+    next.addEventListener('click', () => goTo(Math.round(track.scrollLeft / step()) + 1));
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), {passive:true});
+    addEventListener('resize', sync); sync();
+  })();
 
   /* count-up */
   function countUp(el){
