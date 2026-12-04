@@ -58,6 +58,7 @@ docs/superpowers/  Especificaciones y plan de diseño.
 Ocho repositorios reescritos en diciembre de 2026, cada uno con milestone «v2.0 · Portfolio 2026»,
 issues, una PR fusionada con commit de merge y CI. Las tarjetas están en `site/index.html`
 (`#proyectos`) y sus capturas en `site/assets/proyectos/` (WebP 960×600).
+Se muestran en un **carrusel** (`#proj-carousel`: scroll-snap, botones, puntos y teclado; 1 tarjeta en móvil, 2 en escritorio), sin dependencias.
 
 | Proyecto | Repo | Demo | Publicación |
 |---|---|---|---|
