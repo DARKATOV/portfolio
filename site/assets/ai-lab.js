@@ -692,15 +692,15 @@
       try { return s.toLocaleString(EN ? 'en-GB' : 'es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s'; } catch (_) { return s.toFixed(1) + ' s'; }
     }
     function fmtInt(n) {
-      try { return n.toLocaleString('es-ES'); } catch (_) { return String(n); }
+      try { return n.toLocaleString(EN ? 'en-GB' : 'es-ES'); } catch (_) { return String(n); }
     }
     function fmtMoney(v, cur) {
       const opts = { style: 'currency', currency: cur };
       if (v > 0 && v < 0.01) { opts.maximumSignificantDigits = 2; } else { opts.minimumFractionDigits = 2; opts.maximumFractionDigits = 4; }
-      try { return v.toLocaleString('es-ES', opts); } catch (_) { return v.toFixed(4) + (cur === 'EUR' ? ' €' : ' $'); }
+      try { return v.toLocaleString(EN ? 'en-GB' : 'es-ES', opts); } catch (_) { return v.toFixed(4) + (cur === 'EUR' ? ' €' : ' $'); }
     }
     function costText(c) {
-      if (c.usd === 0) return 'Gratis';
+      if (c.usd === 0) return tr('Gratis', 'Free');
       return '≈ ' + fmtMoney(c.eur, 'EUR') + ' · ' + fmtMoney(c.usd, 'USD');
     }
     function tokensText(u) {
@@ -727,16 +727,16 @@
       }
       if (r.usage) {
         const k = el('span', 'ail-tok');
-        k.title = 'Entrada: ' + fmtInt(r.usage.input) + ' · Salida: ' + fmtInt(r.usage.output) + ' (tokens medidos por el proveedor)';
-        k.appendChild(el('span', 'ail-sr', 'Tokens consumidos: '));
+        k.title = tr('Entrada: ', 'Input: ') + fmtInt(r.usage.input) + tr(' · Salida: ', ' · Output: ') + fmtInt(r.usage.output) + tr(' (tokens medidos por el proveedor)', ' (tokens measured by the provider)');
+        k.appendChild(el('span', 'ail-sr', tr('Tokens consumidos: ', 'Tokens used: ')));
         k.appendChild(document.createTextNode(tokensText(r.usage)));
-        k.appendChild(el('small', null, fmtInt(r.usage.input) + ' entrada · ' + fmtInt(r.usage.output) + ' salida'));
+        k.appendChild(el('small', null, fmtInt(r.usage.input) + tr(' entrada · ', ' in · ') + fmtInt(r.usage.output) + tr(' salida', ' out')));
         meta.appendChild(k);
       }
       if (r.cost) {
         const m = el('span', 'ail-cost');
-        m.title = 'Coste aproximado según las tarifas públicas del proveedor';
-        m.appendChild(el('span', 'ail-sr', 'Coste aproximado: '));
+        m.title = tr('Coste aproximado según las tarifas públicas del proveedor', 'Approximate cost based on the provider\'s public pricing');
+        m.appendChild(el('span', 'ail-sr', tr('Coste aproximado: ', 'Approximate cost: ')));
         m.appendChild(document.createTextNode(costText(r.cost)));
         meta.appendChild(m);
       }
@@ -747,7 +747,7 @@
       else body.appendChild(el('p', 'ail-err', r.error || tr('Este modelo no ha podido responder.', 'This model could not answer.')));
       c.appendChild(body);
       const foot = el('footer', 'ail-card-foot');
-      foot.appendChild(logo(r.provider, 'Logo de ' + r.providerName, 'is-lg'));
+      foot.appendChild(logo(r.provider, tr('Logo de ', 'Logo of ') + r.providerName, 'is-lg'));
       c.appendChild(foot);
       return c;
     }
