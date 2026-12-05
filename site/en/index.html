@@ -254,10 +254,10 @@
   <div class="wrap">
     <span class="eyebrow reveal">Projects · Open source</span>
     <h2 class="reveal">Eight projects rewritten in 2026,<br><span class="grey">with tests, CI and a demo.</span></h2>
-    <p class="lead reveal">Practice projects and exercises from 2021 to 2023 brought up to current versions: Flutter, React, Express, Django and Python. Each one went through its milestone, its issues and a pull request with continuous integration in green.</p>
+    <p class="lead reveal">Practice projects from 2021 to 2023 brought up to current versions, each with its milestone, its issues and a pull request with CI in green. Here are the four most representative; the rest are just below.</p>
     <div class="carousel reveal" id="proj-carousel" role="region" aria-roledescription="carousel" aria-label="Projects" data-dot="Go to project {n}">
     <div class="proj-track" tabindex="0">
-      <article class="proj">
+      <article class="proj" data-proj="kalkulathor">
         <a class="shot" href="https://darkatov.github.io/calculadora/" target="_blank" rel="noopener" aria-label="Open the Kalkulathor demo"><img src="../assets/proyectos/kalkulathor.webp" alt="Kalkulathor screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Android · iOS · Desktop</span></a>
         <div class="body">
           <span class="stack">Flutter 3.50 · Dart 3.14 · Material 3</span>
@@ -269,31 +269,7 @@
           <div class="actions"><a class="link" href="https://darkatov.github.io/calculadora/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/calculadora" target="_blank" rel="noopener">Code</a></div>
         </div>
       </article>
-      <article class="proj">
-        <a class="shot" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener" aria-label="Open the Meteo demo"><img src="../assets/proyectos/meteo.webp" alt="Meteo screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web</span></a>
-        <div class="body">
-          <span class="stack">JavaScript · Open-Meteo</span>
-          <span class="proj-date">Created in May 2021 · rewritten in December 2026</span>
-          <h3>Meteo</h3>
-          <p>Weather for any city, your location or a pair of coordinates: hourly and 7-day forecast, °C/°F and shareable links. No dependencies and no API keys.</p>
-          <ul class="proj-facts"><li>43 unit tests</li><li>18 e2e</li><li>Accessible</li></ul>
-          <div class="tags"><span class="tag">ES modules</span><span class="tag">Playwright</span><span class="tag">REST API</span><span class="tag">SVG</span></div>
-          <div class="actions"><a class="link" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/wheather-api" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
-      <article class="proj">
-        <a class="shot" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener" aria-label="Open the Pokédex demo"><img src="../assets/proyectos/pokedex.webp" alt="Pokédex screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web</span></a>
-        <div class="body">
-          <span class="stack">React 19 · TypeScript 7 · Vite 8</span>
-          <span class="proj-date">Created in April 2021 · rewritten in December 2026</span>
-          <h3>Pokédex</h3>
-          <p>All 1,025 Pokémon with a type filter, accessible search and a full card: stats, abilities in Spanish and branching evolutions.</p>
-          <ul class="proj-facts"><li>44 tests</li><li>use() + Suspense</li><li>No state libraries</li></ul>
-          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vitest</span><span class="tag">PokeAPI</span></div>
-          <div class="actions"><a class="link" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/pokedex" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
-      <article class="proj">
+      <article class="proj" data-proj="contacts-api">
         <a class="shot" href="https://darkatov.github.io/expressProject/" target="_blank" rel="noopener" aria-label="Open the Contacts API demo"><img src="../assets/proyectos/contacts-api.webp" alt="Contacts API screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Back end · REST API</span></a>
         <div class="body">
           <span class="stack">Express 5 · Zod 4 · SQLite · OpenAPI 3.1</span>
@@ -305,19 +281,19 @@
           <div class="actions"><a class="link" href="https://darkatov.github.io/expressProject/" target="_blank" rel="noopener">API reference →</a><a class="link" href="https://github.com/DARKATOV/expressProject" target="_blank" rel="noopener">Code</a></div>
         </div>
       </article>
-      <article class="proj">
-        <a class="shot" href="https://github.com/DARKATOV/pythonUdemy" target="_blank" rel="noopener" aria-label="Open the Python projects code"><img src="../assets/proyectos/python.webp" alt="Python projects screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Terminal</span></a>
+      <article class="proj" data-proj="pokedex">
+        <a class="shot" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener" aria-label="Open the Pokédex demo"><img src="../assets/proyectos/pokedex.webp" alt="Pokédex screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web</span></a>
         <div class="body">
-          <span class="stack">Python 3.12–3.14 · Rich · uv</span>
-          <span class="proj-date">Created in May 2023 · rewritten in December 2026</span>
-          <h3>Python projects</h3>
-          <p>Six projects from a course turned into a typed package with a terminal menu: games, a commission calculator, a text analyzer and a recipe book.</p>
-          <ul class="proj-facts"><li>62 tests · 99 %</li><li>strict mypy</li><li>Ruff</li></ul>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Rich</span><span class="tag">pytest</span><span class="tag">pathlib</span></div>
-          <div class="actions"><a class="link" href="https://github.com/DARKATOV/pythonUdemy" target="_blank" rel="noopener">Code</a></div>
+          <span class="stack">React 19 · TypeScript 7 · Vite 8</span>
+          <span class="proj-date">Created in April 2021 · rewritten in December 2026</span>
+          <h3>Pokédex</h3>
+          <p>All 1,025 Pokémon with a type filter, accessible search and a full card: stats, abilities in Spanish and branching evolutions.</p>
+          <ul class="proj-facts"><li>44 tests</li><li>use() + Suspense</li><li>No state libraries</li></ul>
+          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vitest</span><span class="tag">PokeAPI</span></div>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/pokedex" target="_blank" rel="noopener">Code</a></div>
         </div>
       </article>
-      <article class="proj">
+      <article class="proj" data-proj="tareas-django">
         <a class="shot" href="https://github.com/DARKATOV/djangocrud" target="_blank" rel="noopener" aria-label="Open the Tareas code"><img src="../assets/proyectos/tareas-django.webp" alt="Tareas screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Back end</span></a>
         <div class="body">
           <span class="stack">Django 6.1 · PostgreSQL · Docker</span>
@@ -329,33 +305,41 @@
           <div class="actions"><a class="link" href="https://github.com/DARKATOV/djangocrud" target="_blank" rel="noopener">Code</a></div>
         </div>
       </article>
-      <article class="proj">
-        <a class="shot" href="https://darkatov.github.io/html-css-counter/" target="_blank" rel="noopener" aria-label="Open the Contador demo"><img src="../assets/proyectos/contador.webp" alt="Contador screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web · PWA</span></a>
-        <div class="body">
-          <span class="stack">HTML · CSS · JavaScript</span>
-          <span class="proj-date">Created in October 2023 · rewritten in December 2026</span>
-          <h3>Contador (counter)</h3>
-          <p>Several named counters, configurable step, undo and keyboard shortcuts. Installs on your phone and depends on no library.</p>
-          <ul class="proj-facts"><li>24 tests</li><li>0 dependencies</li><li>Installable</li></ul>
-          <div class="tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">Accessible</span><span class="tag">Playwright</span></div>
-          <div class="actions"><a class="link" href="https://darkatov.github.io/html-css-counter/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/html-css-counter" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
-      <article class="proj">
-        <a class="shot" href="https://darkatov.github.io/vocabularyBank/" target="_blank" rel="noopener" aria-label="Open the Palabras del día demo"><img src="../assets/proyectos/palabras.webp" alt="Palabras del día screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Terminal</span></a>
-        <div class="body">
-          <span class="stack">JavaScript · Node.js</span>
-          <span class="proj-date">Created in January 2022 · rewritten in December 2026</span>
-          <h3>Palabras del día (word of the day)</h3>
-          <p>One word a day from English, the terminal, Git, JavaScript, HTML and computing, with its meaning in Spanish and progress tracking.</p>
-          <ul class="proj-facts"><li>20 tests</li><li>Also in the terminal</li><li>0 dependencies</li></ul>
-          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">localStorage</span><span class="tag">Playwright</span></div>
-          <div class="actions"><a class="link" href="https://darkatov.github.io/vocabularyBank/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/vocabularyBank" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
     </div>
     <div class="car-ctrl"><button class="car-btn" type="button" data-dir="-1" aria-label="Previous project">←</button><div class="car-dots"></div><button class="car-btn" type="button" data-dir="1" aria-label="Next project">→</button></div>
     </div>
+    <details class="more proj-others reveal" id="mas-proyectos"><summary>See the other 4 projects</summary>
+      <ul class="proj-list">
+        <li data-proj="meteo">
+          <span class="stack">JavaScript · Open-Meteo</span>
+          <h3>Meteo</h3>
+          <span class="proj-date">Created in May 2021 · rewritten in December 2026</span>
+          <p>Weather for any city, your location or a pair of coordinates: hourly and 7-day forecast, °C/°F and shareable links. No dependencies and no API keys.</p>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/wheather-api" target="_blank" rel="noopener">Code</a></div>
+        </li>
+        <li data-proj="python">
+          <span class="stack">Python 3.12–3.14 · Rich · uv</span>
+          <h3>Python projects</h3>
+          <span class="proj-date">Created in May 2023 · rewritten in December 2026</span>
+          <p>Six projects from a course turned into a typed package with a terminal menu: games, a commission calculator, a text analyzer and a recipe book.</p>
+          <div class="actions"><a class="link" href="https://github.com/DARKATOV/pythonUdemy" target="_blank" rel="noopener">Code</a></div>
+        </li>
+        <li data-proj="contador">
+          <span class="stack">HTML · CSS · JavaScript</span>
+          <h3>Contador (counter)</h3>
+          <span class="proj-date">Created in October 2023 · rewritten in December 2026</span>
+          <p>Several named counters, configurable step, undo and keyboard shortcuts. Installs on your phone and depends on no library.</p>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/html-css-counter/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/html-css-counter" target="_blank" rel="noopener">Code</a></div>
+        </li>
+        <li data-proj="palabras">
+          <span class="stack">JavaScript · Node.js</span>
+          <h3>Palabras del día (word of the day)</h3>
+          <span class="proj-date">Created in January 2022 · rewritten in December 2026</span>
+          <p>One word a day from English, the terminal, Git, JavaScript, HTML and computing, with its meaning in Spanish and progress tracking.</p>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/vocabularyBank/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/vocabularyBank" target="_blank" rel="noopener">Code</a></div>
+        </li>
+      </ul>
+    </details>
     <div class="proj-more reveal">
       <span>All the code, the history of every change and the pipelines are on GitHub.</span>
       <a class="btn" href="https://github.com/DARKATOV" target="_blank" rel="noopener">See GitHub profile <span class="arr">→</span></a>
