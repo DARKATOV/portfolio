@@ -136,6 +136,29 @@ def main() -> int:
                 if pat.search(text):
                     errors.append(f"posible clave de API en {rel}")
 
+    # AI lab: own page per language, teaser on the home page
+    for rel, lang, other in (("lab/index.html", "es", "en"), ("en/lab/index.html", "en", "es")):
+        lab = ROOT / rel
+        if not lab.exists():
+            errors.append(f"falta site/{rel} (laboratorio de IA)")
+            continue
+        lab_html = lab.read_text(encoding="utf-8")
+        if f'<html lang="{lang}"' not in lab_html:
+            errors.append(f"{rel}: debe declarar lang=\"{lang}\"")
+        for needle in ('id="ail"', 'id="ail-form"', "ai-lab.config.js", "ai-lab.js", "ai-lab.css", f'hreflang="{other}"'):
+            if needle not in lab_html:
+                errors.append(f"{rel}: falta {needle}")
+        for ref in set(re.findall(r'(?:src|href)="([^"#]+)"', lab_html)):
+            if ref.startswith("/"):
+                errors.append(f"{rel}: ruta absoluta: {ref}")
+            elif not re.match(r"^(https?:|mailto:)", ref) and not (lab.parent / ref).resolve().exists():
+                errors.append(f"{rel}: enlace roto: {ref}")
+    for name, page in (("index.html", html), ("en/index.html", en_html if en.exists() else "")):
+        if 'href="lab/"' not in page:
+            errors.append(f"{name}: falta el enlace al laboratorio (lab/)")
+        if 'id="ail"' in page:
+            errors.append(f"{name}: el widget del laboratorio vive ahora en lab/")
+
     if errors:
         print("FAIL:\n  " + "\n  ".join(sorted(set(errors))))
         return 1

@@ -24,7 +24,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.className='js';</script>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/ai-lab.css">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -42,7 +41,7 @@
       <li><a href="#proyectos">Projects</a></li>
       <li><a href="#investigacion">Research</a></li>
       <li><a href="#formacion">Education</a></li>
-      <li><a href="#laboratorio-ia">AI Lab</a></li>
+      <li><a href="lab/">AI Lab</a></li>
       <li><a href="#contacto">Contact</a></li>
       <li><a class="lang-switch" href="../" hreflang="es" lang="es" aria-label="Versión en español">ES</a></li>
     </ul>
@@ -58,7 +57,7 @@
   <a href="#proyectos" style="--i:3">Projects</a>
   <a href="#investigacion" style="--i:4">Research</a>
   <a href="#formacion" style="--i:5">Education</a>
-  <a href="#laboratorio-ia" style="--i:6">AI Lab</a>
+  <a href="lab/" style="--i:6">AI Lab</a>
   <a href="#contacto" style="--i:7">Contact</a>
   <a href="../" hreflang="es" lang="es" style="--i:8">Español</a>
 </div>
@@ -426,62 +425,23 @@
   </div>
 </section>
 
-<section class="ail grid-bg" id="laboratorio-ia" aria-labelledby="ail-title">
-  <div class="wrap">
-    <span class="eyebrow reveal">AI Lab</span>
-    <h2 class="reveal" id="ail-title">Try the models<br><span class="grey">from each company.</span></h2>
-    <p class="lead reveal">Pick a model from Claude, Gemini or ChatGPT, or compare the best model of each company at once, with their token usage and cost. You have 3 messages per visitor and every request passes an anti-spam captcha.</p>
-
-    <div class="ail-panel reveal" style="--i:1" id="ail" data-state="loading">
-      <div class="ail-head" id="ail-head">
-        <span class="ail-led" aria-hidden="true"></span>
-        <p class="ail-note"><b id="ail-note-text">Loading models…</b><span id="ail-note-sub"></span></p>
-      </div>
-
-      <form class="ail-form" id="ail-form" novalidate>
-        <div class="ail-top">
-          <div class="ail-pick" id="ail-pick">
-            <div class="ail-field">
-              <label for="ail-provider">Provider</label>
-              <select id="ail-provider" disabled><option value="">Loading…</option></select>
-            </div>
-            <div class="ail-field">
-              <label for="ail-model">Model</label>
-              <select id="ail-model" disabled><option value="">Loading…</option></select>
-            </div>
-          </div>
-          <label class="ail-toggle is-off" id="ail-toggle" for="ail-all">
-            <input type="checkbox" id="ail-all" disabled aria-describedby="ail-hint">
-            <span class="ail-switch" aria-hidden="true"></span>
-            <span>Compare the best model of each company</span>
-          </label>
-        </div>
-        <p class="ail-hint" id="ail-hint">The model you choose in the selectors answers.</p>
-
-        <div class="ail-field ail-msg">
-          <label for="ail-text">Your message</label>
-          <textarea id="ail-text" rows="4" maxlength="1000" placeholder="For example: explain cloud computing in three sentences." aria-describedby="ail-chars" disabled></textarea>
-          <div class="ail-meta">
-            <span class="ail-kbd">Ctrl + Enter to send</span>
-            <span class="ail-chars" id="ail-chars">0 / 1000</span>
-          </div>
-        </div>
-
-        <div class="ail-captcha" id="ail-captcha" hidden></div>
-
-        <div class="ail-actions">
-          <button class="btn red" type="submit" id="ail-send" disabled><span id="ail-send-label">Send</span> <span class="arr" aria-hidden="true">→</span></button>
-          <p class="ail-quota" id="ail-quota" hidden>You have <b>3</b> of 3 messages left</p>
-        </div>
-        <p class="ail-status" id="ail-status" role="status" aria-live="polite"></p>
-      </form>
-
-      <div class="ail-result" id="ail-result" aria-live="polite">
-        <p class="ail-empty">Answers will appear here. If you tick «Compare the best model of each company», you can compare them in a carousel.</p>
-      </div>
-
-      <p class="ail-foot"><span>Your message is sent to the provider of the chosen model; this site does not store it. Don't include personal data.</span> <a class="link" href="#contacto" data-asunto="Automatización e IA">Want to bring AI into your company? Let's talk →</a></p>
+<section class="lab-teaser grid-bg" id="laboratorio-ia">
+  <div class="wrap lt">
+    <div>
+      <span class="eyebrow reveal">AI Lab · Free</span>
+      <h2 class="reveal">Try every company’s AI<br><span class="grey">for free.</span></h2>
+      <p class="lead reveal">Claude, Gemini, ChatGPT, Grok, Kimi and GLM in one place: pick a model or compare the best one from each company side by side, with their token usage and cost. No sign-up.</p>
+      <p class="lead reveal"><b>We work with any of them:</b> I help you choose the one that best fits your life, project or business and integrate it into your processes.</p>
+      <div class="btns reveal"><a class="btn red" href="lab/">Open the lab <span class="arr">→</span></a><a class="btn" href="#contacto" data-asunto="Automatización e IA">Let's talk AI</a></div>
     </div>
+    <ul class="lt-logos reveal" style="--i:1" aria-label="Companies available in the lab">
+        <li><img src="../assets/logos/anthropic.svg" alt="" width="30" height="30" loading="lazy"><span>Claude<small>Anthropic</small></span></li>
+        <li><img src="../assets/logos/google.svg" alt="" width="30" height="30" loading="lazy"><span>Gemini<small>Google</small></span></li>
+        <li><img src="../assets/logos/openai.svg" alt="" width="30" height="30" loading="lazy"><span>ChatGPT<small>OpenAI</small></span></li>
+        <li><img src="../assets/logos/xai.svg" alt="" width="30" height="30" loading="lazy"><span>Grok<small>xAI</small></span></li>
+        <li><img src="../assets/logos/moonshot.svg" alt="" width="30" height="30" loading="lazy"><span>Kimi<small>Moonshot</small></span></li>
+        <li><img src="../assets/logos/zai.svg" alt="" width="30" height="30" loading="lazy"><span>GLM<small>Z.ai</small></span></li>
+    </ul>
   </div>
 </section>
 
@@ -740,6 +700,5 @@
 })();
 </script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
-<script src="../assets/ai-lab.config.js"></script><script src="../assets/ai-lab.js" defer></script>
 </body>
 </html>
