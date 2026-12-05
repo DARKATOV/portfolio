@@ -63,6 +63,7 @@ Objetivo de la v2.2 (milestone «Home compacta»): que la portada se lea en ~10 
 - **Laboratorio de IA:** en la portada solo hay un anuncio (`#laboratorio-ia`) con los logos y el botón a `lab/`;
   el widget vive en `site/lab/` y `site/en/lab/`. Ver sección 4.
 - **Academy:** retirada (#14). La formación se ofrece desde Ato Labs.
+- **Foto de perfil:** `assets/ato-perez-400|800.webp` (WebP, `srcset`), en el panel rojo del hero (`.me`).
 - **Contacto:** formulario Web3Forms con hCaptcha; el email del propietario NO aparece en el código.
 
 ### Sección Proyectos
@@ -185,7 +186,7 @@ con mes y año de creación del repo y enlace al commit original en GitHub. Est�
 | #39 | Sincronización del HANDOFF con el estado actual | #38 |
 | #41 | Laboratorio v2: mejor modelo por compañía, tokens, coste y logos (recuperado de `claude/busy-mccarthy-erzwaq`) | #16 #17 #18 #19 |
 | #43 | CV de una página con el diseño de la web (HTML + Chrome) y web alineada con el CV: Tech Lead, perfil full stack, inglés B1/B2 | #42 |
-| este | Portada compacta (de ~16.000 a ~9.500 px): trayectoria única, 4 proyectos destacados, investigación y formación en tarjetas, sin Academy, laboratorio en `/lab`, campo «¿Cuál?» oculto | #44 #45 #46 #14 #47 #20 #49 |
+| este | Portada compacta (de ~16.000 a ~9.500 px): trayectoria única, 4 proyectos destacados, investigación y formación en tarjetas, sin Academy, laboratorio en `/lab`, foto de perfil, campo «¿Cuál?» oculto | #44 #45 #46 #14 #47 #20 #48 #49 |
 
 Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfolio/milestone/1),
 **Portfolio v2.1 · Proyectos** (https://github.com/DARKATOV/portfolio/milestone/2) y
@@ -206,7 +207,7 @@ Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfo
   a la reescritura del 2-12; hay que portar sus commits, no fusionarla): #15 franja de logos de empresas en la
   trayectoria (ya compactada en #44) y #21 descarga de la consulta en PDF (`ai-lab-pdf.js`, necesita versión inglesa).
   #14 y #20 se resolvieron en la v2.2.
-- **Foto de perfil** (#48): pendiente de que el propietario aporte la foto.
+
 - El propietario planea una **nueva versión de la web** con más funcionalidades y **apps privadas**
   en otros repos.
 
