@@ -1,7 +1,7 @@
 # HANDOFF · atoperez.dev
 
 Documento de traspaso para cualquier persona o asistente de IA que continúe este proyecto.
-Léelo entero antes de tocar nada. Estado a **4 de diciembre de 2026** (6 proveedores de IA activos, sección de proyectos con carrusel, versión en inglés, CV y vistas previas sociales).
+Léelo entero antes de tocar nada. Estado a **5 de diciembre de 2026** (6 proveedores de IA activos, sección de proyectos con carrusel, versión en inglés, CV de una página con el diseño de la web y vistas previas sociales).
 
 ---
 
@@ -24,7 +24,8 @@ ai-lab/            Backend del laboratorio de IA: Cloudflare Worker (JS, ES modu
   src/             index.js (router), cors, turnstile, limits, models, util, providers/*.
   test/            node:test (83 tests). `npm test` dentro de ai-lab/.
   wrangler.toml    Configuración del Worker (KV, variables públicas). Los secretos NO están aquí.
-tools/build_cv.py  Genera los CV en PDF (site/assets/cv-ato-perez-es|en.pdf) desde el contenido público.
+tools/build_cv.py  Genera los CV en PDF (site/assets/cv-ato-perez-es|en.pdf) con Chrome sin interfaz.
+tools/cv/          Plantillas del CV: cv.es.html, cv.en.html y cv.css (diseño de la web, A4, una página).
 tools/build_social_previews.py  Genera las imágenes 1280×640 de vista previa social de los repos (requiere Pillow).
 tests/check_site.py  Comprobación del sitio: secciones, enlaces locales, sin datos personales ni claves.
 .github/workflows/pages.yml  CI: check_site + tests de ai-lab → despliegue de site/ a GitHub Pages.
@@ -94,8 +95,14 @@ creación del repo y enlace al commit original en GitHub. Está en ES y EN; si s
   enlaces relativos válidos y los `hreflang` cruzados). Las presentaciones y documentos siguen en español y la
   página inglesa lo indica.
 - El widget del laboratorio (`assets/ai-lab.js`) sigue el idioma de la página con `tr('es', 'en')`.
-- **CV:** `python tools/build_cv.py site/assets` regenera los dos PDF. Sin email, teléfono ni dirección: el
-  contacto es el formulario. Si cambia la experiencia o la formación en la web, actualiza también `tools/build_cv.py`.
+- **CV:** el contenido está en `tools/cv/cv.es.html` y `tools/cv/cv.en.html` (estilos en `tools/cv/cv.css`).
+  `python tools/build_cv.py site/assets` los imprime a PDF con Chrome, Chromium o Edge (variable `CHROME` si no lo
+  encuentra). Debe caber en **una página A4**: si crece, recorta texto antes que reducir la letra. Sin email,
+  teléfono ni dirección: el contacto es el formulario. **Web y CV deben decir lo mismo**: si cambia la experiencia,
+  el perfil, la formación o los idiomas en la web (ES y EN), actualiza también las dos plantillas y regenera.
+- **Experiencia actual:** el puesto de *Tech Lead y arquitecto de software* (2025 – actualidad) figura como
+  «empresa del sector inmobiliario · confidencial». Decisión del propietario: **no nombrar la empresa** en la web,
+  el CV ni los commits.
 
 ## 4. Laboratorio de IA
 
@@ -164,7 +171,8 @@ creación del repo y enlace al commit original en GitHub. Está en ES y EN; si s
 | #35 | Carrusel de proyectos en móvil y escritorio | #34 |
 | #37 | Vistas previas sociales de los repos y `build_social_previews.py` | #36 |
 | #39 | Sincronización del HANDOFF con el estado actual | #38 |
-| este | Laboratorio v2: mejor modelo por compañía, tokens, coste y logos (recuperado de `claude/busy-mccarthy-erzwaq`) | #16 #17 #18 #19 |
+| #41 | Laboratorio v2: mejor modelo por compañía, tokens, coste y logos (recuperado de `claude/busy-mccarthy-erzwaq`) | #16 #17 #18 #19 |
+| este | CV de una página con el diseño de la web (HTML + Chrome) y web alineada con el CV: Tech Lead, perfil full stack, inglés B1/B2 | #42 |
 
 Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfolio/milestone/1) y
 **Portfolio v2.1 · Proyectos** (https://github.com/DARKATOV/portfolio/milestone/2).
