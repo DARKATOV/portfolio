@@ -1,0 +1,58 @@
+@page { size: A4; margin: 0; }
+  :root{
+    --ink:#0e0e10; --ink-2:#2a2a2e; --muted:#5e5e66; --line:#e2e2e6;
+    --red:#d7141f; --red-2:#b80f18;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ width:210mm; }
+  body{
+    font-family:"Inter",system-ui,sans-serif; color:var(--ink);
+    font-size:9.6pt; line-height:1.42;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .page{ width:210mm; height:297mm; position:relative; overflow:hidden; }
+  .bar{ height:5mm; background:var(--red); }
+  .wrap{ padding:10mm 15mm 0 15mm; }
+
+  header{ display:flex; justify-content:space-between; align-items:flex-end; gap:8mm;
+          padding-bottom:4.2mm; border-bottom:1.2pt solid var(--ink); }
+  .kicker{ font-family:"Montserrat",sans-serif; font-weight:700; font-size:7.4pt;
+           letter-spacing:.22em; text-transform:uppercase; color:var(--red); margin-bottom:2mm; }
+  h1{ font-family:"Montserrat",sans-serif; font-weight:800; font-size:23pt; line-height:1.05; letter-spacing:-.01em; }
+  .role{ font-family:"Montserrat",sans-serif; font-weight:600; font-size:10.6pt; color:var(--ink-2); margin-top:2mm; }
+  .contact{ text-align:right; font-size:8.4pt; line-height:1.6; color:var(--ink-2); white-space:nowrap; }
+  .contact b{ color:var(--ink); font-weight:600; }
+
+  .cols{ display:grid; grid-template-columns: 1fr 55mm; gap:8mm; margin-top:5mm; }
+
+  h2{ font-family:"Montserrat",sans-serif; font-weight:700; font-size:8pt; letter-spacing:.2em;
+      text-transform:uppercase; color:var(--red); margin:0 0 2.2mm;
+      display:flex; align-items:center; gap:2.5mm; }
+  h2::after{ content:""; flex:1; height:.6pt; background:var(--line); }
+  section{ margin-bottom:4.6mm; }
+
+  .lead{ font-size:9.7pt; color:var(--ink-2); }
+
+  .job{ margin-bottom:3.2mm; }
+  .job-head{ display:flex; justify-content:space-between; align-items:baseline; gap:3mm; }
+  .job h3{ font-family:"Montserrat",sans-serif; font-weight:700; font-size:9.8pt; }
+  .job .when{ font-size:8pt; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .job .org{ font-size:8.6pt; color:var(--red-2); font-weight:600; margin:.4mm 0 1mm; }
+  .job .org span{ color:var(--muted); font-weight:400; }
+  ul{ list-style:none; }
+  li{ position:relative; padding-left:3.4mm; margin-bottom:.8mm; }
+  li::before{ content:""; position:absolute; left:0; top:.62em; width:1.5mm; height:1.5mm; background:var(--red); }
+  .tight li{ margin-bottom:.6mm; }
+
+  aside section{ margin-bottom:4.6mm; }
+  .skill{ margin-bottom:2.2mm; }
+  .skill b{ display:block; font-family:"Montserrat",sans-serif; font-size:8pt; font-weight:700; margin-bottom:.4mm; }
+  .skill p{ font-size:8.4pt; color:var(--ink-2); line-height:1.4; }
+  .edu{ margin-bottom:2.4mm; }
+  .edu b{ display:block; font-family:"Montserrat",sans-serif; font-size:8.5pt; font-weight:700; line-height:1.25; }
+  .edu span{ display:block; font-size:8pt; color:var(--muted); }
+  .cert li{ font-size:8.2pt; margin-bottom:.9mm; }
+
+  footer{ position:absolute; left:15mm; right:15mm; bottom:8mm; display:flex; justify-content:space-between;
+          font-size:7.4pt; color:var(--muted); border-top:.6pt solid var(--line); padding-top:2mm; }
+  a{ color:inherit; text-decoration:none; }
