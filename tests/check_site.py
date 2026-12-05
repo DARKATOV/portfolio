@@ -12,7 +12,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent / "site"
 SECTIONS = ["inicio", "perfil", "trayectoria", "soluciones", "proyectos", "investigacion", "laboratorio-ia",
-            "formacion", "academy", "contacto"]
+            "formacion", "contacto"]
 FEATURED = ["kalkulathor", "contacts-api", "pokedex", "tareas-django"]  # con captura, en el carrusel
 PROJECTS = FEATURED + ["meteo", "python", "contador", "palabras"]  # el resto, en «Ver los otros 4»
 DECKS = {"ciberseguridad": 12, "aplicaciones": 13, "web": 13, "automatizacion": 13}
@@ -50,6 +50,8 @@ def main() -> int:
         if f'id="{sid}"' not in html:
             errors.append(f"falta sección #{sid}")
 
+    if 'id="academy"' in html or "Academy" in html:
+        errors.append("la sección Academy se retiró (#14)")
     if 'class="banner"' in html:
         errors.append("queda el banner de vista previa")
 
