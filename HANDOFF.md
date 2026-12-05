@@ -1,7 +1,7 @@
 # HANDOFF · atoperez.dev
 
 Documento de traspaso para cualquier persona o asistente de IA que continúe este proyecto.
-Léelo entero antes de tocar nada. Estado a **5 de diciembre de 2026** (6 proveedores de IA activos, sección de proyectos con carrusel, versión en inglés, CV de una página con el diseño de la web y vistas previas sociales).
+Léelo entero antes de tocar nada. Estado a **5 de diciembre de 2026** (portada compacta de ~9.500 px, laboratorio de IA en su propia página `/lab`, 6 proveedores de IA activos, versión en inglés, CV de una página y vistas previas sociales).
 
 ---
 
@@ -17,8 +17,10 @@ con la estética de su marca **Ato Labs** (https://atolabsofficial.com).
 ## 2. Arquitectura
 
 ```
-site/              Web estática (HTML + CSS + JS, sin build). index.html es la página completa (español).
+site/              Web estática (HTML + CSS + JS, sin build). index.html es la portada (español).
   en/index.html    Versión en inglés (misma estructura; rutas relativas con ../assets/).
+  lab/, en/lab/    Página del laboratorio de IA (ES/EN), con el mismo menú y pie.
+  assets/site.css  Estilos compartidos por la portada y el laboratorio (antes, un <style> en cada página).
   assets/          Imágenes, PDFs de presentaciones, previas de tesis, logo, widget del laboratorio IA.
 ai-lab/            Backend del laboratorio de IA: Cloudflare Worker (JS, ES modules).
   src/             index.js (router), cors, turnstile, limits, models, util, providers/*.
@@ -44,16 +46,24 @@ docs/social-previews/  PNG de vista previa social de 10 repos (`_src/` = captura
 
 ## 3. Contenido de la web (secciones, en orden)
 
-`inicio` · `perfil` · `ruta` · `soluciones` · `proyectos` · `investigacion` · `laboratorio-ia` · `experiencia` ·
-`formacion` · `academy` · `contacto`
+`inicio` · `perfil` · `trayectoria` · `soluciones` · `proyectos` · `investigacion` · `formacion` · `laboratorio-ia` · `contacto`
 
-- **Ruta tecnológica:** 10 etapas, de C++ en la universidad (2013) a Ato Labs (2024–actualidad).
+Objetivo de la v2.2 (milestone «Home compacta»): que la portada se lea en ~10 pantallas. Lo largo va en desplegables
+(`<details class="more">`) o en su propia página. Antes de añadir una sección nueva, valora si cabe en una existente.
+
+- **Trayectoria** (`#trayectoria`): una sola línea de tiempo compacta (fusiona la antigua ruta tecnológica y la
+  experiencia): 10 entradas con fecha, tipo, organización y una línea. El bloque «Inicios · antes de la IA»
+  (`#inicios-pre-ia`) va plegado dentro de la entrada 2021 – 2023.
 - **Soluciones:** 4 presentaciones comerciales completas (ciberseguridad, aplicaciones, web,
   automatización) en visor página a página + PDF.
-- **Investigación (pestañas):** informe 2026 (GMAO + IA sobre Google), proyecto de grado 2020
-  (USB, Sobresaliente) y **Byteball Project · Team 36 · 4.º premio (2018)**.
-  Solo 3 páginas de vista previa por documento, con marca de agua.
-- **Laboratorio de IA:** ver sección 4.
+- **Investigación (3 tarjetas):** informe 2026 (GMAO + IA sobre Google), proyecto de grado 2020
+  (USB, Sobresaliente) y **Byteball Project · Team 36 · 4.º premio (2018)**. Las vistas previas (3 páginas por
+  documento, con marca de agua) y el detalle van en el desplegable de cada tarjeta.
+- **Formación:** 4 tarjetas visibles; las 6 certificaciones, en un desplegable.
+- **Laboratorio de IA:** en la portada solo hay un anuncio (`#laboratorio-ia`) con los logos y el botón a `lab/`;
+  el widget vive en `site/lab/` y `site/en/lab/`. Ver sección 4.
+- **Academy:** retirada (#14). La formación se ofrece desde Ato Labs.
+- **Foto de perfil:** `assets/ato-perez-400|800.webp` (WebP, `srcset`), en el panel rojo del hero (`.me`).
 - **Contacto:** formulario Web3Forms con hCaptcha; el email del propietario NO aparece en el código.
 
 ### Sección Proyectos
@@ -62,10 +72,12 @@ Ocho repositorios reescritos en diciembre de 2026, cada uno con milestone «v2.0
 issues, una PR fusionada con commit de merge y CI. Las tarjetas están en `site/index.html`
 (`#proyectos`) y sus capturas en `site/assets/proyectos/` (WebP 960×600).
 Cada tarjeta indica cuándo se creó el repositorio y que se reescribió en diciembre de 2026.
-Se muestran en un **carrusel** (`#proj-carousel`: scroll-snap, botones, puntos y teclado; 1 tarjeta en móvil, 2 en escritorio), sin dependencias.
+El **carrusel** (`#proj-carousel`: scroll-snap, botones, puntos y teclado; 1 tarjeta en móvil, 2 en escritorio) muestra
+los 4 destacados (Kalkulathor, Contacts API, Pokédex y Tareas). Los otros 4 van en el desplegable «Ver los otros 4
+proyectos» (`#mas-proyectos`) con ficha compacta. Cada proyecto lleva `data-proj="<slug>"` (lo exige el check).
 
-**Inicios · antes de la IA** (`#inicios-pre-ia`, bajo el carrusel): lista de 7 versiones originales de 2021 a 2023, con mes y año de
-creación del repo y enlace al commit original en GitHub. Está en ES y EN; si se añade o cambia un proyecto, repetirlo en las dos.
+**Inicios · antes de la IA** (`#inicios-pre-ia`, dentro de la trayectoria): lista de 7 versiones originales de 2021 a 2023,
+con mes y año de creación del repo y enlace al commit original en GitHub. Está en ES y EN; si se añade o cambia un proyecto, repetirlo en las dos.
 
 | Proyecto | Repo | Demo | Publicación |
 |---|---|---|---|
@@ -108,6 +120,7 @@ creación del repo y enlace al commit original en GitHub. Está en ES y EN; si s
 
 - **Worker:** https://atoperez-ai-lab.atoperez-ai-lab.workers.dev
   (`GET /api/models`, `POST /api/chat`). Contrato y diseño: `docs/superpowers/specs/2026-11-28-ai-lab-design.md`.
+- **Páginas:** `site/lab/index.html` y `site/en/lab/index.html` (solo ellas cargan `ai-lab.js|css|config.js`).
 - **Widget:** `site/assets/ai-lab.js|css|config.js`. Config pública: endpoint + site key de Turnstile.
   En localhost funciona en **modo demostración** (respuestas simuladas).
 - **Comparar:** consulta solo el **mejor modelo de cada compañía** (uno por proveedor, máx. `COMPARE_MAX`).
@@ -172,10 +185,12 @@ creación del repo y enlace al commit original en GitHub. Está en ES y EN; si s
 | #37 | Vistas previas sociales de los repos y `build_social_previews.py` | #36 |
 | #39 | Sincronización del HANDOFF con el estado actual | #38 |
 | #41 | Laboratorio v2: mejor modelo por compañía, tokens, coste y logos (recuperado de `claude/busy-mccarthy-erzwaq`) | #16 #17 #18 #19 |
-| este | CV de una página con el diseño de la web (HTML + Chrome) y web alineada con el CV: Tech Lead, perfil full stack, inglés B1/B2 | #42 |
+| #43 | CV de una página con el diseño de la web (HTML + Chrome) y web alineada con el CV: Tech Lead, perfil full stack, inglés B1/B2 | #42 |
+| este | Portada compacta (de ~16.000 a ~9.500 px): trayectoria única, 4 proyectos destacados, investigación y formación en tarjetas, sin Academy, laboratorio en `/lab`, foto de perfil, campo «¿Cuál?» oculto | #44 #45 #46 #14 #47 #20 #48 #49 |
 
-Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfolio/milestone/1) y
-**Portfolio v2.1 · Proyectos** (https://github.com/DARKATOV/portfolio/milestone/2).
+Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfolio/milestone/1),
+**Portfolio v2.1 · Proyectos** (https://github.com/DARKATOV/portfolio/milestone/2) y
+**Portfolio v2.2 · Home compacta** (https://github.com/DARKATOV/portfolio/milestone/3).
 
 ## 7. Pendiente / ideas
 
@@ -188,10 +203,11 @@ Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfo
 - Revisar en la web los textos marcados como decisión del asistente: fecha «2024 – actualidad» de
   Ato Labs, año del curso Google Cloud DevOps (2026), títulos de los cursos de Academy y el nombre
   del concurso de Byteball («Novedades del mundo cripto», aportado por el propietario).
-- **Ciclo «laboratorio v2» sin fusionar todavía** (la rama `claude/busy-mccarthy-erzwaq` nació del historial anterior
-  a la reescritura del 2-12 y por eso nunca entró en `main`; hay que portar sus commits, no fusionarla):
-  #14 quitar Academy, #15 franja de logos de empresas en la trayectoria, #20 llamada a la acción más inclusiva,
-  #21 descarga de la consulta en PDF (`ai-lab-pdf.js`, necesita versión inglesa). #16–#19 ya van en el PR del laboratorio v2.
+- **Ciclo «laboratorio v2» pendiente** (la rama `claude/busy-mccarthy-erzwaq` nació del historial anterior
+  a la reescritura del 2-12; hay que portar sus commits, no fusionarla): #15 franja de logos de empresas en la
+  trayectoria (ya compactada en #44) y #21 descarga de la consulta en PDF (`ai-lab-pdf.js`, necesita versión inglesa).
+  #14 y #20 se resolvieron en la v2.2.
+
 - El propietario planea una **nueva versión de la web** con más funcionalidades y **apps privadas**
   en otros repos.
 

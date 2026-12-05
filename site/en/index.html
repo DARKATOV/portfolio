@@ -23,409 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.className='js';</script>
-<style>
-:root{
-  --ink:#0e0e10; --ink-2:#1b1b1e; --ink-3:#2a2a2e;
-  --paper:#ffffff; --paper-2:#f2f2f4;
-  --red:#d7141f; --red-2:#b80f18; --red-soft:#ffe3e5;
-  --text:#ffffff; --muted:#9a9aa3; --muted-2:#5e5e66; --line:#2a2a2e;
-  --display:"Montserrat",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
-  --ease:cubic-bezier(.2,.75,.2,1); --ease-io:cubic-bezier(.7,0,.2,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-img{max-width:100%;display:block}
-button{font:inherit}
-::selection{background:var(--red);color:#fff}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.eyebrow{display:inline-block;font:600 12px/1.4 var(--body);letter-spacing:.32em;text-transform:uppercase;color:var(--red)}
-h1,h2,h3{font-family:var(--display);line-height:1.1}
-h2{font-size:clamp(28px,4vw,44px);font-weight:800;margin:14px 0 12px}
-h2 .grey{color:var(--muted)}
-.lead{color:var(--muted);max-width:680px;font-size:17px}
-section{padding:104px 0;scroll-margin-top:64px;position:relative}
-.grid-bg{background-image:linear-gradient(var(--ink-2) 1px,transparent 1px),linear-gradient(90deg,var(--ink-2) 1px,transparent 1px);background-size:44px 44px}
-
-/* ---------- reveal ---------- */
-.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
-.js .reveal.in{opacity:1;transform:none}
-
-/* ---------- progress + nav ---------- */
-.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--red);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:60}
-nav{position:sticky;top:0;z-index:40;background:rgba(14,14,16,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
-nav.scrolled{background:rgba(14,14,16,.94);border-bottom-color:var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1.5px #fff;transition:transform .6s var(--ease)}
-.logo:hover img{transform:rotate(-12deg) scale(1.06)}
-.logo b{font:800 15px/1 var(--display);letter-spacing:.14em}
-.logo small{display:block;font:500 11px/1.2 var(--body);letter-spacing:.12em;color:var(--muted);margin-top:4px}
-nav ul{display:flex;gap:26px;list-style:none}
-nav ul a{position:relative;text-decoration:none;font-size:14px;color:#dbdbdb;transition:color .2s}
-nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-nav ul a:hover,nav ul a.active{color:#fff}
-nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
-.menu-btn{display:none;background:none;border:0;color:#fff;cursor:pointer;flex-direction:column;align-items:center;gap:4px;font:500 11px/1 var(--body);letter-spacing:.08em}
-.menu-btn .dots{display:flex;gap:4px}
-.menu-btn .dots i{width:6px;height:6px;border-radius:50%;background:#fff;transition:transform .3s}
-.menu-btn:hover .dots i:nth-child(2){transform:translateY(-3px)}
-.mmenu{position:fixed;inset:0;z-index:55;background:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:40px 28px;clip-path:circle(0 at calc(100% - 44px) 34px);transition:clip-path .7s var(--ease-io);visibility:hidden}
-.mmenu.open{clip-path:circle(150% at calc(100% - 44px) 34px);visibility:visible}
-.mmenu a{font:800 clamp(30px,9vw,44px)/1.25 var(--display);text-decoration:none;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s,color .2s}
-.mmenu a:hover{color:var(--red)}
-.mmenu.open a{opacity:1;transform:none;transition-delay:calc(.15s + var(--i) * 60ms)}
-.mmenu .close{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1}
-@media (max-width:1080px){nav ul{display:none}.menu-btn{display:flex}}
-
-/* ---------- buttons ---------- */
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{position:relative;overflow:hidden;z-index:0;display:inline-flex;align-items:center;gap:8px;padding:14px 22px;font:600 14px/1 var(--body);text-decoration:none;color:#fff;background:transparent;border:1.5px solid #fff;border-radius:2px;cursor:pointer;transition:color .35s var(--ease-io),border-color .35s}
-.btn::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .4s var(--ease-io);z-index:-1}
-.btn:hover{color:var(--ink)}
-.btn:hover::before{transform:none}
-.btn.red{background:var(--red);border-color:var(--red)}
-.btn.red:hover{border-color:#fff}
-.btn .arr{transition:transform .35s var(--ease)}
-.btn:hover .arr{transform:translateX(4px)}
-
-/* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:1fr 360px;min-height:min(820px,calc(100svh - 68px))}
-.hero-main{position:relative;overflow:hidden;padding:88px 56px 72px max(20px,calc((100vw - 1120px)/2 + 20px));display:flex;flex-direction:column;justify-content:center;animation:drift 7s linear infinite}
-.hero-main::before{content:"";position:absolute;inset:0;background:radial-gradient(560px circle at var(--mx,28%) var(--my,42%),rgba(215,20,31,.17),transparent 62%);pointer-events:none}
-.hero-main>*{position:relative}
-@keyframes drift{to{background-position:44px 44px,44px 44px}}
-.hero h1{font-size:clamp(34px,5vw,62px);font-weight:800;margin:20px 0 4px}
-.line{display:block;overflow:hidden;padding:.1em 0 .06em;margin:-.1em 0 -.06em}
-.line>span{display:inline-block;transform:translateY(110%);animation:lineUp 1s var(--ease) forwards;animation-delay:var(--d,0s)}
-@keyframes lineUp{to{transform:none}}
-.hero h1 .grey{color:var(--muted)}
-.rot{display:inline-grid;vertical-align:top}
-.rot b{grid-area:1/1;font-weight:inherit;color:var(--red);white-space:nowrap;opacity:0;transform:translateY(55%);transition:opacity .55s var(--ease),transform .55s var(--ease)}
-.rot b.on{opacity:1;transform:none}
-.rot b.out{opacity:0;transform:translateY(-55%)}
-.no-js .rot b:first-child{opacity:1;transform:none}
-.fade{opacity:0;animation:rise .9s var(--ease) forwards;animation-delay:var(--d,0s)}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero .bar{width:64px;height:4px;background:var(--red);margin:26px 0;transform-origin:left;transform:scaleX(0);animation:grow .8s var(--ease) 1.1s forwards}
-@keyframes grow{to{transform:scaleX(1)}}
-.hero p{color:#c9c9cf;max-width:600px;font-size:18px}
-.hero .meta{margin-top:18px;color:var(--muted);font-size:13px;letter-spacing:.08em}
-.hero-side{position:relative;overflow:hidden;background:linear-gradient(160deg,#e01822,var(--red-2));padding:72px 36px;display:flex;flex-direction:column;justify-content:center;gap:34px;animation:panelIn 1.2s var(--ease-io) .1s both}
-@keyframes panelIn{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
-.hero-side::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
-.stat{position:relative;z-index:1}
-.stat b{display:block;font:800 46px/1 var(--display);font-variant-numeric:tabular-nums}
-.stat>span{display:block;margin-top:6px;font-size:14px;color:var(--red-soft);max-width:250px}
-.badge{position:absolute;right:-54px;bottom:-54px;width:230px;height:230px;z-index:0;opacity:.95}
-.badge svg{width:100%;height:100%;animation:spin 28s linear infinite}
-.badge text{font:600 12.5px var(--body);letter-spacing:.32em;fill:rgba(255,255,255,.8)}
-.badge img{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 10px 30px rgba(0,0,0,.35)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.scroll-cue{position:absolute;left:50%;bottom:22px;width:22px;height:36px;border:1.5px solid rgba(255,255,255,.5);border-radius:12px;transform:translateX(-50%)}
-.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:cue 1.8s var(--ease) infinite}
-@keyframes cue{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero-main{padding:64px 20px 72px}
-  .hero-side{padding:40px 20px;flex-direction:row;flex-wrap:wrap;gap:24px}
-  .stat{flex:1 1 140px}.badge{display:none}
-}
-
-/* ---------- marquee ---------- */
-.marquee{overflow:hidden;background:#000;border-block:1px solid var(--line);padding:20px 0}
-.track{display:flex;gap:30px;width:max-content;animation:marq 45s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.track span{font:800 24px/1 var(--display);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px #6d6d6d;white-space:nowrap}
-.track span:nth-of-type(3n+1){color:#fff;-webkit-text-stroke:0}
-.track i{color:var(--red);font-style:normal;font-size:18px;line-height:24px}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* ---------- roles ---------- */
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
-.role{position:relative;background:var(--ink);padding:32px 28px;transition:background .35s}
-.role::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.role:hover{background:#141417}
-.role:hover::before{transform:scaleX(1)}
-.role .top{display:flex;justify-content:space-between;align-items:center}
-.role svg{width:30px;height:30px;color:var(--red);transition:transform .5s var(--ease)}
-.role:hover svg{transform:translateY(-3px) scale(1.08)}
-.role .n{font:800 13px/1 var(--display);color:var(--muted-2);letter-spacing:.1em}
-.role h3{font-size:19px;margin:20px 0 8px}
-.role p{color:var(--muted);font-size:15px}
-@media (max-width:860px){.roles{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.roles{grid-template-columns:1fr}}
-
-/* ---------- route (ruta tecnológica) ---------- */
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.kind{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--ink-3);color:#dbdbdb;background:var(--ink-2)}
-.kind::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--muted))}
-.k-form{--c:#9a9aa3}.k-cert{--c:#f5c542}.k-inv{--c:#4fb6ff}.k-job{--c:#5ee08a}.k-free{--c:var(--red)}.k-ai{--c:#c084fc}
-.route{position:relative;margin-top:52px;display:grid;gap:26px}
-.route::before,.route::after{content:"";position:absolute;left:50%;top:0;width:2px;transform:translateX(-50%)}
-.route::before{bottom:0;background:var(--ink-3)}
-.route::after{height:calc(var(--rp,0) * 100%);background:var(--red);box-shadow:0 0 14px rgba(215,20,31,.7)}
-.stage{position:relative;width:calc(50% - 44px);background:var(--ink);border:1px solid var(--ink-3);padding:22px 24px;transition:border-color .35s,transform .45s var(--ease),box-shadow .45s}
-.stage:nth-child(odd){justify-self:start}
-.stage:nth-child(even){justify-self:end}
-.stage::before{content:"";position:absolute;top:26px;width:14px;height:14px;background:var(--ink);border:3px solid var(--red);transform:rotate(45deg);transition:background .3s}
-.stage:nth-child(odd)::before{right:-53px}
-.stage:nth-child(even)::before{left:-53px}
-.stage:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 20px 44px rgba(0,0,0,.4)}
-.stage:hover::before,.stage.now::before{background:var(--red)}
-.stage.now{border-color:var(--red)}
-.stage .yr{font:800 13px/1 var(--display);letter-spacing:.12em;color:var(--red)}
-.stage .step{float:right;font:800 12px/1 var(--display);color:var(--muted-2)}
-.stage h3{font-size:19px;margin:10px 0 6px}
-.stage p{color:var(--muted);font-size:15px}
-.stage .kinds{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-@media (max-width:760px){
-  .route::before,.route::after{left:8px;transform:none}
-  .stage{width:auto;margin-left:34px}
-  .stage:nth-child(odd)::before,.stage:nth-child(even)::before{left:-35px;right:auto}
-}
-.emp{display:inline-block;margin-left:8px;vertical-align:1px;font:700 10px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border:1px solid var(--ink-3);color:#dbdbdb}
-.emp.free{background:var(--red);border-color:var(--red);color:#fff}
-
-/* ---------- light sections ---------- */
-.light{background:var(--paper);color:#1b1b1e;border-left:10px solid var(--red)}
-.light .lead,.light .muted{color:var(--muted-2)}
-.light h2 .grey{color:var(--red)}
-
-/* ---------- solutions ---------- */
-.sol-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:48px}
-.sol{background:var(--paper-2);border-top:3px solid var(--red);display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
-.sol:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(14,14,16,.16)}
-.sol .thumb{position:relative;cursor:pointer;overflow:hidden;background:#000}
-.sol .thumb img{aspect-ratio:16/9;object-fit:cover;transition:transform .8s var(--ease)}
-.sol .thumb:hover img,.sol .thumb:focus-visible img{transform:scale(1.06)}
-.sol .thumb .over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,14,16,.62);color:#fff;font:700 15px/1 var(--body);letter-spacing:.04em;opacity:0;transition:opacity .35s}
-.sol .thumb:hover .over,.sol .thumb:focus-visible .over{opacity:1}
-.sol .thumb .pages{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.78);color:#fff;font:600 12px/1 var(--body);padding:7px 10px}
-.sol .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
-.sol h3{font-size:21px;color:var(--ink)}
-.sol p{color:var(--muted-2);font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font:600 12px/1 var(--body);padding:6px 9px;background:#fff;border:1px solid #dddddd;color:#2a2a2e}
-.sol .actions{display:flex;gap:18px;margin-top:auto;padding-top:8px}
-.link{font:700 14px/1 var(--body);color:var(--red);text-decoration:none;background:none;border:0;cursor:pointer;padding:0;background-image:linear-gradient(currentColor,currentColor);background-size:0 1.5px;background-repeat:no-repeat;background-position:0 100%;padding-bottom:3px;transition:background-size .35s var(--ease)}
-.link:hover{background-size:100% 1.5px}
-@media (max-width:760px){.sol-grid{grid-template-columns:1fr}}
-
-/* ---------- proyectos ---------- */
-.carousel{margin-top:48px}
-.proj-track{display:flex;gap:28px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 0 4px;margin-top:-8px;outline-offset:4px}
-.proj-track::-webkit-scrollbar{display:none}
-.proj-track:focus-visible{outline:2px solid var(--red)}
-.proj{flex:0 0 calc((100% - 28px) / 2);scroll-snap-align:start}
-.car-ctrl{display:none;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
-.js .car-ctrl{display:flex}
-.car-dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.car-dot{width:10px;height:10px;padding:0;border:1.5px solid #fff;border-radius:50%;background:transparent;cursor:pointer;transition:background .3s,transform .3s,border-color .3s}
-.car-dot[aria-current="true"]{background:var(--red);border-color:var(--red);transform:scale(1.25)}
-.car-btn{width:46px;height:46px;display:grid;place-items:center;border:1.5px solid #fff;border-radius:50%;background:transparent;color:#fff;font:600 18px/1 var(--body);cursor:pointer;transition:background .3s,border-color .3s,opacity .3s}
-.car-btn:hover:not(:disabled){background:var(--red);border-color:var(--red)}
-.car-btn:disabled{opacity:.3;cursor:default}
-.proj{display:flex;flex-direction:column;background:var(--ink-2);border:1px solid var(--line);transition:transform .45s var(--ease),border-color .45s}
-.proj:hover{transform:translateY(-6px);border-color:var(--red)}
-.proj .shot{display:block;position:relative;overflow:hidden;background:#000;aspect-ratio:16/10}
-.proj .shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.proj .shot:hover img,.proj .shot:focus-visible img{transform:scale(1.04)}
-.proj-kind{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.8);color:#fff;font:600 12px/1 var(--body);padding:7px 10px}
-.proj .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
-.proj .stack{font:700 12px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
-.proj-date{font-size:13px;color:var(--muted);margin-top:-4px}
-.proj h3{font-size:22px}
-.proj p{color:var(--muted);font-size:15px}
-.proj-facts{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;font-size:13px;color:#dbdbdb}
-.proj-facts li::before{content:"✓ ";color:var(--red)}
-.proj .tags .tag{background:var(--ink-3);border-color:var(--ink-3);color:#dbdbdb}
-.proj .actions{display:flex;flex-wrap:wrap;gap:18px;margin-top:auto;padding-top:8px}
-.proj-more{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;color:var(--muted);font-size:15px}
-@media (max-width:760px){.proj-track{gap:16px}.proj{flex-basis:86%}}
-
-/* ---------- inicios pre-IA ---------- */
-.origins{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
-.origins h3{font-size:clamp(22px,3vw,28px);margin:10px 0 0}
-.origin-list{list-style:none;margin-top:24px;display:grid}
-.origin-list li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
-.origin-list li:last-child{border-bottom:1px solid var(--line)}
-.origin-list .o-year{font:800 15px/1.4 var(--display);color:var(--red)}
-.origin-list a{color:var(--text);font-weight:600;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1.5px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .35s var(--ease)}
-.origin-list a:hover{background-size:100% 1.5px}
-@media (max-width:560px){.origin-list li{grid-template-columns:1fr;gap:4px}}
-
-/* ---------- research ---------- */
-.research{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin:28px 0;border:1px solid var(--line)}
-.facts div{background:var(--ink);padding:18px 16px}
-.facts b{display:block;font:800 30px/1 var(--display);color:var(--red);font-variant-numeric:tabular-nums}
-.facts span{font-size:13px;color:var(--muted)}
-.note{border-left:3px solid var(--red);padding:12px 16px;background:var(--ink-2);color:#c9c9cf;font-size:14px;margin-top:20px}
-.pages3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;perspective:1000px}
-.pages3 figure{cursor:zoom-in;transition:transform .5s var(--ease)}
-.pages3 figure:nth-child(1){transform:rotate(-4deg) translateY(10px)}
-.pages3 figure:nth-child(3){transform:rotate(4deg) translateY(10px)}
-.pages3 figure:hover{transform:translateY(-10px) scale(1.06);z-index:2;position:relative}
-.pages3 img{border:1px solid var(--ink-3);box-shadow:0 22px 44px rgba(0,0,0,.5)}
-.pages3 figcaption{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
-.prior{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
-.prior .eyebrow{font-size:11px}
-.prior p{color:#c9c9cf;font-size:15px;margin-top:10px}
-@media (max-width:900px){.research{grid-template-columns:1fr}}
-.tabs{display:flex;gap:4px;margin:36px 0 44px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{position:relative;background:none;border:0;color:var(--muted);font:700 14px/1 var(--body);letter-spacing:.02em;padding:16px 18px;cursor:pointer;white-space:nowrap;transition:color .2s}
-.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
-.tab:hover{color:#fff}
-.tab[aria-selected="true"]{color:#fff}
-.tab[aria-selected="true"]::after{transform:scaleX(1)}
-.tabpanel{animation:rise .6s var(--ease)}
-.tabpanel[hidden]{display:none}
-.ptitle{font-size:clamp(24px,3.2vw,36px);font-weight:800;margin:14px 0 12px}
-.ptitle .grey{color:var(--muted)}
-.crypto{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:center}
-.medal-wrap{position:relative;width:240px;height:240px;display:grid;place-items:center}
-.dag{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
-.medal-wrap .medal{width:132px;height:132px;box-shadow:0 0 0 8px rgba(215,20,31,.15),0 24px 50px rgba(0,0,0,.5)}
-.medal-wrap .medal b{font-size:44px}
-.medal-wrap .medal span{font-size:10px}
-.dag .edges path{fill:none;stroke:var(--red);stroke-width:1.5;stroke-dasharray:6 6;animation:dash 6s linear infinite}
-.dag .nodes circle{fill:var(--ink);stroke:#fff;stroke-width:1.5}
-@keyframes dash{to{stroke-dashoffset:-120}}
-.ticks{list-style:none;display:grid;gap:10px;margin:20px 0 4px;max-width:720px}
-.ticks li{position:relative;padding-left:26px;color:#c9c9cf;font-size:15px}
-.ticks li::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border:2px solid var(--red);transform:rotate(45deg)}
-.ticks b{color:#fff}
-.medal{width:200px;height:200px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 30%,#ff3b45,var(--red) 45%,var(--red-2));box-shadow:0 0 0 10px rgba(215,20,31,.15),0 0 0 22px rgba(215,20,31,.07),0 30px 60px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite}
-.medal b{font:900 64px/1 var(--display)}
-.medal span{font:700 12px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;margin-top:6px}
-@keyframes float{50%{transform:translateY(-10px)}}
-@media (max-width:760px){.crypto{grid-template-columns:1fr;justify-items:start;gap:28px}.medal-wrap{width:190px;height:190px}.medal{width:140px;height:140px}.medal b{font-size:46px}}
-
-/* ---------- timeline ---------- */
-.tl{position:relative;margin-top:48px;border-left:2px solid var(--ink-3);padding-left:30px;display:grid;gap:44px}
-.tl::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:calc(var(--tp,0) * 100%);background:var(--red);box-shadow:0 0 12px rgba(215,20,31,.7)}
-.tl .item{position:relative}
-.tl .item::before{content:"";position:absolute;left:-39px;top:5px;width:16px;height:16px;background:var(--ink);border:3px solid var(--red);transition:transform .4s var(--ease)}
-.tl .item:hover::before{transform:rotate(45deg)}
-.tl .item.now::before{background:var(--red);box-shadow:0 0 0 0 rgba(215,20,31,.6);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 12px rgba(215,20,31,0)}100%{box-shadow:0 0 0 0 rgba(215,20,31,0)}}
-.tl .when{font:600 12px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.tl h3{font-size:21px;margin:10px 0 2px}
-.tl .org{color:var(--red);font-weight:600}
-.tl p{color:#c9c9cf;margin-top:8px;max-width:760px}
-.tl .tags{margin-top:12px}
-.tl .tag{background:var(--ink-2);border-color:var(--ink-3);color:#dbdbdb}
-.other{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.other div{background:var(--ink);padding:18px;transition:background .3s}
-.other div:hover{background:#141417}
-.other b{display:block;font-size:15px}
-.other span{font-size:13px;color:var(--muted)}
-@media (max-width:760px){.other{grid-template-columns:1fr}}
-
-/* ---------- education ---------- */
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
-.edu h3{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-family:var(--body);color:var(--red);margin-bottom:16px}
-.edu ul{list-style:none}
-.edu li{padding:14px 0;border-bottom:1px solid #dddddd;display:flex;justify-content:space-between;gap:16px;transition:padding .3s var(--ease)}
-.edu li:hover{padding-left:8px}
-.edu li b{display:block;color:var(--ink)}
-.edu li span{font-size:14px;color:var(--muted-2)}
-.edu li em{font-style:normal;font:700 13px/1.6 var(--body);color:var(--muted-2);white-space:nowrap}
-.edu li.hl b a{color:var(--red);text-decoration:none}
-.new{display:inline-block;background:var(--red);color:#fff;font:700 10px/1 var(--body);letter-spacing:.1em;padding:4px 6px;margin-left:6px;vertical-align:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:44px}
-.chips .tag{font-size:13px;padding:8px 12px;transition:background .25s,color .25s,border-color .25s,transform .25s}
-.chips .tag:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px)}
-@media (max-width:760px){.edu{grid-template-columns:1fr}}
-
-/* ---------- academy ---------- */
-.academy{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
-.course{border:1px solid var(--ink-3);padding:30px 26px;position:relative;background:var(--ink);transition:border-color .35s,transform .45s var(--ease),box-shadow .45s}
-.course:hover{border-color:var(--red);transform:translateY(-6px);box-shadow:0 24px 50px rgba(215,20,31,.14)}
-.course .soon{position:absolute;top:-1px;right:-1px;background:var(--red);font:700 11px/1 var(--body);letter-spacing:.14em;padding:7px 10px 7px 22px}
-.course .soon::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.25}}
-.course h3{font-size:20px;margin:18px 0 10px}
-.course p{color:var(--muted);font-size:15px}
-@media (max-width:860px){.academy{grid-template-columns:1fr}}
-
-/* ---------- contact ---------- */
-.cta{background:linear-gradient(160deg,#e01822,var(--red-2));padding:96px 0;overflow:hidden}
-.cta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 14px);pointer-events:none}
-.cta h2{font-size:clamp(28px,4vw,44px)}
-.cta p{color:var(--red-soft);max-width:620px}
-.cta .btn.white{background:#fff;color:var(--red);border-color:#fff}
-.cta .btn.white::before{background:var(--ink)}
-.cta .btn.white:hover{color:#fff;border-color:var(--ink)}
-.contact{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
-.form{background:var(--ink);padding:30px;display:grid;gap:16px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
-.form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.form label{display:grid;gap:6px;font:600 13px/1.3 var(--body);color:#dbdbdb;letter-spacing:.02em}
-.form input,.form select,.form textarea{width:100%;font:400 15px/1.4 var(--body);color:#fff;background:var(--ink-2);border:1px solid var(--ink-3);border-radius:2px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
-.form textarea{resize:vertical;min-height:140px}
-.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(215,20,31,.25)}
-.form .invalid{border-color:#ff5c66}
-.form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted)}
-.form .check input{width:auto;margin-top:2px;accent-color:var(--red)}
-.form .btn{justify-self:start}
-.form .btn[disabled]{opacity:.6;cursor:wait}
-.form-status{font-size:14px;min-height:1.4em;color:#dbdbdb}
-.form-status.ok{color:#5ee08a}.form-status.err{color:#ff8a92}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.h-captcha{min-height:78px}
-@media (max-width:900px){.contact{grid-template-columns:1fr}.form{padding:20px}}
-@media (max-width:560px){.form .row{grid-template-columns:1fr}}
-
-/* ---------- footer ---------- */
-footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);overflow:hidden}
-.foot-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.foot-top img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
-.foot-top p{max-width:420px;color:#c9c9cf;font-size:15px}
-.big{font:900 clamp(64px,15vw,210px)/.85 var(--display);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px #34343a;margin:40px 0 28px;white-space:nowrap;transition:color .6s,-webkit-text-stroke-color .6s;user-select:none}
-.big:hover{color:var(--red);-webkit-text-stroke-color:var(--red)}
-.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.foot-bottom a{text-decoration:none;color:#dbdbdb}
-.foot-bottom a:hover{color:var(--red)}
-.totop{position:fixed;right:18px;bottom:18px;z-index:45;width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s,transform .35s var(--ease),background .2s}
-.totop.show{opacity:1;transform:none;pointer-events:auto}
-.totop:hover{background:#fff;color:var(--red)}
-
-/* ---------- viewer ---------- */
-.viewer{position:fixed;inset:0;z-index:70;background:rgba(5,5,6,.96);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.viewer.open{opacity:1;visibility:visible}
-.viewer header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);gap:12px}
-.viewer header b{font:800 16px/1.2 var(--display)}
-.viewer header .count{color:var(--muted);font-size:13px;margin-left:10px;font-family:var(--body);font-weight:500}
-.viewer .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px 70px;min-height:0;position:relative}
-.viewer .stage img{max-height:100%;max-width:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:opacity .25s}
-.viewer .stage img.loading{opacity:.2}
-.viewer .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:1.5px solid #fff;background:transparent;color:#fff;font-size:20px;cursor:pointer;transition:background .2s,border-color .2s}
-.viewer .nav:hover{background:var(--red);border-color:var(--red)}
-.viewer .prev{left:14px}.viewer .next{right:14px}
-.viewer .x{background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1}
-.viewer .strip{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;border-top:1px solid var(--line)}
-.viewer .strip img{height:56px;width:auto;opacity:.45;cursor:pointer;border:2px solid transparent;transition:opacity .2s}
-.viewer .strip img:hover{opacity:.8}
-.viewer .strip img.on{opacity:1;border-color:var(--red)}
-@media (max-width:600px){.viewer .stage{padding:10px 10px 70px}.viewer .nav{top:auto;bottom:12px;transform:none}}
-
-/* ---------- reduced motion ---------- */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-  .js .reveal{opacity:1;transform:none}
-  .line>span,.hero .bar{transform:none}
-  .fade{opacity:1}
-  .rot b:first-child{opacity:1;transform:none}
-  .hero-side{clip-path:none}
-}
-</style>
-<link rel="stylesheet" href="../assets/ai-lab.css">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -438,14 +36,12 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     </a>
     <ul>
       <li><a href="#perfil">Profile</a></li>
-      <li><a href="#ruta">Journey</a></li>
+      <li><a href="#trayectoria">Career</a></li>
       <li><a href="#soluciones">Solutions</a></li>
       <li><a href="#proyectos">Projects</a></li>
       <li><a href="#investigacion">Research</a></li>
-      <li><a href="#experiencia">Experience</a></li>
       <li><a href="#formacion">Education</a></li>
-      <li><a href="#academy">Academy</a></li>
-      <li><a href="#laboratorio-ia">AI Lab</a></li>
+      <li><a href="lab/">AI Lab</a></li>
       <li><a href="#contacto">Contact</a></li>
       <li><a class="lang-switch" href="../" hreflang="es" lang="es" aria-label="Versión en español">ES</a></li>
     </ul>
@@ -456,16 +52,14 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
 <div class="mmenu" id="mmenu" aria-hidden="true">
   <button class="close" id="menuClose" aria-label="Close menu">×</button>
   <a href="#perfil" style="--i:0">Profile</a>
-  <a href="#ruta" style="--i:1">Journey</a>
+  <a href="#trayectoria" style="--i:1">Career</a>
   <a href="#soluciones" style="--i:2">Solutions</a>
   <a href="#proyectos" style="--i:3">Projects</a>
   <a href="#investigacion" style="--i:4">Research</a>
-  <a href="#experiencia" style="--i:5">Experience</a>
-  <a href="#formacion" style="--i:6">Education</a>
-  <a href="#academy" style="--i:7">Academy</a>
-  <a href="#laboratorio-ia" style="--i:8">AI Lab</a>
-  <a href="#contacto" style="--i:9">Contact</a>
-  <a href="../" hreflang="es" lang="es" style="--i:10">Español</a>
+  <a href="#formacion" style="--i:5">Education</a>
+  <a href="lab/" style="--i:6">AI Lab</a>
+  <a href="#contacto" style="--i:7">Contact</a>
+  <a href="../" hreflang="es" lang="es" style="--i:8">Español</a>
 </div>
 
 <header class="hero" id="inicio">
@@ -490,6 +84,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     </div>
   </div>
   <aside class="hero-side" aria-label="Key figures">
+    <figure class="me fade" style="--d:.75s"><img src="../assets/ato-perez-400.webp" srcset="../assets/ato-perez-400.webp 400w, ../assets/ato-perez-800.webp 800w" sizes="(max-width:900px) 120px, 156px" width="400" height="400" alt="Antonio Leonardo (Ato) Pérez Pereira, industrial and software engineer" fetchpriority="high"></figure>
     <div class="stat fade" style="--d:.9s"><b><span data-count="7">7</span> years</b><span>building technology solutions: from C++ at university to AI, as an employee and as a freelancer</span></div>
     <div class="stat fade" style="--d:1.05s"><b data-count="4">4</b><span>service areas: apps, web, AI automation and cybersecurity</span></div>
     <div class="stat fade" style="--d:1.2s"><b><span data-count="118">118</span> pp.</b><span>of applied research on AI-assisted maintenance</span></div>
@@ -511,7 +106,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   <div class="wrap">
     <span class="eyebrow reveal">What I do</span>
     <h2 class="reveal">From the problem to the system<br><span class="grey">that solves it.</span></h2>
-    <p class="lead reveal">Industrial engineer turned full stack developer and software architect. I understand how an operation works and how to build the software that runs it, and I lead products end to end: architecture, backend, cross-platform apps, cloud and team coordination. I have spent seven years building technology solutions, as an employee and as a freelancer; <a class="link" href="#ruta">see the full journey ↓</a></p>
+    <p class="lead reveal">Industrial engineer turned full stack developer and software architect. I understand how an operation works and how to build the software that runs it, and I lead products end to end: architecture, backend, cross-platform apps, cloud and team coordination. I have spent seven years building technology solutions, as an employee and as a freelancer; <a class="link" href="#trayectoria">see the full journey ↓</a></p>
     <div class="roles">
       <div class="role reveal" style="--i:0"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.5h7M17.5 14v7"/></svg><span class="n">01</span></div><h3>Systems design</h3><p>Custom information systems: modules, flows, roles and business rules designed to grow.</p></div>
       <div class="role reveal" style="--i:1"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span class="n">02</span></div><h3>Data architecture</h3><p>Data models, API integrations and dashboards. Big Data and BI applied to decisions.</p></div>
@@ -523,26 +118,87 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   </div>
 </section>
 
-<section id="ruta" class="grid-bg">
+<section id="trayectoria" class="grid-bg">
   <div class="wrap">
-    <span class="eyebrow reveal">Technology journey</span>
+    <span class="eyebrow reveal">Career</span>
     <h2 class="reveal">Seven years building,<br><span class="grey">long before AI.</span></h2>
-    <p class="lead reveal">From C++ and my first websites at university to the cloud, full stack, databases and cross-platform development. When generative AI arrived I already had the foundations; since then I keep up to date. Along the way: courses, certifications and work both as an employee and as a freelancer.</p>
-    <div class="legend reveal" aria-label="Legend">
-      <span class="kind k-form">Education</span><span class="kind k-cert">Certification</span><span class="kind k-inv">Research</span><span class="kind k-job">Employee</span><span class="kind k-free">Freelance</span><span class="kind k-ai">AI</span>
-    </div>
-    <div class="route" id="route">
-      <article class="stage reveal"><span class="step">01</span><span class="yr">2013 – 2019 · UNIVERSITY</span><h3>First steps: C++ and the web</h3><p>C++ programming and algorithm fundamentals during my engineering degree at Universidad Simón Bolívar. First websites and technology applied to maintenance.</p><div class="kinds"><span class="kind k-form">Education</span></div></article>
-      <article class="stage reveal"><span class="step">02</span><span class="yr">2016 – 2019</span><h3>Independent remote work</h3><p>First freelance jobs (CrowdFlower Inc.) alongside my degree: remote, goal-based work with data.</p><div class="kinds"><span class="kind k-free">Freelance</span></div></article>
-      <article class="stage reveal"><span class="step">03</span><span class="yr">2018 · UNIVERSITY</span><h3>Crypto: Byteball, 4th prize</h3><p>Team proposal to adopt the Byte (Byteball, DAG technology) as the university's local currency against inflation. Fourth prize.</p><div class="kinds"><span class="kind k-inv">Research</span><span class="kind k-form">Crypto · DAG</span></div></article>
-      <article class="stage reveal"><span class="step">04</span><span class="yr">2019 – 2020</span><h3>The cloud: degree project</h3><p>Design of a maintenance management system on Google's cloud products. Graded Outstanding, unanimously.</p><div class="kinds"><span class="kind k-inv">Research</span><span class="kind k-form">Cloud</span></div></article>
-      <article class="stage reveal"><span class="step">05</span><span class="yr">2020 – 2021 · BARCELONA</span><h3>Full stack training</h3><p>MigraCode Barcelona: JavaScript, React, Node.js and SQL, with a real project for SOS Racisme Barcelona.</p><div class="kinds"><span class="kind k-form">Education</span></div></article>
-      <article class="stage reveal"><span class="step">06</span><span class="yr">2021 – 2023</span><h3>Databases and data</h3><p>SQL, MySQL and PostgreSQL. Certifications in Advanced Databases, Big Data, Business Intelligence and data analysis.</p><div class="kinds"><span class="kind k-cert">Certification</span></div></article>
-      <article class="stage reveal"><span class="step">07</span><span class="yr">2022 – 2023</span><h3>Cross-platform with Dart and Flutter</h3><p>Operations management app for Windows, Android and iOS at ProOil de México: one codebase, three platforms, before generative AI.</p><div class="kinds"><span class="kind k-job">Employee</span></div></article>
-      <article class="stage reveal"><span class="step">08</span><span class="yr">2023 – PRESENT</span><h3>Back end and Python at scale</h3><p>Back-end development and data extraction with Python, Scrapy and Celery at Kreacia Labs. PCAP certification in Python.</p><div class="kinds"><span class="kind k-job">Employee</span><span class="kind k-cert">Certification</span></div></article>
-      <article class="stage reveal"><span class="step">09</span><span class="yr">2023 – PRESENT</span><h3>AI arrives: constant learning</h3><p>Ongoing training since the first public versions of the assistants: AI applied to business (250 h) and daily practice with Anthropic, Google and OpenAI models.</p><div class="kinds"><span class="kind k-ai">AI</span><span class="kind k-form">Education</span></div></article>
-      <article class="stage now reveal"><span class="step">10</span><span class="yr">2024 – PRESENT · ATO LABS</span><h3>Solutions for businesses</h3><p>As a freelancer: systems design, data architecture, cloud and Workspace, AI automation, cybersecurity and project management. Google Cloud DevOps Engineer (2026).</p><div class="kinds"><span class="kind k-free">Freelance</span><span class="kind k-ai">AI</span><span class="kind k-cert">Cloud DevOps</span></div></article>
-    </div>
+    <p class="lead reveal">From C++ at university to the cloud, full stack and applied AI, as an employee and as a freelancer.</p>
+    <div class="legend reveal" aria-label="Legend"><span class="kind k-form">Education</span><span class="kind k-cert">Certification</span><span class="kind k-inv">Research</span><span class="kind k-job">Employee</span><span class="kind k-free">Freelance</span><span class="kind k-ai">AI</span></div>
+    <ol class="tl" id="tl">
+      <li class="item now reveal">
+        <span class="when">2025 – present · Galicia</span>
+        <h3>Tech Lead and software architect <span class="kinds"><span class="kind k-job">Employee</span></span></h3>
+        <span class="org">Real estate company · confidential</span>
+        <p>Technical lead of the internal management platform: NestJS/TypeScript backend with MySQL and a Flutter app on the App Store, Google Play and Microsoft Store, on Google Cloud with CI/CD and Docker. API design and UX/UI, sprints, code review and AI automation.</p>
+      </li>
+      <li class="item now reveal">
+        <span class="when">2024 – present · Galicia and remote</span>
+        <h3>Technology solutions consultant and project manager <span class="kinds"><span class="kind k-free">Freelance</span><span class="kind k-ai">AI</span></span></h3>
+        <span class="org">Ato Labs</span>
+        <p>Systems design, data architecture, cloud and Google Workspace, AI automation and cybersecurity for several companies.</p>
+      </li>
+      <li class="item reveal">
+        <span class="when">Dec 2023 – present · Remote</span>
+        <h3>Back-end developer <span class="kinds"><span class="kind k-job">Employee</span><span class="kind k-cert">Certification</span></span></h3>
+        <span class="org">Kreacia Labs</span>
+        <p>Back end and web scraping in Python at scale with Scrapy and Celery. PCAP certification in Python (2024).</p>
+      </li>
+      <li class="item reveal">
+        <span class="when">2023 – present</span>
+        <h3>AI arrives: constant learning <span class="kinds"><span class="kind k-ai">AI</span><span class="kind k-form">Education</span></span></h3>
+        <span class="org">Ongoing training</span>
+        <p>AI applied to business (250 h) and daily practice with Anthropic, Google and OpenAI models since their first public versions.</p>
+      </li>
+      <li class="item reveal">
+        <span class="when">May 2022 – Dec 2023 · Remote</span>
+        <h3>Full stack developer <span class="kinds"><span class="kind k-job">Employee</span></span></h3>
+        <span class="org">ProOil de México</span>
+        <p>Operations management app for Windows, Android and iOS with Flutter: one codebase, three platforms, before generative AI.</p>
+      </li>
+      <li class="item reveal">
+        <span class="when">2021 – 2023</span>
+        <h3>Data and my first own projects <span class="kinds"><span class="kind k-cert">Certification</span><span class="kind k-form">Education</span></span></h3>
+        <span class="org">SQL, MySQL and PostgreSQL</span>
+        <p>Certifications in advanced databases, Big Data and BI, and my first personal projects, which I rewrote in 2026 with tests and CI.</p>
+        <details class="more" id="inicios-pre-ia"><summary>See the 7 original versions, before AI</summary>
+          <p class="more-note">Code as it was written between 2021 and 2023 (repository creation date). Its 2026 rewrite is in <a class="link" href="#proyectos">Projects</a>.</p>
+          <ul class="origin-list">
+        <li><span class="o-year">Apr 2021</span><span><a href="https://github.com/DARKATOV/pokedex/tree/2f37d1b" target="_blank" rel="noopener">Pokédex</a> · Pokémon finder with PokeAPI in HTML and JavaScript, using global variables.</span></li>
+        <li><span class="o-year">May 2021</span><span><a href="https://github.com/DARKATOV/wheather-api/tree/6fd204d" target="_blank" rel="noopener">Meteo</a> · Weather by city, coordinates or GPS with Weatherbit, in a single script.</span></li>
+        <li><span class="o-year">Jan 2022</span><span><a href="https://github.com/DARKATOV/vocabularyBank/tree/936e532" target="_blank" rel="noopener">Palabras del día (word of the day)</a> · Console script that picked a random word from each list.</span></li>
+        <li><span class="o-year">May 2023</span><span><a href="https://github.com/DARKATOV/pythonUdemy/tree/eac125d" target="_blank" rel="noopener">Python projects</a> · Exercises from days 1 to 6 of a Python course, as loose scripts.</span></li>
+        <li><span class="o-year">Oct 2023</span><span><a href="https://github.com/DARKATOV/calculadora/tree/a2e2790" target="_blank" rel="noopener">Kalkulathor</a> · Flutter calculator with all the logic inside the widget.</span></li>
+        <li><span class="o-year">Oct 2023</span><span><a href="https://github.com/DARKATOV/expressProject/tree/bc979e1" target="_blank" rel="noopener">Contacts API</a> · Express 4 tutorial whose routes only returned test messages.</span></li>
+        <li><span class="o-year">Oct 2023</span><span><a href="https://github.com/DARKATOV/html-css-counter/tree/9f284b3" target="_blank" rel="noopener">Contador (counter)</a> · Counter with jQuery and a CSS framework, about 210 KB to add and subtract.</span></li>
+      </ul>
+        </details>
+      </li>
+      <li class="item reveal">
+        <span class="when">Dec 2020 – Sep 2021 · Barcelona</span>
+        <h3>Full stack training <span class="kinds"><span class="kind k-form">Education</span></span></h3>
+        <span class="org">MigraCode Barcelona</span>
+        <p>JavaScript, React, Node.js and SQL, with a real project: the website of SOS Racisme Barcelona.</p>
+      </li>
+      <li class="item reveal">
+        <span class="when">2019 – 2020</span>
+        <h3>The cloud: degree project <span class="kinds"><span class="kind k-inv">Research</span></span></h3>
+        <span class="org">Universidad Simón Bolívar</span>
+        <p>Maintenance management system on Google's cloud products. Graded Outstanding, unanimously; <a class="link" href="#investigacion">see research</a>.</p>
+      </li>
+      <li class="item reveal">
+        <span class="when">2018</span>
+        <h3>Crypto: Byteball, 4th prize <span class="kinds"><span class="kind k-inv">Research</span></span></h3>
+        <span class="org">Universidad Simón Bolívar · team 36</span>
+        <p>The Byte, built on DAG technology, as a local university currency against inflation.</p>
+      </li>
+      <li class="item reveal">
+        <span class="when">2013 – 2019</span>
+        <h3>Engineering, C++ and first remote jobs <span class="kinds"><span class="kind k-form">Education</span><span class="kind k-free">Freelance</span></span></h3>
+        <span class="org">Universidad Simón Bolívar · CrowdFlower Inc.</span>
+        <p>C++, algorithms and first websites during my degree, alongside independent remote work with data (2016 – 2019).</p>
+      </li>
+    </ol>
+    <p class="tl-other reveal">Also: executive board of the Venezuelan Esports Federation (2018 – present) and maintenance projects advisor at Club Camurí Grande (2015 – 2017).</p>
   </div>
 </section>
 
@@ -596,10 +252,10 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   <div class="wrap">
     <span class="eyebrow reveal">Projects · Open source</span>
     <h2 class="reveal">Eight projects rewritten in 2026,<br><span class="grey">with tests, CI and a demo.</span></h2>
-    <p class="lead reveal">Practice projects and exercises from 2021 to 2023 brought up to current versions: Flutter, React, Express, Django and Python. Each one went through its milestone, its issues and a pull request with continuous integration in green.</p>
+    <p class="lead reveal">Practice projects from 2021 to 2023 brought up to current versions, each with its milestone, its issues and a pull request with CI in green. Here are the four most representative; the rest are just below.</p>
     <div class="carousel reveal" id="proj-carousel" role="region" aria-roledescription="carousel" aria-label="Projects" data-dot="Go to project {n}">
     <div class="proj-track" tabindex="0">
-      <article class="proj">
+      <article class="proj" data-proj="kalkulathor">
         <a class="shot" href="https://darkatov.github.io/calculadora/" target="_blank" rel="noopener" aria-label="Open the Kalkulathor demo"><img src="../assets/proyectos/kalkulathor.webp" alt="Kalkulathor screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Android · iOS · Desktop</span></a>
         <div class="body">
           <span class="stack">Flutter 3.50 · Dart 3.14 · Material 3</span>
@@ -611,31 +267,7 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
           <div class="actions"><a class="link" href="https://darkatov.github.io/calculadora/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/calculadora" target="_blank" rel="noopener">Code</a></div>
         </div>
       </article>
-      <article class="proj">
-        <a class="shot" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener" aria-label="Open the Meteo demo"><img src="../assets/proyectos/meteo.webp" alt="Meteo screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web</span></a>
-        <div class="body">
-          <span class="stack">JavaScript · Open-Meteo</span>
-          <span class="proj-date">Created in May 2021 · rewritten in December 2026</span>
-          <h3>Meteo</h3>
-          <p>Weather for any city, your location or a pair of coordinates: hourly and 7-day forecast, °C/°F and shareable links. No dependencies and no API keys.</p>
-          <ul class="proj-facts"><li>43 unit tests</li><li>18 e2e</li><li>Accessible</li></ul>
-          <div class="tags"><span class="tag">ES modules</span><span class="tag">Playwright</span><span class="tag">REST API</span><span class="tag">SVG</span></div>
-          <div class="actions"><a class="link" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/wheather-api" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
-      <article class="proj">
-        <a class="shot" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener" aria-label="Open the Pokédex demo"><img src="../assets/proyectos/pokedex.webp" alt="Pokédex screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web</span></a>
-        <div class="body">
-          <span class="stack">React 19 · TypeScript 7 · Vite 8</span>
-          <span class="proj-date">Created in April 2021 · rewritten in December 2026</span>
-          <h3>Pokédex</h3>
-          <p>All 1,025 Pokémon with a type filter, accessible search and a full card: stats, abilities in Spanish and branching evolutions.</p>
-          <ul class="proj-facts"><li>44 tests</li><li>use() + Suspense</li><li>No state libraries</li></ul>
-          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vitest</span><span class="tag">PokeAPI</span></div>
-          <div class="actions"><a class="link" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/pokedex" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
-      <article class="proj">
+      <article class="proj" data-proj="contacts-api">
         <a class="shot" href="https://darkatov.github.io/expressProject/" target="_blank" rel="noopener" aria-label="Open the Contacts API demo"><img src="../assets/proyectos/contacts-api.webp" alt="Contacts API screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Back end · REST API</span></a>
         <div class="body">
           <span class="stack">Express 5 · Zod 4 · SQLite · OpenAPI 3.1</span>
@@ -647,19 +279,19 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
           <div class="actions"><a class="link" href="https://darkatov.github.io/expressProject/" target="_blank" rel="noopener">API reference →</a><a class="link" href="https://github.com/DARKATOV/expressProject" target="_blank" rel="noopener">Code</a></div>
         </div>
       </article>
-      <article class="proj">
-        <a class="shot" href="https://github.com/DARKATOV/pythonUdemy" target="_blank" rel="noopener" aria-label="Open the Python projects code"><img src="../assets/proyectos/python.webp" alt="Python projects screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Terminal</span></a>
+      <article class="proj" data-proj="pokedex">
+        <a class="shot" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener" aria-label="Open the Pokédex demo"><img src="../assets/proyectos/pokedex.webp" alt="Pokédex screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web</span></a>
         <div class="body">
-          <span class="stack">Python 3.12–3.14 · Rich · uv</span>
-          <span class="proj-date">Created in May 2023 · rewritten in December 2026</span>
-          <h3>Python projects</h3>
-          <p>Six projects from a course turned into a typed package with a terminal menu: games, a commission calculator, a text analyzer and a recipe book.</p>
-          <ul class="proj-facts"><li>62 tests · 99 %</li><li>strict mypy</li><li>Ruff</li></ul>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Rich</span><span class="tag">pytest</span><span class="tag">pathlib</span></div>
-          <div class="actions"><a class="link" href="https://github.com/DARKATOV/pythonUdemy" target="_blank" rel="noopener">Code</a></div>
+          <span class="stack">React 19 · TypeScript 7 · Vite 8</span>
+          <span class="proj-date">Created in April 2021 · rewritten in December 2026</span>
+          <h3>Pokédex</h3>
+          <p>All 1,025 Pokémon with a type filter, accessible search and a full card: stats, abilities in Spanish and branching evolutions.</p>
+          <ul class="proj-facts"><li>44 tests</li><li>use() + Suspense</li><li>No state libraries</li></ul>
+          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vitest</span><span class="tag">PokeAPI</span></div>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/pokedex/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/pokedex" target="_blank" rel="noopener">Code</a></div>
         </div>
       </article>
-      <article class="proj">
+      <article class="proj" data-proj="tareas-django">
         <a class="shot" href="https://github.com/DARKATOV/djangocrud" target="_blank" rel="noopener" aria-label="Open the Tareas code"><img src="../assets/proyectos/tareas-django.webp" alt="Tareas screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Back end</span></a>
         <div class="body">
           <span class="stack">Django 6.1 · PostgreSQL · Docker</span>
@@ -671,47 +303,41 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
           <div class="actions"><a class="link" href="https://github.com/DARKATOV/djangocrud" target="_blank" rel="noopener">Code</a></div>
         </div>
       </article>
-      <article class="proj">
-        <a class="shot" href="https://darkatov.github.io/html-css-counter/" target="_blank" rel="noopener" aria-label="Open the Contador demo"><img src="../assets/proyectos/contador.webp" alt="Contador screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web · PWA</span></a>
-        <div class="body">
-          <span class="stack">HTML · CSS · JavaScript</span>
-          <span class="proj-date">Created in October 2023 · rewritten in December 2026</span>
-          <h3>Contador (counter)</h3>
-          <p>Several named counters, configurable step, undo and keyboard shortcuts. Installs on your phone and depends on no library.</p>
-          <ul class="proj-facts"><li>24 tests</li><li>0 dependencies</li><li>Installable</li></ul>
-          <div class="tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">Accessible</span><span class="tag">Playwright</span></div>
-          <div class="actions"><a class="link" href="https://darkatov.github.io/html-css-counter/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/html-css-counter" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
-      <article class="proj">
-        <a class="shot" href="https://darkatov.github.io/vocabularyBank/" target="_blank" rel="noopener" aria-label="Open the Palabras del día demo"><img src="../assets/proyectos/palabras.webp" alt="Palabras del día screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Terminal</span></a>
-        <div class="body">
-          <span class="stack">JavaScript · Node.js</span>
-          <span class="proj-date">Created in January 2022 · rewritten in December 2026</span>
-          <h3>Palabras del día (word of the day)</h3>
-          <p>One word a day from English, the terminal, Git, JavaScript, HTML and computing, with its meaning in Spanish and progress tracking.</p>
-          <ul class="proj-facts"><li>20 tests</li><li>Also in the terminal</li><li>0 dependencies</li></ul>
-          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">localStorage</span><span class="tag">Playwright</span></div>
-          <div class="actions"><a class="link" href="https://darkatov.github.io/vocabularyBank/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/vocabularyBank" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </article>
     </div>
     <div class="car-ctrl"><button class="car-btn" type="button" data-dir="-1" aria-label="Previous project">←</button><div class="car-dots"></div><button class="car-btn" type="button" data-dir="1" aria-label="Next project">→</button></div>
     </div>
-    <div class="origins reveal" id="inicios-pre-ia">
-      <span class="eyebrow">Beginnings · before AI</span>
-      <h3>How they started: the original versions</h3>
-      <p class="lead">Work from before AI, published as written between 2021 and 2023; the date is when each repository was created. Each link opens the original code on GitHub; the project above is its 2026 rewrite.</p>
-      <ul class="origin-list">
-        <li><span class="o-year">Apr 2021</span><span><a href="https://github.com/DARKATOV/pokedex/tree/2f37d1b" target="_blank" rel="noopener">Pokédex</a> · Pokémon finder with PokeAPI in HTML and JavaScript, using global variables.</span></li>
-        <li><span class="o-year">May 2021</span><span><a href="https://github.com/DARKATOV/wheather-api/tree/6fd204d" target="_blank" rel="noopener">Meteo</a> · Weather by city, coordinates or GPS with Weatherbit, in a single script.</span></li>
-        <li><span class="o-year">Jan 2022</span><span><a href="https://github.com/DARKATOV/vocabularyBank/tree/936e532" target="_blank" rel="noopener">Palabras del día (word of the day)</a> · Console script that picked a random word from each list.</span></li>
-        <li><span class="o-year">May 2023</span><span><a href="https://github.com/DARKATOV/pythonUdemy/tree/eac125d" target="_blank" rel="noopener">Python projects</a> · Exercises from days 1 to 6 of a Python course, as loose scripts.</span></li>
-        <li><span class="o-year">Oct 2023</span><span><a href="https://github.com/DARKATOV/calculadora/tree/a2e2790" target="_blank" rel="noopener">Kalkulathor</a> · Flutter calculator with all the logic inside the widget.</span></li>
-        <li><span class="o-year">Oct 2023</span><span><a href="https://github.com/DARKATOV/expressProject/tree/bc979e1" target="_blank" rel="noopener">Contacts API</a> · Express 4 tutorial whose routes only returned test messages.</span></li>
-        <li><span class="o-year">Oct 2023</span><span><a href="https://github.com/DARKATOV/html-css-counter/tree/9f284b3" target="_blank" rel="noopener">Contador (counter)</a> · Counter with jQuery and a CSS framework, about 210 KB to add and subtract.</span></li>
+    <details class="more proj-others reveal" id="mas-proyectos"><summary>See the other 4 projects</summary>
+      <ul class="proj-list">
+        <li data-proj="meteo">
+          <span class="stack">JavaScript · Open-Meteo</span>
+          <h3>Meteo</h3>
+          <span class="proj-date">Created in May 2021 · rewritten in December 2026</span>
+          <p>Weather for any city, your location or a pair of coordinates: hourly and 7-day forecast, °C/°F and shareable links. No dependencies and no API keys.</p>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/wheather-api" target="_blank" rel="noopener">Code</a></div>
+        </li>
+        <li data-proj="python">
+          <span class="stack">Python 3.12–3.14 · Rich · uv</span>
+          <h3>Python projects</h3>
+          <span class="proj-date">Created in May 2023 · rewritten in December 2026</span>
+          <p>Six projects from a course turned into a typed package with a terminal menu: games, a commission calculator, a text analyzer and a recipe book.</p>
+          <div class="actions"><a class="link" href="https://github.com/DARKATOV/pythonUdemy" target="_blank" rel="noopener">Code</a></div>
+        </li>
+        <li data-proj="contador">
+          <span class="stack">HTML · CSS · JavaScript</span>
+          <h3>Contador (counter)</h3>
+          <span class="proj-date">Created in October 2023 · rewritten in December 2026</span>
+          <p>Several named counters, configurable step, undo and keyboard shortcuts. Installs on your phone and depends on no library.</p>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/html-css-counter/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/html-css-counter" target="_blank" rel="noopener">Code</a></div>
+        </li>
+        <li data-proj="palabras">
+          <span class="stack">JavaScript · Node.js</span>
+          <h3>Palabras del día (word of the day)</h3>
+          <span class="proj-date">Created in January 2022 · rewritten in December 2026</span>
+          <p>One word a day from English, the terminal, Git, JavaScript, HTML and computing, with its meaning in Spanish and progress tracking.</p>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/vocabularyBank/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/vocabularyBank" target="_blank" rel="noopener">Code</a></div>
+        </li>
       </ul>
-    </div>
+    </details>
     <div class="proj-more reveal">
       <span>All the code, the history of every change and the pipelines are on GitHub.</span>
       <a class="btn" href="https://github.com/DARKATOV" target="_blank" rel="noopener">See GitHub profile <span class="arr">→</span></a>
@@ -724,135 +350,51 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
     <span class="eyebrow reveal">Research</span>
     <h2 class="reveal">Applied research<br><span class="grey">since university.</span></h2>
     <p class="lead reveal">A line of work that began with my 2020 degree project and is still alive: accessible technology for maintenance management, now with AI. And, even earlier, crypto technology: the Byteball Byte as a local university currency.</p>
-    <div class="tabs reveal" role="tablist" aria-label="Research work">
-      <button class="tab" role="tab" id="tab-2026" aria-controls="tp-2026" aria-selected="true">2026 · Updated edition</button>
-      <button class="tab" role="tab" id="tab-2020" aria-controls="tp-2020" aria-selected="false" tabindex="-1">2020 · Degree project</button>
-      <button class="tab" role="tab" id="tab-cripto" aria-controls="tp-cripto" aria-selected="false" tabindex="-1">2018 · Byteball · 4th prize</button>
-    </div>
-
-    <div class="tabpanel" id="tp-2026" role="tabpanel" aria-labelledby="tab-2026">
-    <div class="research">
-    <div>
-      <span class="eyebrow">Research report · 2026 edition</span>
-      <h3 class="ptitle">AI-assisted maintenance management<br><span class="grey">on Google's cloud.</span></h3>
-      <p class="lead reveal">A research report that updates my degree project into a complete proposal for SMEs to manage maintenance with Google services and supervised artificial intelligence, with costs checked against commercial CMMS products.</p>
-      <div class="facts reveal">
-        <div><b>0 €</b><span>in licenses in the starting scenario</span></div>
-        <div><b data-count="3">3</b><span>rollout scenarios with verified costs</span></div>
-        <div><b data-count="118">118</b><span>pages of foundations, design and manual</span></div>
-      </div>
-      <div class="note reveal">Copyrighted document (in Spanish). Three preview pages are shown here; the full report, templates and code are available on request.</div>
-      <div class="prior reveal">
-        <span class="eyebrow">Original work · 2020</span>
-        <p><b>Design of a maintenance management system based on the technological capabilities of Google's open-access cloud computing products.</b> Degree project, Industrial Maintenance Engineering, Universidad Simón Bolívar. Approved with an Outstanding grade (January 2020).</p>
-        <p><button class="link" type="button" data-goto-tab="tab-2020">See the 2020 project →</button></p>
-      </div>
-      <div class="btns reveal"><a class="btn red" href="#contacto" data-asunto="Información general">Request the report <span class="arr">→</span></a></div>
-    </div>
-    <div class="pages3 reveal" style="--i:2">
-      <figure data-thesis="0" role="button" tabindex="0" aria-label="Enlarge cover"><img src="../assets/tesis-p1.jpg" alt="Report cover" loading="lazy"><figcaption>Cover</figcaption></figure>
-      <figure data-thesis="1" role="button" tabindex="0" aria-label="Enlarge reference architecture"><img src="../assets/tesis-p47.jpg" alt="System reference architecture" loading="lazy"><figcaption>Reference architecture</figcaption></figure>
-      <figure data-thesis="2" role="button" tabindex="0" aria-label="Enlarge cost comparison"><img src="../assets/tesis-p57.jpg" alt="Cost comparison with commercial CMMS" loading="lazy"><figcaption>Costs compared with commercial CMMS</figcaption></figure>
-    </div>
-    </div>
-    </div>
-
-    <div class="tabpanel" id="tp-2020" role="tabpanel" aria-labelledby="tab-2020" hidden>
-      <div class="research">
-        <div>
-          <span class="eyebrow">Degree project · Universidad Simón Bolívar · 2020</span>
-          <h3 class="ptitle">A CMMS built with free<br><span class="grey">Google Cloud products.</span></h3>
-          <p class="lead">Design of a maintenance management system based on the capabilities of Google's open-access cloud products: a flexible, license-free alternative to commercial CMMS for small and medium organizations. It includes a needs assessment, a prototype with real templates and a feasibility study with a survey.</p>
-          <div class="facts">
-            <div><b>175</b><span>pages of research and prototype</span></div>
-            <div><b>60 %</b><span>of respondents had never used a CMMS</span></div>
-            <div><b>2020</b><span>Outstanding grade, unanimous jury decision</span></div>
+    <div class="rs-grid">
+      <article class="rs reveal" style="--i:0">
+        <span class="eyebrow">Report · 2026</span>
+        <h3>AI-assisted maintenance management on Google's cloud</h3>
+        <p>A proposal for SMEs to manage maintenance with Google services and supervised AI, with costs checked against commercial CMMS products.</p>
+        <ul class="mini"><li><b>0 €</b> in licenses</li><li><b>3</b> scenarios</li><li><b>118</b> pages</li></ul>
+        <details class="more"><summary>See preview</summary>
+          <div class="pages3">
+            <figure data-thesis="0" role="button" tabindex="0" aria-label="Enlarge cover"><img src="../assets/tesis-p1.jpg" alt="Report cover" loading="lazy"><figcaption>Cover</figcaption></figure>
+            <figure data-thesis="1" role="button" tabindex="0" aria-label="Enlarge reference architecture"><img src="../assets/tesis-p47.jpg" alt="System reference architecture" loading="lazy"><figcaption>Reference architecture</figcaption></figure>
+            <figure data-thesis="2" role="button" tabindex="0" aria-label="Enlarge cost comparison"><img src="../assets/tesis-p57.jpg" alt="Cost comparison with commercial CMMS" loading="lazy"><figcaption>Costs compared with commercial CMMS</figcaption></figure>
           </div>
-          <div class="note">Maintenance Engineering · advisor: Prof. Martín Durán · Camurí Grande, January 2020. The direct origin of the 2026 report.</div>
-          <div class="btns"><button class="btn" type="button" data-goto-tab="tab-2026">See the 2026 edition <span class="arr">→</span></button></div>
-        </div>
-        <div class="pages3">
-          <figure data-thesis2020="0" role="button" tabindex="0" aria-label="Enlarge 2020 cover"><img src="../assets/tesis2020-p1.jpg" alt="Cover of the 2020 degree project" loading="lazy"><figcaption>Cover</figcaption></figure>
-          <figure data-thesis2020="1" role="button" tabindex="0" aria-label="Enlarge work order template"><img src="../assets/tesis2020-p124.jpg" alt="Prototype work order template" loading="lazy"><figcaption>Prototype: work order</figcaption></figure>
-          <figure data-thesis2020="2" role="button" tabindex="0" aria-label="Enlarge feasibility results"><img src="../assets/tesis2020-p148.jpg" alt="Table of feasibility analysis results" loading="lazy"><figcaption>Feasibility results</figcaption></figure>
-        </div>
-      </div>
-    </div>
-
-    <div class="tabpanel" id="tp-cripto" role="tabpanel" aria-labelledby="tab-cripto" hidden>
-      <div class="crypto">
-        <div class="medal-wrap" aria-hidden="true">
-          <svg class="dag" viewBox="0 0 220 220"><g class="edges"><path d="M30 60 L80 40 M30 60 L80 100 M80 40 L130 70 M80 100 L130 70 M80 100 L130 140 M130 70 L180 50 M130 70 L180 120 M130 140 L180 120 M130 140 L180 180 M30 160 L80 100 M30 160 L130 140"/></g><g class="nodes"><circle cx="30" cy="60" r="5"/><circle cx="30" cy="160" r="5"/><circle cx="80" cy="40" r="5"/><circle cx="80" cy="100" r="5"/><circle cx="130" cy="70" r="5"/><circle cx="130" cy="140" r="5"/><circle cx="180" cy="50" r="5"/><circle cx="180" cy="120" r="5"/><circle cx="180" cy="180" r="5"/></g></svg>
-          <div class="medal"><b>4.º</b><span>prize</span></div>
-        </div>
-        <div>
-          <span class="eyebrow">Byteball Project · Team 36 · June 2018</span>
-          <h3 class="ptitle">The Byte as a local currency<br><span class="grey">at Universidad Simón Bolívar.</span></h3>
-          <p class="lead">A proposal to adopt the Byte, the cryptocurrency of the Byteball platform, as a complementary local currency at USB's Litoral campus: an autonomous economic model to protect the purchasing power of students, teachers and staff against inflation. Winner of 4th prize in «Novedades del mundo cripto».</p>
+          <p class="more-note">Copyrighted document (in Spanish). The full report, templates and code are available on request.</p>
+          <p class="more-note"><a class="link" href="#contacto" data-asunto="Información general">Request the report →</a></p>
+        </details>
+      </article>
+      <article class="rs reveal" style="--i:1">
+        <span class="eyebrow">Degree project · 2020</span>
+        <h3>A CMMS built with free Google Cloud products</h3>
+        <p>A license-free alternative to commercial CMMS for SMEs, with a prototype and a feasibility study. Universidad Simón Bolívar.</p>
+        <ul class="mini"><li><b>175</b> pages</li><li><b>60 %</b> had never used a CMMS</li><li><b>Outstanding</b>, unanimous</li></ul>
+        <details class="more"><summary>See preview</summary>
+          <div class="pages3">
+            <figure data-thesis2020="0" role="button" tabindex="0" aria-label="Enlarge 2020 cover"><img src="../assets/tesis2020-p1.jpg" alt="Cover of the 2020 degree project" loading="lazy"><figcaption>Cover</figcaption></figure>
+            <figure data-thesis2020="1" role="button" tabindex="0" aria-label="Enlarge work order template"><img src="../assets/tesis2020-p124.jpg" alt="Prototype work order template" loading="lazy"><figcaption>Prototype: work order</figcaption></figure>
+            <figure data-thesis2020="2" role="button" tabindex="0" aria-label="Enlarge feasibility results"><img src="../assets/tesis2020-p148.jpg" alt="Table of feasibility analysis results" loading="lazy"><figcaption>Feasibility results</figcaption></figure>
+          </div>
+          <p class="more-note">Maintenance Engineering · advisor: Prof. Martín Durán · January 2020. The origin of the 2026 report.</p>
+        </details>
+      </article>
+      <article class="rs reveal" style="--i:2">
+        <span class="eyebrow">Byteball · Team 36 · 2018</span>
+        <h3>The Byte as a local university currency</h3>
+        <p>A proposal to use the Byte, a DAG-based cryptocurrency, as the local currency of USB's campus against inflation.</p>
+        <ul class="mini"><li><b>4th</b> prize</li><li><b>58</b> pages</li><li><b>3</b> authors</li></ul>
+        <details class="more"><summary>See details</summary>
           <ul class="ticks">
             <li><b>DAG technology</b> (directed acyclic graph) instead of a linear blockchain, for fast, low-cost payments.</li>
             <li><b>Payments in bytes</b> for local commerce on campus.</li>
             <li><b>University exchange office</b> between the national currency and the local currency, to avoid the informal market.</li>
             <li><b>Community study</b> on cryptocurrencies, feasibility analysis and national and international legal grounds.</li>
           </ul>
-          <div class="facts">
-            <div><b>4.º</b><span>prize in the contest</span></div>
-            <div><b>58</b><span>pages of proposal, method and feasibility</span></div>
-            <div><b>3</b><span>authors in team 36</span></div>
-          </div>
-          <div class="btns"><a class="btn" href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">Full document on LinkedIn ↗</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="experiencia">
-  <div class="wrap">
-    <span class="eyebrow reveal">Experience</span>
-    <h2 class="reveal">Career</h2>
-    <div class="tl" id="tl">
-      <div class="item now reveal">
-        <span class="when">2025 – present · Galicia</span>
-        <h3>Tech Lead and software architect <span class="emp">Employee</span></h3>
-        <span class="org">Real estate company · confidential</span>
-        <p>Technical lead of the internal management platform: NestJS/TypeScript backend with MySQL and a Flutter app published on the App Store, Google Play and Microsoft Store, deployed on Google Cloud (Cloud Run, Cloud SQL, Secret Manager, Cloud Build) with CI/CD and Docker.</p>
-        <p>API design and UX/UI in Figma, sprint planning, code review and deployment approval for the development team; process automation and AI across several departments.</p>
-        <div class="tags"><span class="tag">NestJS</span><span class="tag">TypeScript</span><span class="tag">Flutter</span><span class="tag">MySQL</span><span class="tag">Google Cloud</span><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">Figma</span></div>
-      </div>
-      <div class="item now reveal">
-        <span class="when">2024 – present · Ato Labs</span>
-        <h3>Technology solutions consultant and project manager <span class="emp free">Freelance</span></h3>
-        <span class="org">Ato Labs · Galicia and remote</span>
-        <p>Two years designing and implementing technology and automation solutions for several companies: systems design, data architecture, cloud and Google Workspace, cybersecurity and project management.</p>
-        <div class="tags"><span class="tag">Architecture</span><span class="tag">Google Cloud</span><span class="tag">Workspace</span><span class="tag">Flutter</span><span class="tag">Make · n8n</span><span class="tag">AI</span></div>
-      </div>
-      <div class="item reveal">
-        <span class="when">Dec 2023 – present · Part time · Remote</span>
-        <h3>Back-end developer <span class="emp">Employee</span></h3>
-        <span class="org">Kreacia Labs</span>
-        <p>Back end and web scraping in Python at scale.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Scrapy</span><span class="tag">Beautiful Soup</span><span class="tag">Splash</span><span class="tag">Celery</span><span class="tag">GitLab</span></div>
-      </div>
-      <div class="item reveal">
-        <span class="when">May 2022 – Dec 2023 · Fixed-term contract · Remote</span>
-        <h3>Full stack developer <span class="emp">Employee</span></h3>
-        <span class="org">ProOil de México</span>
-        <p>Cross-platform application (Windows, Android and iOS) for the company's operations management.</p>
-        <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">JavaScript</span><span class="tag">BI</span></div>
-      </div>
-      <div class="item reveal">
-        <span class="when">Dec 2020 – Sep 2021 · Barcelona</span>
-        <h3>Full stack developer <span class="emp">Training + project</span></h3>
-        <span class="org">MigraCode Barcelona</span>
-        <p>Website for SOS Racisme Barcelona.</p>
-        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">SQL</span></div>
-      </div>
-    </div>
-    <div class="other reveal">
-      <div><b>Executive board</b><span>Venezuelan Esports Federation · 2018 – present</span></div>
-      <div><b>Independent entrepreneur <span class="emp free">Freelance</span></b><span>CrowdFlower Inc. · 2016 – 2019</span></div>
-      <div><b>Maintenance projects advisor</b><span>Club Camurí Grande · 2015 – 2017</span></div>
+          <p class="more-note"><a class="link" href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">Full document on LinkedIn ↗</a></p>
+        </details>
+      </article>
     </div>
   </div>
 </section>
@@ -861,28 +403,22 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   <div class="wrap">
     <span class="eyebrow reveal">Education</span>
     <h2 class="reveal">Education and certifications</h2>
-    <div class="edu">
-      <div class="reveal">
-        <h3>Education</h3>
-        <ul>
-          <li class="hl"><div><b><a href="https://cntg.xunta.gal/gl/actividade-realizada/curso/12808" target="_blank" rel="noopener">Google Cloud DevOps Engineer · 1st edition ↗</a><span class="new">NEW</span></b><span>CNTG · Centro de Novas Tecnoloxías de Galicia</span></div><em>2026</em></li>
-          <li><div><b>Industrial Maintenance Engineering</b><span>Universidad Simón Bolívar · President of the AIM</span></div><em>2013 – 2019</em></li>
-          <li><div><b>PCAP – Certified Associate in Python Programming</b><span>CNTG / CAS Training</span></div><em>2024</em></li>
-          <li><div><b>Full Stack Developer</b><span>MigraCode Barcelona</span></div><em>2020 – 2021</em></li>
-        </ul>
-      </div>
-      <div class="reveal" style="--i:1">
-        <h3>Certifications</h3>
-        <ul>
+    <div class="edu-cards">
+      <div class="edu-card reveal" style="--i:0"><em>2026 <span class="new">NEW</span></em><b><a href="https://cntg.xunta.gal/gl/actividade-realizada/curso/12808" target="_blank" rel="noopener">Google Cloud DevOps Engineer ↗</a></b><span>CNTG · Centro de Novas Tecnoloxías de Galicia · 1st edition</span></div>
+      <div class="edu-card reveal" style="--i:1"><em>2013 – 2019</em><b>Industrial Maintenance Engineering</b><span>Universidad Simón Bolívar · President of the AIM</span></div>
+      <div class="edu-card reveal" style="--i:2"><em>2024</em><b>PCAP – Certified Associate in Python Programming</b><span>CNTG / CAS Training</span></div>
+      <div class="edu-card reveal" style="--i:3"><em>2020 – 2021</em><b>Full Stack Developer</b><span>MigraCode Barcelona</span></div>
+    </div>
+    <details class="more reveal"><summary>See the 6 certifications</summary>
+      <ul class="edu-list">
           <li><div><b>Big Data Architecture</b><span>SEPE</span></div><em>2024</em></li>
           <li><div><b>AI Applied to Business</b><span>SEPE</span></div><em>2023</em></li>
           <li><div><b>Advanced Databases</b><span>SEPE</span></div><em>2023</em></li>
           <li><div><b>Big Data and Business Intelligence · Big Data and Digital Transformation</b><span>SEPE</span></div><em>2023</em></li>
           <li><div><b>Python Total · Data Analysis with Excel</b><span>Udemy · SEPE</span></div><em>2023</em></li>
           <li><div><b>Coding Fundamentals I and II</b><span>Google</span></div><em>2021</em></li>
-        </ul>
-      </div>
-    </div>
+      </ul>
+    </details>
     <div class="chips reveal">
       <span class="tag">Python</span><span class="tag">C++</span><span class="tag">Google Cloud</span><span class="tag">Google Workspace</span><span class="tag">Apps Script</span><span class="tag">Firebase</span><span class="tag">Docker</span><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">NestJS</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Django</span><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Make</span><span class="tag">n8n</span><span class="tag">Scrapy</span><span class="tag">Celery</span><span class="tag">Big Data</span><span class="tag">BI</span><span class="tag">Git</span><span class="tag">OWASP</span>
     </div>
@@ -890,79 +426,23 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   </div>
 </section>
 
-<section id="academy" class="grid-bg">
-  <div class="wrap">
-    <span class="eyebrow reveal">Ato Labs Academy · Coming soon</span>
-    <h2 class="reveal">Courses in preparation<br><span class="grey">for professionals and businesses.</span></h2>
-    <p class="lead reveal">Hands-on training based on real projects. Write to me with the subject «Ato Labs Academy courses» and I'll let you know when enrollment opens. Courses will be taught in Spanish.</p>
-    <div class="academy">
-      <div class="course reveal" style="--i:0"><span class="soon">COMING SOON</span><span class="eyebrow">Course 01</span><h3>AI-assisted maintenance with Google</h3><p>Build a CMMS for SMEs with Sheets, Apps Script and a supervised AI assistant.</p></div>
-      <div class="course reveal" style="--i:1"><span class="soon">COMING SOON</span><span class="eyebrow">Course 02</span><h3>AI automation for SMEs</h3><p>Make, n8n and Google to remove repetitive tasks: email, WhatsApp, invoices and data.</p></div>
-      <div class="course reveal" style="--i:2"><span class="soon">COMING SOON</span><span class="eyebrow">Course 03</span><h3>Python and data applied to business</h3><p>From the spreadsheet to the script: extraction, cleaning and dashboards.</p></div>
+<section class="lab-teaser grid-bg" id="laboratorio-ia">
+  <div class="wrap lt">
+    <div>
+      <span class="eyebrow reveal">AI Lab · Free</span>
+      <h2 class="reveal">Try every company’s AI<br><span class="grey">for free.</span></h2>
+      <p class="lead reveal">Claude, Gemini, ChatGPT, Grok, Kimi and GLM in one place: pick a model or compare the best one from each company side by side, with their token usage and cost. No sign-up.</p>
+      <p class="lead reveal"><b>We work with any of them:</b> I help you choose the one that best fits your life, project or business and integrate it into your processes.</p>
+      <div class="btns reveal"><a class="btn red" href="lab/">Open the lab <span class="arr">→</span></a><a class="btn" href="#contacto" data-asunto="Automatización e IA">Let's talk AI</a></div>
     </div>
-    <div class="btns reveal">
-      <a class="btn red" href="#contacto" data-asunto="Cursos de Ato Labs Academy">Notify me when it opens <span class="arr">→</span></a>
-      <a class="btn" href="https://atolabsofficial.com/academy/" target="_blank" rel="noopener">Ato Labs Academy ↗</a>
-    </div>
-  </div>
-</section>
-
-<section class="ail grid-bg" id="laboratorio-ia" aria-labelledby="ail-title">
-  <div class="wrap">
-    <span class="eyebrow reveal">AI Lab</span>
-    <h2 class="reveal" id="ail-title">Try the models<br><span class="grey">from each company.</span></h2>
-    <p class="lead reveal">Pick a model from Claude, Gemini or ChatGPT, or compare the best model of each company at once, with their token usage and cost. You have 3 messages per visitor and every request passes an anti-spam captcha.</p>
-
-    <div class="ail-panel reveal" style="--i:1" id="ail" data-state="loading">
-      <div class="ail-head" id="ail-head">
-        <span class="ail-led" aria-hidden="true"></span>
-        <p class="ail-note"><b id="ail-note-text">Loading models…</b><span id="ail-note-sub"></span></p>
-      </div>
-
-      <form class="ail-form" id="ail-form" novalidate>
-        <div class="ail-top">
-          <div class="ail-pick" id="ail-pick">
-            <div class="ail-field">
-              <label for="ail-provider">Provider</label>
-              <select id="ail-provider" disabled><option value="">Loading…</option></select>
-            </div>
-            <div class="ail-field">
-              <label for="ail-model">Model</label>
-              <select id="ail-model" disabled><option value="">Loading…</option></select>
-            </div>
-          </div>
-          <label class="ail-toggle is-off" id="ail-toggle" for="ail-all">
-            <input type="checkbox" id="ail-all" disabled aria-describedby="ail-hint">
-            <span class="ail-switch" aria-hidden="true"></span>
-            <span>Compare the best model of each company</span>
-          </label>
-        </div>
-        <p class="ail-hint" id="ail-hint">The model you choose in the selectors answers.</p>
-
-        <div class="ail-field ail-msg">
-          <label for="ail-text">Your message</label>
-          <textarea id="ail-text" rows="4" maxlength="1000" placeholder="For example: explain cloud computing in three sentences." aria-describedby="ail-chars" disabled></textarea>
-          <div class="ail-meta">
-            <span class="ail-kbd">Ctrl + Enter to send</span>
-            <span class="ail-chars" id="ail-chars">0 / 1000</span>
-          </div>
-        </div>
-
-        <div class="ail-captcha" id="ail-captcha" hidden></div>
-
-        <div class="ail-actions">
-          <button class="btn red" type="submit" id="ail-send" disabled><span id="ail-send-label">Send</span> <span class="arr" aria-hidden="true">→</span></button>
-          <p class="ail-quota" id="ail-quota" hidden>You have <b>3</b> of 3 messages left</p>
-        </div>
-        <p class="ail-status" id="ail-status" role="status" aria-live="polite"></p>
-      </form>
-
-      <div class="ail-result" id="ail-result" aria-live="polite">
-        <p class="ail-empty">Answers will appear here. If you tick «Compare the best model of each company», you can compare them in a carousel.</p>
-      </div>
-
-      <p class="ail-foot"><span>Your message is sent to the provider of the chosen model; this site does not store it. Don't include personal data.</span> <a class="link" href="#contacto" data-asunto="Automatización e IA">Want to bring AI into your company? Let's talk →</a></p>
-    </div>
+    <ul class="lt-logos reveal" style="--i:1" aria-label="Companies available in the lab">
+        <li><img src="../assets/logos/anthropic.svg" alt="" width="30" height="30" loading="lazy"><span>Claude<small>Anthropic</small></span></li>
+        <li><img src="../assets/logos/google.svg" alt="" width="30" height="30" loading="lazy"><span>Gemini<small>Google</small></span></li>
+        <li><img src="../assets/logos/openai.svg" alt="" width="30" height="30" loading="lazy"><span>ChatGPT<small>OpenAI</small></span></li>
+        <li><img src="../assets/logos/xai.svg" alt="" width="30" height="30" loading="lazy"><span>Grok<small>xAI</small></span></li>
+        <li><img src="../assets/logos/moonshot.svg" alt="" width="30" height="30" loading="lazy"><span>Kimi<small>Moonshot</small></span></li>
+        <li><img src="../assets/logos/zai.svg" alt="" width="30" height="30" loading="lazy"><span>GLM<small>Z.ai</small></span></li>
+    </ul>
   </div>
 </section>
 
@@ -999,7 +479,6 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
             <option>Automation and AI</option>
             <option>Collaboration proposal</option>
             <option>Job offer</option>
-            <option>Ato Labs Academy courses</option>
             <option>General information</option>
             <option value="Otro">Other</option>
           </select>
@@ -1043,14 +522,14 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
 
   /* scroll: progress, nav, back-to-top, timeline */
-  const root = document.documentElement, nav = $('#nav'), totop = $('#totop'), tl = $('#tl'), route = $('#route');
+  const root = document.documentElement, nav = $('#nav'), totop = $('#totop'), tl = $('#tl');
   let ticking = false;
   function onScroll(){
     const max = root.scrollHeight - innerHeight, y = scrollY;
     root.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
     nav.classList.toggle('scrolled', y > 20);
     totop.classList.toggle('show', y > innerHeight * .8);
-    [[tl, '--tp'], [route, '--rp']].forEach(([el, prop]) => {
+    [[tl, '--tp']].forEach(([el, prop]) => {
       const r = el.getBoundingClientRect();
       el.style.setProperty(prop, Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height)).toFixed(3));
     });
@@ -1182,22 +661,6 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
   $$('[data-thesis]').forEach(f => act(f, () => open('tesis', +f.dataset.thesis)));
   $$('[data-thesis2020]').forEach(f => act(f, () => open('tesis2020', +f.dataset.thesis2020)));
 
-  /* research tabs */
-  const tabs = $$('.tab[role=tab]');
-  function selectTab(tab, focus){
-    tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-      $('#' + t.getAttribute('aria-controls')).hidden = !on; });
-    $$('#' + tab.getAttribute('aria-controls') + ' .reveal').forEach(el => el.classList.add('in'));
-    if(focus) tab.focus();
-  }
-  tabs.forEach((t, k) => {
-    t.addEventListener('click', () => selectTab(t));
-    t.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if(d){ e.preventDefault(); selectTab(tabs[(k + d + tabs.length) % tabs.length], true); }
-    });
-  });
-  $$('[data-goto-tab]').forEach(b => b.addEventListener('click', () => selectTab($('#' + b.dataset.gotoTab), true)));
   $('#vPrev').onclick = () => show(i - 1); $('#vNext').onclick = () => show(i + 1); $('#vClose').onclick = close;
   $('#vStage').addEventListener('click', e => { if(e.target.id === 'vStage') close(); });
   let tx = null;
@@ -1238,6 +701,5 @@ footer{padding:64px 0 28px;color:var(--muted);font-size:13px;border-top:1px soli
 })();
 </script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
-<script src="../assets/ai-lab.config.js"></script><script src="../assets/ai-lab.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Lab · Try every company's models for free · Ato Pérez</title>
+<meta name="description" content="Try Claude, Gemini, ChatGPT, Grok, Kimi and GLM for free, or compare the best model of each company with its token usage and cost.">
+<meta name="theme-color" content="#0e0e10">
+<link rel="canonical" href="https://atoperez.dev/en/lab/">
+<link rel="alternate" hreflang="es" href="https://atoperez.dev/lab/">
+<link rel="alternate" hreflang="en" href="https://atoperez.dev/en/lab/">
+<link rel="alternate" hreflang="x-default" href="https://atoperez.dev/lab/">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="AI Lab · Try every company's models for free · Ato Pérez">
+<meta property="og:description" content="Try Claude, Gemini, ChatGPT, Grok, Kimi and GLM for free, or compare the best model of each company with its token usage and cost.">
+<meta property="og:url" content="https://atoperez.dev/en/lab/">
+<meta property="og:image" content="https://atoperez.dev/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js';</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/ai-lab.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Ato Pérez · home">
+      <img src="../../assets/logo-atolabs.png" alt="Ato Labs logo" width="44" height="44">
+      <span><b>ATO PÉREZ</b><small>ATO LABS</small></span>
+    </a>
+    <ul>
+      <li><a href="../#perfil">Profile</a></li>
+      <li><a href="../#trayectoria">Career</a></li>
+      <li><a href="../#soluciones">Solutions</a></li>
+      <li><a href="../#proyectos">Projects</a></li>
+      <li><a href="../#investigacion">Research</a></li>
+      <li><a href="../#formacion">Education</a></li>
+      <li><a class="active" href="./" aria-current="page">AI Lab</a></li>
+      <li><a href="../#contacto">Contact</a></li>
+      <li><a class="lang-switch" href="../../lab/" hreflang="es" lang="es" aria-label="Versión en español">ES</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu"><span class="dots"><i></i><i></i><i></i></span>Menu</button>
+  </div>
+</nav>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <button class="close" id="menuClose" aria-label="Close menu">×</button>
+  <a href="../#perfil" style="--i:0">Profile</a>
+  <a href="../#trayectoria" style="--i:1">Career</a>
+  <a href="../#soluciones" style="--i:2">Solutions</a>
+  <a href="../#proyectos" style="--i:3">Projects</a>
+  <a href="../#investigacion" style="--i:4">Research</a>
+  <a href="../#formacion" style="--i:5">Education</a>
+  <a href="./" aria-current="page" style="--i:6">AI Lab</a>
+  <a href="../#contacto" style="--i:7">Contact</a>
+  <a href="../../lab/" hreflang="es" lang="es" style="--i:8">Español</a>
+</div>
+
+<main>
+<section class="ail grid-bg lab-page" id="laboratorio-ia" aria-labelledby="ail-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">AI Lab · Free</span>
+    <h1 class="reveal" id="ail-title">Try every company’s AI<br><span class="grey">for free.</span></h1>
+    <p class="lead reveal">Claude, Gemini, ChatGPT, Grok, Kimi and GLM: pick a model or compare the best one from each company side by side, with their token usage and cost. No sign-up: you get 3 messages a day and every request passes an anti-spam captcha.</p>
+    <p class="lead reveal"><b>We work with any of them.</b> If you want to bring one into your project or business, I'll help you choose it and integrate it.</p>
+
+    <div class="ail-panel reveal" style="--i:1" id="ail" data-state="loading">
+      <div class="ail-head" id="ail-head">
+        <span class="ail-led" aria-hidden="true"></span>
+        <p class="ail-note"><b id="ail-note-text">Loading models…</b><span id="ail-note-sub"></span></p>
+      </div>
+
+      <form class="ail-form" id="ail-form" novalidate>
+        <div class="ail-top">
+          <div class="ail-pick" id="ail-pick">
+            <div class="ail-field">
+              <label for="ail-provider">Provider</label>
+              <select id="ail-provider" disabled><option value="">Loading…</option></select>
+            </div>
+            <div class="ail-field">
+              <label for="ail-model">Model</label>
+              <select id="ail-model" disabled><option value="">Loading…</option></select>
+            </div>
+          </div>
+          <label class="ail-toggle is-off" id="ail-toggle" for="ail-all">
+            <input type="checkbox" id="ail-all" disabled aria-describedby="ail-hint">
+            <span class="ail-switch" aria-hidden="true"></span>
+            <span>Compare the best model of each company</span>
+          </label>
+        </div>
+        <p class="ail-hint" id="ail-hint">The model you choose in the selectors answers.</p>
+
+        <div class="ail-field ail-msg">
+          <label for="ail-text">Your message</label>
+          <textarea id="ail-text" rows="4" maxlength="1000" placeholder="For example: explain cloud computing in three sentences." aria-describedby="ail-chars" disabled></textarea>
+          <div class="ail-meta">
+            <span class="ail-kbd">Ctrl + Enter to send</span>
+            <span class="ail-chars" id="ail-chars">0 / 1000</span>
+          </div>
+        </div>
+
+        <div class="ail-captcha" id="ail-captcha" hidden></div>
+
+        <div class="ail-actions">
+          <button class="btn red" type="submit" id="ail-send" disabled><span id="ail-send-label">Send</span> <span class="arr" aria-hidden="true">→</span></button>
+          <p class="ail-quota" id="ail-quota" hidden>You have <b>3</b> of 3 messages left</p>
+        </div>
+        <p class="ail-status" id="ail-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="ail-result" id="ail-result" aria-live="polite">
+        <p class="ail-empty">Answers will appear here. If you tick «Compare the best model of each company», you can compare them in a carousel.</p>
+      </div>
+
+      <p class="ail-foot"><span>Your message is sent to the provider of the chosen model; this site does not store it. Don't include personal data.</span> <a class="link" href="../#contacto" data-asunto="Automatización e IA">Want to bring AI into your life, project or business? Let's talk →</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <img src="../../assets/logo-atolabs.png" alt="Ato Labs" width="72" height="72" loading="lazy">
+      <p>Digital convergence: technology solutions, automation and training for professionals and businesses.</p>
+    </div>
+    <div class="big" aria-hidden="true">ATO LABS</div>
+    <div class="foot-bottom">
+      <span>© 2026 Antonio Leonardo Pérez Pereira · atoperez.dev</span>
+      <span><a href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/DARKATOV" target="_blank" rel="noopener">GitHub</a> · <a href="https://atolabsofficial.com/" target="_blank" rel="noopener">Ato Labs</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement, nav = $('#nav'), totop = $('#totop');
+  let ticking = false;
+  function onScroll(){
+    const max = root.scrollHeight - innerHeight, y = scrollY;
+    root.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+    nav.classList.toggle('scrolled', y > 20);
+    totop.classList.toggle('show', y > innerHeight * .8);
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  addEventListener('resize', onScroll); onScroll();
+  totop.onclick = () => scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  $$('.reveal').forEach(el => io.observe(el));
+  const mm = $('#mmenu'), mb = $('#menuBtn');
+  function menu(open){ mm.classList.toggle('open', open); mm.setAttribute('aria-hidden', !open);
+    mb.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; }
+  mb.onclick = () => menu(true); $('#menuClose').onclick = () => menu(false);
+  $$('#mmenu a').forEach(a => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', e => { if(e.key === 'Escape' && mm.classList.contains('open')) menu(false); });
+})();
+</script>
+<script src="../../assets/ai-lab.config.js"></script><script src="../../assets/ai-lab.js" defer></script>
+</body>
+</html>

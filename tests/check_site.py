@@ -11,9 +11,10 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent / "site"
-SECTIONS = ["inicio", "perfil", "ruta", "soluciones", "proyectos", "investigacion", "laboratorio-ia",
-            "experiencia", "formacion", "academy", "contacto"]
-PROJECTS = ["kalkulathor", "meteo", "pokedex", "contacts-api", "python", "tareas-django", "contador", "palabras"]
+SECTIONS = ["inicio", "perfil", "trayectoria", "soluciones", "proyectos", "investigacion", "laboratorio-ia",
+            "formacion", "contacto"]
+FEATURED = ["kalkulathor", "contacts-api", "pokedex", "tareas-django"]  # con captura, en el carrusel
+PROJECTS = FEATURED + ["meteo", "python", "contador", "palabras"]  # el resto, en «Ver los otros 4»
 DECKS = {"ciberseguridad": 12, "aplicaciones": 13, "web": 13, "automatizacion": 13}
 TEXT_EXT = {".html", ".css", ".js", ".txt", ".md", ""}
 # Anything shaped like a provider API key must never ship in the static site.
@@ -49,6 +50,8 @@ def main() -> int:
         if f'id="{sid}"' not in html:
             errors.append(f"falta sección #{sid}")
 
+    if 'id="academy"' in html or "Academy" in html:
+        errors.append("la sección Academy se retiró (#14)")
     if 'class="banner"' in html:
         errors.append("queda el banner de vista previa")
 
@@ -74,9 +77,12 @@ def main() -> int:
             errors.append(f"ruta absoluta: {ref}")
         elif not re.match(r"^(https?:|mailto:)", ref) and not (ROOT / ref).exists():
             errors.append(f"enlace roto: {ref}")
-    for slug in PROJECTS:
+    for slug in FEATURED:
         if f'assets/proyectos/{slug}.webp' not in html:
-            errors.append(f"falta la tarjeta del proyecto {slug}")
+            errors.append(f"falta la captura del proyecto destacado {slug}")
+    for slug in PROJECTS:
+        if f'data-proj="{slug}"' not in html:
+            errors.append(f"falta el proyecto {slug}")
     if html.count('class="proj-date"') != len(PROJECTS):
         errors.append("cada proyecto debe mostrar su fecha de creación")
     if 'id="inicios-pre-ia"' not in html:
@@ -106,8 +112,8 @@ def main() -> int:
             if f'id="{sid}"' not in en_html:
                 errors.append(f"en: falta sección #{sid}")
         for slug in PROJECTS:
-            if f'assets/proyectos/{slug}.webp' not in en_html:
-                errors.append(f"en: falta la tarjeta del proyecto {slug}")
+            if f'data-proj="{slug}"' not in en_html:
+                errors.append(f"en: falta el proyecto {slug}")
         for ref in set(re.findall(r'(?:src|href)="([^"#]+)"', en_html)):
             if ref.startswith("/"):
                 errors.append(f"en: ruta absoluta: {ref}")
@@ -129,6 +135,29 @@ def main() -> int:
             for pat in KEY_PATTERNS:
                 if pat.search(text):
                     errors.append(f"posible clave de API en {rel}")
+
+    # AI lab: own page per language, teaser on the home page
+    for rel, lang, other in (("lab/index.html", "es", "en"), ("en/lab/index.html", "en", "es")):
+        lab = ROOT / rel
+        if not lab.exists():
+            errors.append(f"falta site/{rel} (laboratorio de IA)")
+            continue
+        lab_html = lab.read_text(encoding="utf-8")
+        if f'<html lang="{lang}"' not in lab_html:
+            errors.append(f"{rel}: debe declarar lang=\"{lang}\"")
+        for needle in ('id="ail"', 'id="ail-form"', "ai-lab.config.js", "ai-lab.js", "ai-lab.css", f'hreflang="{other}"'):
+            if needle not in lab_html:
+                errors.append(f"{rel}: falta {needle}")
+        for ref in set(re.findall(r'(?:src|href)="([^"#]+)"', lab_html)):
+            if ref.startswith("/"):
+                errors.append(f"{rel}: ruta absoluta: {ref}")
+            elif not re.match(r"^(https?:|mailto:)", ref) and not (lab.parent / ref).resolve().exists():
+                errors.append(f"{rel}: enlace roto: {ref}")
+    for name, page in (("index.html", html), ("en/index.html", en_html if en.exists() else "")):
+        if 'href="lab/"' not in page:
+            errors.append(f"{name}: falta el enlace al laboratorio (lab/)")
+        if 'id="ail"' in page:
+            errors.append(f"{name}: el widget del laboratorio vive ahora en lab/")
 
     if errors:
         print("FAIL:\n  " + "\n  ".join(sorted(set(errors))))
