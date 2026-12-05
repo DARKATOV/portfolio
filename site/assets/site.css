@@ -134,36 +134,24 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 @media (max-width:860px){.roles{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.roles{grid-template-columns:1fr}}
 
-/* ---------- route (ruta tecnológica) ---------- */
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.kind{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--ink-3);color:#dbdbdb;background:var(--ink-2)}
+/* ---------- trayectoria (línea de tiempo compacta) ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.kind{display:inline-flex;align-items:center;gap:6px;font:600 10px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border:1px solid var(--ink-3);color:#dbdbdb;background:var(--ink-2);vertical-align:3px}
 .kind::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--muted))}
 .k-form{--c:#9a9aa3}.k-cert{--c:#f5c542}.k-inv{--c:#4fb6ff}.k-job{--c:#5ee08a}.k-free{--c:var(--red)}.k-ai{--c:#c084fc}
-.route{position:relative;margin-top:52px;display:grid;gap:26px}
-.route::before,.route::after{content:"";position:absolute;left:50%;top:0;width:2px;transform:translateX(-50%)}
-.route::before{bottom:0;background:var(--ink-3)}
-.route::after{height:calc(var(--rp,0) * 100%);background:var(--red);box-shadow:0 0 14px rgba(215,20,31,.7)}
-.stage{position:relative;width:calc(50% - 44px);background:var(--ink);border:1px solid var(--ink-3);padding:22px 24px;transition:border-color .35s,transform .45s var(--ease),box-shadow .45s}
-.stage:nth-child(odd){justify-self:start}
-.stage:nth-child(even){justify-self:end}
-.stage::before{content:"";position:absolute;top:26px;width:14px;height:14px;background:var(--ink);border:3px solid var(--red);transform:rotate(45deg);transition:background .3s}
-.stage:nth-child(odd)::before{right:-53px}
-.stage:nth-child(even)::before{left:-53px}
-.stage:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 20px 44px rgba(0,0,0,.4)}
-.stage:hover::before,.stage.now::before{background:var(--red)}
-.stage.now{border-color:var(--red)}
-.stage .yr{font:800 13px/1 var(--display);letter-spacing:.12em;color:var(--red)}
-.stage .step{float:right;font:800 12px/1 var(--display);color:var(--muted-2)}
-.stage h3{font-size:19px;margin:10px 0 6px}
-.stage p{color:var(--muted);font-size:15px}
-.stage .kinds{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-@media (max-width:760px){
-  .route::before,.route::after{left:8px;transform:none}
-  .stage{width:auto;margin-left:34px}
-  .stage:nth-child(odd)::before,.stage:nth-child(even)::before{left:-35px;right:auto}
-}
+.kinds{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:6px}
 .emp{display:inline-block;margin-left:8px;vertical-align:1px;font:700 10px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border:1px solid var(--ink-3);color:#dbdbdb}
 .emp.free{background:var(--red);border-color:var(--red);color:#fff}
+.tl-other{margin-top:36px;color:var(--muted);font-size:14px;max-width:760px}
+
+/* ---------- desplegables ---------- */
+details.more{margin-top:14px}
+details.more>summary{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font:700 14px/1.4 var(--body);color:var(--red)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;font-size:15px;line-height:1;transition:transform .3s var(--ease)}
+details.more[open]>summary::before{content:"−";transform:rotate(180deg)}
+details.more>summary:hover{text-decoration:underline;text-underline-offset:4px}
+.more-note{color:var(--muted);font-size:14px;margin-top:12px}
 
 /* ---------- light sections ---------- */
 .light{background:var(--paper);color:#1b1b1e;border-left:10px solid var(--red)}
@@ -282,17 +270,20 @@ nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1)}
 @media (max-width:760px){.crypto{grid-template-columns:1fr;justify-items:start;gap:28px}.medal-wrap{width:190px;height:190px}.medal{width:140px;height:140px}.medal b{font-size:46px}}
 
 /* ---------- timeline ---------- */
-.tl{position:relative;margin-top:48px;border-left:2px solid var(--ink-3);padding-left:30px;display:grid;gap:44px}
+.tl{position:relative;margin-top:40px;border-left:2px solid var(--ink-3);padding-left:30px;display:grid;gap:26px;list-style:none}
 .tl::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:calc(var(--tp,0) * 100%);background:var(--red);box-shadow:0 0 12px rgba(215,20,31,.7)}
-.tl .item{position:relative}
+.tl .item{position:relative;display:grid;grid-template-columns:190px 1fr;column-gap:28px}
+.tl .item>*{grid-column:2}
+.tl .item>.when{grid-column:1;grid-row:1/span 4;padding-top:4px}
+@media (max-width:760px){.tl .item{display:block}.tl .item>.when{display:block}}
 .tl .item::before{content:"";position:absolute;left:-39px;top:5px;width:16px;height:16px;background:var(--ink);border:3px solid var(--red);transition:transform .4s var(--ease)}
 .tl .item:hover::before{transform:rotate(45deg)}
 .tl .item.now::before{background:var(--red);box-shadow:0 0 0 0 rgba(215,20,31,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 12px rgba(215,20,31,0)}100%{box-shadow:0 0 0 0 rgba(215,20,31,0)}}
-.tl .when{font:600 12px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.tl h3{font-size:21px;margin:10px 0 2px}
+.tl .when{font:600 11px/1.5 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.tl h3{font-size:19px;margin:0 0 2px}
 .tl .org{color:var(--red);font-weight:600}
-.tl p{color:#c9c9cf;margin-top:8px;max-width:760px}
+.tl p{color:#c9c9cf;margin-top:4px;max-width:760px;font-size:15px}
 .tl .tags{margin-top:12px}
 .tl .tag{background:var(--ink-2);border-color:var(--ink-3);color:#dbdbdb}
 .other{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}

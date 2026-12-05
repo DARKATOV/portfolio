@@ -11,8 +11,8 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent / "site"
-SECTIONS = ["inicio", "perfil", "ruta", "soluciones", "proyectos", "investigacion", "laboratorio-ia",
-            "experiencia", "formacion", "academy", "contacto"]
+SECTIONS = ["inicio", "perfil", "trayectoria", "soluciones", "proyectos", "investigacion", "laboratorio-ia",
+            "formacion", "academy", "contacto"]
 PROJECTS = ["kalkulathor", "meteo", "pokedex", "contacts-api", "python", "tareas-django", "contador", "palabras"]
 DECKS = {"ciberseguridad": 12, "aplicaciones": 13, "web": 13, "automatizacion": 13}
 TEXT_EXT = {".html", ".css", ".js", ".txt", ".md", ""}
