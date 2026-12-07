@@ -4,6 +4,7 @@ Personal terms that must never be published are NOT stored in this public
 repo. They are read from tests/private-terms.txt (git-ignored, one term per
 line) and/or the PRIVATE_TERMS environment variable (newline separated).
 """
+import json
 import os
 import pathlib
 import re
@@ -79,6 +80,20 @@ def main() -> int:
                 errors.append(f"falta assets/{key}/{i:02d}.jpg")
         if not (ROOT / "assets" / f"{key}.pdf").exists():
             errors.append(f"falta assets/{key}.pdf")
+
+    # NFC contact page: never indexed, data only as ciphertext
+    card = ROOT / "card-personal-contact"
+    if card.exists():
+        page = (card / "index.html").read_text(encoding="utf-8")
+        if 'name="robots" content="noindex' not in page:
+            errors.append("card-personal-contact sin noindex")
+        if "card-personal-contact" in html:
+            errors.append("index.html enlaza la página privada de contacto")
+        enc = card / "contact.enc.json"
+        if not enc.exists():
+            errors.append("falta card-personal-contact/contact.enc.json")
+        elif set(json.loads(enc.read_text(encoding="utf-8"))) != {"v", "iv", "ct"}:
+            errors.append("contact.enc.json no tiene el formato cifrado esperado")
 
     for path in ROOT.rglob("*"):
         rel = path.relative_to(ROOT).as_posix()
