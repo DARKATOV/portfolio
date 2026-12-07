@@ -1,3 +1,6 @@
 tests/private-terms.txt
 .claude/
 __pycache__/
+
+# Datos de contacto en claro y clave NFC: nunca al repo
+private/

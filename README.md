@@ -14,3 +14,19 @@ Web personal de Antonio Leonardo (Ato) Pérez Pereira, con el estilo de [Ato Lab
 python -m http.server 8000 -d site
 python tests/check_site.py
 ```
+
+## Tarjeta NFC · `/card-personal-contact/`
+
+Página privada para guardar el contacto (.vcf), solo accesible desde el chip NFC de la tarjeta.
+
+- Los datos viven en `private/contacto.json` (git-ignored) y se publican **cifrados** (AES-GCM)
+  en `site/card-personal-contact/contact.enc.json`.
+- La clave está en `private/nfc-key.txt` (git-ignored) y solo se graba en el chip, en el fragmento
+  de la URL (`#k=…`), que el navegador nunca envía al servidor. Sin clave la página no muestra nada.
+- `noindex` y sin enlaces desde la web; el check falla si `index.html` la enlaza.
+
+```bash
+cp private/contacto.example.json private/contacto.json   # rellenar email, teléfono, WhatsApp
+node tools/encrypt-contact.mjs            # cifra con la clave actual e imprime la URL del chip
+node tools/encrypt-contact.mjs --rotate   # clave nueva: hay que reprogramar los chips
+```
