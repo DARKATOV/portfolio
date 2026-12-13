@@ -55,7 +55,11 @@ Objetivo de la v2.2 (milestone «Home compacta»): que la portada se lea en ~10 
   experiencia): 10 entradas con fecha, tipo, organización y una línea. El bloque «Inicios · antes de la IA»
   (`#inicios-pre-ia`) va plegado dentro de la entrada 2021 – 2023.
 - **Soluciones:** 4 presentaciones comerciales completas (ciberseguridad, aplicaciones, web,
-  automatización) en visor página a página + PDF.
+  automatización) en visor página a página + PDF. Debajo, **planes para pymes y autónomos** (`#planes`,
+  `data-plan` = `presencia`, `atencion`, `asistente-ia`): alta única + cuota mensual, sin IVA, y una nota de
+  condiciones ajustadas para asociaciones, centros educativos y entidades sin ánimo de lucro (sin porcentaje
+  publicado). El botón de cada plan rellena el asunto «Plan para pymes y autónomos» del formulario.
+  Cuando Ato Labs tenga web comercial, los precios se moverán allí y el portfolio enlazará a ella.
 - **Investigación (3 tarjetas):** informe 2026 (GMAO + IA sobre Google), proyecto de grado 2020
   (USB, Sobresaliente) y **Byteball Project · Team 36 · 4.º premio (2018)**. Las vistas previas (3 páginas por
   documento, con marca de agua) y el detalle van en el desplegable de cada tarjeta.
