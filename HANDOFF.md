@@ -1,7 +1,7 @@
 # HANDOFF · atoperez.dev
 
 Documento de traspaso para cualquier persona o asistente de IA que continúe este proyecto.
-Léelo entero antes de tocar nada. Estado a **5 de diciembre de 2026** (portada compacta de ~9.500 px, laboratorio de IA en su propia página `/lab`, 6 proveedores de IA activos, versión en inglés, CV de una página y vistas previas sociales).
+Léelo entero antes de tocar nada. Estado a **23 de diciembre de 2026** (sin servicios ni planes, que viven en atolabsofficial.com; fondo de puntos animado; portada compacta de ~8.700 px, laboratorio de IA en su propia página `/lab`, 6 proveedores de IA activos, versión en inglés, CV de una página y vistas previas sociales).
 
 ---
 
@@ -46,7 +46,7 @@ docs/social-previews/  PNG de vista previa social de 10 repos (`_src/` = captura
 
 ## 3. Contenido de la web (secciones, en orden)
 
-`inicio` · `perfil` · `trayectoria` · `soluciones` · `proyectos` · `investigacion` · `formacion` · `laboratorio-ia` · `contacto`
+`inicio` · `perfil` · `trayectoria` · `proyectos` · `investigacion` · `formacion` · `laboratorio-ia` · `contacto`
 
 Objetivo de la v2.2 (milestone «Home compacta»): que la portada se lea en ~10 pantallas. Lo largo va en desplegables
 (`<details class="more">`) o en su propia página. Antes de añadir una sección nueva, valora si cabe en una existente.
@@ -54,12 +54,14 @@ Objetivo de la v2.2 (milestone «Home compacta»): que la portada se lea en ~10 
 - **Trayectoria** (`#trayectoria`): una sola línea de tiempo compacta (fusiona la antigua ruta tecnológica y la
   experiencia): 10 entradas con fecha, tipo, organización y una línea. El bloque «Inicios · antes de la IA»
   (`#inicios-pre-ia`) va plegado dentro de la entrada 2021 – 2023.
-- **Soluciones:** 4 presentaciones comerciales completas (ciberseguridad, aplicaciones, web,
-  automatización) en visor página a página + PDF. Debajo, **planes para pymes y autónomos** (`#planes`,
-  `data-plan` = `presencia`, `atencion`, `asistente-ia`): alta única + cuota mensual, sin IVA, y una nota de
-  condiciones ajustadas para asociaciones, centros educativos y entidades sin ánimo de lucro (sin porcentaje
-  publicado). El botón de cada plan rellena el asunto «Plan para pymes y autónomos» del formulario.
-  Cuando Ato Labs tenga web comercial, los precios se moverán allí y el portfolio enlazará a ella.
+- **Servicios y planes:** retirados. Las presentaciones, los precios y los planes para pymes viven en
+  **atolabsofficial.com** (repo `atolabs-web`); aquí solo queda el enlace al final de «Perfil» (`.biz`). El check
+  impide que vuelvan. Los 4 PDF siguen en `site/assets/*.pdf` para no romper los enlaces ya enviados a clientes.
+- **Fondo animado** (`assets/fondo.js`): puntos que flotan y forman una figura en cada sección. Cada hueco es un
+  `<i class="fig" data-figura="sistema|espiral|codigo|lupa|sobre">`. Sin dependencias; con movimiento reducido
+  se dibuja un solo fotograma.
+- **Color:** el rojo es solo acento (botón principal, palabra rotatoria, subrayados, puntos y estado actual). Nada de
+  paneles ni fondos rojos.
 - **Investigación (3 tarjetas):** informe 2026 (GMAO + IA sobre Google), proyecto de grado 2020
   (USB, Sobresaliente) y **Byteball Project · Team 36 · 4.º premio (2018)**. Las vistas previas (3 páginas por
   documento, con marca de agua) y el detalle van en el desplegable de cada tarjeta.
@@ -67,7 +69,7 @@ Objetivo de la v2.2 (milestone «Home compacta»): que la portada se lea en ~10 
 - **Laboratorio de IA:** en la portada solo hay un anuncio (`#laboratorio-ia`) con los logos y el botón a `lab/`;
   el widget vive en `site/lab/` y `site/en/lab/`. Ver sección 4.
 - **Academy:** retirada (#14). La formación se ofrece desde Ato Labs.
-- **Foto de perfil:** `assets/ato-perez-400|800.webp` (WebP, `srcset`), en el panel rojo del hero (`.me`).
+- **Foto de perfil:** `assets/ato-perez-400|800.webp` (WebP, `srcset`), en el panel lateral del hero (`.me`).
 - **Contacto:** formulario Web3Forms con hCaptcha; el email del propietario NO aparece en el código.
 
 ### Sección Proyectos
@@ -190,7 +192,8 @@ con mes y año de creación del repo y enlace al commit original en GitHub. Est�
 | #39 | Sincronización del HANDOFF con el estado actual | #38 |
 | #41 | Laboratorio v2: mejor modelo por compañía, tokens, coste y logos (recuperado de `claude/busy-mccarthy-erzwaq`) | #16 #17 #18 #19 |
 | #43 | CV de una página con el diseño de la web (HTML + Chrome) y web alineada con el CV: Tech Lead, perfil full stack, inglés B1/B2 | #42 |
-| este | Portada compacta (de ~16.000 a ~9.500 px): trayectoria única, 4 proyectos destacados, investigación y formación en tarjetas, sin Academy, laboratorio en `/lab`, foto de perfil, campo «¿Cuál?» oculto | #44 #45 #46 #14 #47 #20 #48 #49 |
+| #54 y anteriores | Portada compacta (de ~16.000 a ~9.500 px): trayectoria única, 4 proyectos destacados, investigación y formación en tarjetas, sin Academy, laboratorio en `/lab`, foto de perfil, campo «¿Cuál?» oculto | #44 #45 #46 #14 #47 #20 #48 #49 |
+| este | Menos rojo, fondo de puntos animado y servicios/planes trasladados a atolabsofficial.com | — |
 
 Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfolio/milestone/1),
 **Portfolio v2.1 · Proyectos** (https://github.com/DARKATOV/portfolio/milestone/2) y
