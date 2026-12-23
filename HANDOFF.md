@@ -192,7 +192,9 @@ con mes y año de creación del repo y enlace al commit original en GitHub. Est�
 | #39 | Sincronización del HANDOFF con el estado actual | #38 |
 | #41 | Laboratorio v2: mejor modelo por compañía, tokens, coste y logos (recuperado de `claude/busy-mccarthy-erzwaq`) | #16 #17 #18 #19 |
 | #43 | CV de una página con el diseño de la web (HTML + Chrome) y web alineada con el CV: Tech Lead, perfil full stack, inglés B1/B2 | #42 |
-| #54 y anteriores | Portada compacta (de ~16.000 a ~9.500 px): trayectoria única, 4 proyectos destacados, investigación y formación en tarjetas, sin Academy, laboratorio en `/lab`, foto de perfil, campo «¿Cuál?» oculto | #44 #45 #46 #14 #47 #20 #48 #49 |
+| #50 | Portada compacta (de ~16.000 a ~9.500 px): trayectoria única, 4 proyectos destacados, investigación y formación en tarjetas, sin Academy, laboratorio en `/lab`, foto de perfil, campo «¿Cuál?» oculto | #44 #45 #46 #14 #47 #20 #48 #49 |
+| #52 | Página de contacto privada para la tarjeta NFC | — |
+| #54 | Planes para pymes con alta y cuota mensual | — |
 | este | Menos rojo, fondo de puntos animado y servicios/planes trasladados a atolabsofficial.com | — |
 
 Milestones: **Portfolio v2 · atoperez.dev** (https://github.com/DARKATOV/portfolio/milestone/1),
