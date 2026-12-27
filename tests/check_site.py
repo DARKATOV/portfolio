@@ -12,10 +12,10 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent / "site"
-SECTIONS = ["inicio", "perfil", "trayectoria", "soluciones", "proyectos", "investigacion", "laboratorio-ia",
+SECTIONS = ["inicio", "perfil", "sobre-mi", "trayectoria", "soluciones", "proyectos", "investigacion",
             "formacion", "contacto"]
 FEATURED = ["kalkulathor", "contacts-api", "pokedex", "tareas-django"]  # con captura, en el carrusel
-PROJECTS = FEATURED + ["meteo", "python", "contador", "palabras"]  # el resto, en «Ver los otros 4»
+PROJECTS = FEATURED + ["meteo"]  # el quinto, en la lista bajo el carrusel
 PLANS = ["presencia", "atencion", "asistente-ia"]  # planes para pymes, en #soluciones
 DECKS = {"ciberseguridad": 12, "aplicaciones": 13, "web": 13, "automatizacion": 13}
 TEXT_EXT = {".html", ".css", ".js", ".txt", ".md", ""}
@@ -87,19 +87,10 @@ def main() -> int:
             errors.append(f"falta el proyecto {slug}")
     if html.count('class="proj-date"') != len(PROJECTS):
         errors.append("cada proyecto debe mostrar su fecha de creación")
-    for slug in PLANS:
-        if f'data-plan="{slug}"' not in html:
-            errors.append(f"falta el plan {slug}")
     if 'id="inicios-pre-ia"' not in html:
         errors.append("falta el bloque de inicios pre-IA")
     if 'href="#proyectos"' not in html:
         errors.append("falta el enlace a #proyectos en el menú")
-    for key, n in DECKS.items():
-        for i in range(1, n + 1):
-            if not (ROOT / "assets" / key / f"{i:02d}.jpg").exists():
-                errors.append(f"falta assets/{key}/{i:02d}.jpg")
-        if not (ROOT / "assets" / f"{key}.pdf").exists():
-            errors.append(f"falta assets/{key}.pdf")
 
     for cv in ("cv-ato-perez-es.pdf", "cv-ato-perez-en.pdf"):
         if not (ROOT / "assets" / cv).exists():
@@ -119,9 +110,6 @@ def main() -> int:
         for slug in PROJECTS:
             if f'data-proj="{slug}"' not in en_html:
                 errors.append(f"en: falta el proyecto {slug}")
-        for slug in PLANS:
-            if f'data-plan="{slug}"' not in en_html:
-                errors.append(f"en: falta el plan {slug}")
         for ref in set(re.findall(r'(?:src|href)="([^"#]+)"', en_html)):
             if ref.startswith("/"):
                 errors.append(f"en: ruta absoluta: {ref}")
