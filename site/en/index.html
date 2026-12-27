@@ -35,14 +35,12 @@
       <span><b>ATO PÉREZ</b><small>ATO LABS</small></span>
     </a>
     <ul>
-      <li><a href="#perfil">Profile</a></li>
+      <li><a href="#sobre-mi">About me</a></li>
       <li><a href="#trayectoria">Career</a></li>
       <li><a href="#soluciones">Solutions</a></li>
       <li><a href="#proyectos">Projects</a></li>
-      <li><a href="#investigacion">Research</a></li>
-      <li><a href="#formacion">Education</a></li>
       <li><a href="lab/">AI Lab</a></li>
-      <li><a href="#contacto">Contact</a></li>
+      <li><a class="nav-cta" href="#contacto">Contact</a></li>
       <li><a class="lang-switch" href="../" hreflang="es" lang="es" aria-label="Versión en español">ES</a></li>
     </ul>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu"><span class="dots"><i></i><i></i><i></i></span>Menu</button>
@@ -51,12 +49,10 @@
 
 <div class="mmenu" id="mmenu" aria-hidden="true">
   <button class="close" id="menuClose" aria-label="Close menu">×</button>
-  <a href="#perfil" style="--i:0">Profile</a>
+  <a href="#sobre-mi" style="--i:0">About me</a>
   <a href="#trayectoria" style="--i:1">Career</a>
   <a href="#soluciones" style="--i:2">Solutions</a>
   <a href="#proyectos" style="--i:3">Projects</a>
-  <a href="#investigacion" style="--i:4">Research</a>
-  <a href="#formacion" style="--i:5">Education</a>
   <a href="lab/" style="--i:6">AI Lab</a>
   <a href="#contacto" style="--i:7">Contact</a>
   <a href="../" hreflang="es" lang="es" style="--i:8">Español</a>
@@ -77,6 +73,7 @@
     <div class="meta fade" style="--d:1.25s">SANTIAGO DE COMPOSTELA · ON SITE IN GALICIA AND REMOTE ACROSS SPAIN</div>
     <div class="btns fade" style="--d:1.4s">
       <a class="btn red" href="#soluciones">See solutions <span class="arr">→</span></a>
+      <a class="btn" href="lab/">AI Lab ↗</a>
       <a class="btn" href="#contacto">Contact me</a>
       <a class="btn" href="../assets/cv-ato-perez-en.pdf" download>Download CV</a>
       <a class="btn" href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -102,7 +99,42 @@
   </div>
 </div>
 
-<section id="perfil">
+<section class="story" id="historia" data-story aria-label="What I do" style="--n:4">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cue" aria-hidden="true">Scroll ↓</div>
+    <div class="panels">
+      <div class="panel" data-shape="sphere">
+        <span class="eyebrow">Engineering</span>
+        <h2>I first understand how your business works.</h2>
+        <p>Industrial and software engineer: from the process to the system that supports it.</p>
+      </div>
+      <div class="panel" data-shape="cube">
+        <span class="eyebrow">Cybersecurity</span>
+        <h2>I protect what matters.</h2>
+        <p>Audits, hardening and secure development, with AI-assisted analysis and reports you can read.</p>
+      </div>
+      <div class="panel" data-shape="torus">
+        <span class="eyebrow">Artificial intelligence</span>
+        <h2>Assistants that know your business.</h2>
+        <p>Make and n8n flows with models from Anthropic, Google and OpenAI, always supervised.</p>
+        <a class="link" href="lab/">Try the AI lab →</a>
+      </div>
+      <div class="panel" data-shape="wave">
+        <span class="eyebrow">Data and automation</span>
+        <h2>The repetitive work, done before you arrive.</h2>
+        <p>Connected data, reports and processes that run on their own, on Google's cloud.</p>
+        <a class="link" href="#soluciones">See the services →</a>
+      </div>
+    </div>
+    <div class="srail" aria-hidden="true"><button type="button" aria-label="Panel 1" aria-current="false"></button><button type="button" aria-label="Panel 2" aria-current="false"></button><button type="button" aria-label="Panel 3" aria-current="false"></button><button type="button" aria-label="Panel 4" aria-current="false"></button></div>
+  </div>
+</section>
+
+<section id="sobre-mi" class="grid-bg">
+  <div class="wrap">
+  <div class="tabs reveal" role="tablist"><button class="tab" role="tab" id="tab-perfil" data-tab="perfil" aria-controls="perfil" aria-selected="true" tabindex="0">What I do</button><button class="tab" role="tab" id="tab-investigacion" data-tab="investigacion" aria-controls="investigacion" aria-selected="false" tabindex="-1">Research</button><button class="tab" role="tab" id="tab-formacion" data-tab="formacion" aria-controls="formacion" aria-selected="false" tabindex="-1">Education</button></div>
+<div class="tabpanel" id="perfil" role="tabpanel" aria-labelledby="tab-perfil">
   <div class="wrap">
     <span class="eyebrow reveal">What I do</span>
     <h2 class="reveal">From the problem to the system<br><span class="grey">that solves it.</span></h2>
@@ -115,6 +147,87 @@
       <div class="role reveal" style="--i:1"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h11l-1.5 3.5L15 11H4"/></svg><span class="n">05</span></div><h3>Project design and management</h3><p>Project lead and tech lead: scope, technical feasibility, planning and coordination through delivery.</p></div>
       <div class="role reveal" style="--i:2"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="n">06</span></div><h3>Cybersecurity</h3><p>Audits, hardening and secure development, with AI-assisted analysis and reports people can understand.</p></div>
     </div>
+  </div>
+</div>
+<div class="tabpanel" id="investigacion" role="tabpanel" aria-labelledby="tab-investigacion" hidden>
+  <div class="wrap">
+    <span class="eyebrow reveal">Research</span>
+    <h2 class="reveal">Applied research<br><span class="grey">since university.</span></h2>
+    <p class="lead reveal">A line of work that began with my 2020 degree project and is still alive: accessible technology for maintenance management, now with AI. And, even earlier, crypto technology: the Byteball Byte as a local university currency.</p>
+    <div class="rs-grid">
+      <article class="rs reveal" style="--i:0">
+        <span class="eyebrow">Report · 2026</span>
+        <h3>AI-assisted maintenance management on Google's cloud</h3>
+        <p>A proposal for SMEs to manage maintenance with Google services and supervised AI, with costs checked against commercial CMMS products.</p>
+        <ul class="mini"><li><b>0 €</b> in licenses</li><li><b>3</b> scenarios</li><li><b>118</b> pages</li></ul>
+        <details class="more"><summary>See preview</summary>
+          <div class="pages3">
+            <figure data-thesis="0" role="button" tabindex="0" aria-label="Enlarge cover"><img src="../assets/tesis-p1.jpg" alt="Report cover" loading="lazy"><figcaption>Cover</figcaption></figure>
+            <figure data-thesis="1" role="button" tabindex="0" aria-label="Enlarge reference architecture"><img src="../assets/tesis-p47.jpg" alt="System reference architecture" loading="lazy"><figcaption>Reference architecture</figcaption></figure>
+            <figure data-thesis="2" role="button" tabindex="0" aria-label="Enlarge cost comparison"><img src="../assets/tesis-p57.jpg" alt="Cost comparison with commercial CMMS" loading="lazy"><figcaption>Costs compared with commercial CMMS</figcaption></figure>
+          </div>
+          <p class="more-note">Copyrighted document (in Spanish). The full report, templates and code are available on request.</p>
+          <p class="more-note"><a class="link" href="#contacto" data-asunto="Información general">Request the report →</a></p>
+        </details>
+      </article>
+      <article class="rs reveal" style="--i:1">
+        <span class="eyebrow">Degree project · 2020</span>
+        <h3>A CMMS built with free Google Cloud products</h3>
+        <p>A license-free alternative to commercial CMMS for SMEs, with a prototype and a feasibility study. Universidad Simón Bolívar.</p>
+        <ul class="mini"><li><b>175</b> pages</li><li><b>60 %</b> had never used a CMMS</li><li><b>Outstanding</b>, unanimous</li></ul>
+        <details class="more"><summary>See preview</summary>
+          <div class="pages3">
+            <figure data-thesis2020="0" role="button" tabindex="0" aria-label="Enlarge 2020 cover"><img src="../assets/tesis2020-p1.jpg" alt="Cover of the 2020 degree project" loading="lazy"><figcaption>Cover</figcaption></figure>
+            <figure data-thesis2020="1" role="button" tabindex="0" aria-label="Enlarge work order template"><img src="../assets/tesis2020-p124.jpg" alt="Prototype work order template" loading="lazy"><figcaption>Prototype: work order</figcaption></figure>
+            <figure data-thesis2020="2" role="button" tabindex="0" aria-label="Enlarge feasibility results"><img src="../assets/tesis2020-p148.jpg" alt="Table of feasibility analysis results" loading="lazy"><figcaption>Feasibility results</figcaption></figure>
+          </div>
+          <p class="more-note">Maintenance Engineering · advisor: Prof. Martín Durán · January 2020. The origin of the 2026 report.</p>
+        </details>
+      </article>
+      <article class="rs reveal" style="--i:2">
+        <span class="eyebrow">Byteball · Team 36 · 2018</span>
+        <h3>The Byte as a local university currency</h3>
+        <p>A proposal to use the Byte, a DAG-based cryptocurrency, as the local currency of USB's campus against inflation.</p>
+        <ul class="mini"><li><b>4th</b> prize</li><li><b>58</b> pages</li><li><b>3</b> authors</li></ul>
+        <details class="more"><summary>See details</summary>
+          <ul class="ticks">
+            <li><b>DAG technology</b> (directed acyclic graph) instead of a linear blockchain, for fast, low-cost payments.</li>
+            <li><b>Payments in bytes</b> for local commerce on campus.</li>
+            <li><b>University exchange office</b> between the national currency and the local currency, to avoid the informal market.</li>
+            <li><b>Community study</b> on cryptocurrencies, feasibility analysis and national and international legal grounds.</li>
+          </ul>
+          <p class="more-note"><a class="link" href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">Full document on LinkedIn ↗</a></p>
+        </details>
+      </article>
+    </div>
+  </div>
+</div>
+<div class="tabpanel" id="formacion" role="tabpanel" aria-labelledby="tab-formacion" hidden>
+  <div class="wrap">
+    <span class="eyebrow reveal">Education</span>
+    <h2 class="reveal">Education and certifications</h2>
+    <div class="edu-cards">
+      <div class="edu-card reveal" style="--i:0"><em>2026 <span class="new">NEW</span></em><b><a href="https://cntg.xunta.gal/gl/actividade-realizada/curso/12808" target="_blank" rel="noopener">Google Cloud DevOps Engineer ↗</a></b><span>CNTG · Centro de Novas Tecnoloxías de Galicia · 1st edition</span></div>
+      <div class="edu-card reveal" style="--i:1"><em>2013 – 2019</em><b>Industrial Maintenance Engineering</b><span>Universidad Simón Bolívar · President of the AIM</span></div>
+      <div class="edu-card reveal" style="--i:2"><em>2024</em><b>PCAP – Certified Associate in Python Programming</b><span>CNTG / CAS Training</span></div>
+      <div class="edu-card reveal" style="--i:3"><em>2020 – 2021</em><b>Full Stack Developer</b><span>MigraCode Barcelona</span></div>
+    </div>
+    <details class="more reveal"><summary>See the 6 certifications</summary>
+      <ul class="edu-list">
+          <li><div><b>Big Data Architecture</b><span>SEPE</span></div><em>2024</em></li>
+          <li><div><b>AI Applied to Business</b><span>SEPE</span></div><em>2023</em></li>
+          <li><div><b>Advanced Databases</b><span>SEPE</span></div><em>2023</em></li>
+          <li><div><b>Big Data and Business Intelligence · Big Data and Digital Transformation</b><span>SEPE</span></div><em>2023</em></li>
+          <li><div><b>Python Total · Data Analysis with Excel</b><span>Udemy · SEPE</span></div><em>2023</em></li>
+          <li><div><b>Coding Fundamentals I and II</b><span>Google</span></div><em>2021</em></li>
+      </ul>
+    </details>
+    <div class="chips reveal">
+      <span class="tag">Python</span><span class="tag">C++</span><span class="tag">Google Cloud</span><span class="tag">Google Workspace</span><span class="tag">Apps Script</span><span class="tag">Firebase</span><span class="tag">Docker</span><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">NestJS</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Django</span><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Make</span><span class="tag">n8n</span><span class="tag">Scrapy</span><span class="tag">Celery</span><span class="tag">Big Data</span><span class="tag">BI</span><span class="tag">Git</span><span class="tag">OWASP</span>
+    </div>
+    <p class="muted reveal" style="margin-top:20px;font-size:14px">Languages: Spanish (native) · English (B1 certified, B2 in progress)</p>
+  </div>
+</div>
   </div>
 </section>
 
@@ -155,7 +268,7 @@
         <span class="org">ProOil de México</span>
         <p>Operations management app for Windows, Android and iOS with Flutter: one codebase, three platforms, before generative AI.</p>
       </li>
-      <li class="item reveal">
+      <li class="item tl-extra reveal">
         <span class="when">2021 – 2023</span>
         <h3>Data and my first own projects <span class="kinds"><span class="kind k-cert">Certification</span><span class="kind k-form">Education</span></span></h3>
         <span class="org">SQL, MySQL and PostgreSQL</span>
@@ -173,117 +286,92 @@
       </ul>
         </details>
       </li>
-      <li class="item reveal">
+      <li class="item tl-extra reveal">
         <span class="when">Dec 2020 – Sep 2021 · Barcelona</span>
         <h3>Full stack training <span class="kinds"><span class="kind k-form">Education</span></span></h3>
         <span class="org">MigraCode Barcelona</span>
         <p>JavaScript, React, Node.js and SQL, with a real project: the website of SOS Racisme Barcelona.</p>
       </li>
-      <li class="item reveal">
+      <li class="item tl-extra reveal">
         <span class="when">2019 – 2020</span>
         <h3>The cloud: degree project <span class="kinds"><span class="kind k-inv">Research</span></span></h3>
         <span class="org">Universidad Simón Bolívar</span>
         <p>Maintenance management system on Google's cloud products. Graded Outstanding, unanimously; <a class="link" href="#investigacion">see research</a>.</p>
       </li>
-      <li class="item reveal">
+      <li class="item tl-extra reveal">
         <span class="when">2018</span>
         <h3>Crypto: Byteball, 4th prize <span class="kinds"><span class="kind k-inv">Research</span></span></h3>
         <span class="org">Universidad Simón Bolívar · team 36</span>
         <p>The Byte, built on DAG technology, as a local university currency against inflation.</p>
       </li>
-      <li class="item reveal">
+      <li class="item tl-extra reveal">
         <span class="when">2013 – 2019</span>
         <h3>Engineering, C++ and first remote jobs <span class="kinds"><span class="kind k-form">Education</span><span class="kind k-free">Freelance</span></span></h3>
         <span class="org">Universidad Simón Bolívar · CrowdFlower Inc.</span>
         <p>C++, algorithms and first websites during my degree, alongside independent remote work with data (2016 – 2019).</p>
       </li>
     </ol>
+    <button class="link tl-toggle reveal" type="button" aria-expanded="false" data-more="See the full career" data-less="See less">See the full career ↓</button>
     <p class="tl-other reveal">Also: executive board of the Venezuelan Esports Federation (2018 – present) and maintenance projects advisor at Club Camurí Grande (2015 – 2017).</p>
   </div>
 </section>
 
 <section id="soluciones" class="light">
   <div class="wrap">
-    <span class="eyebrow reveal">Solutions · Ato Labs</span>
-    <h2 class="reveal">Four services for businesses,<br><span class="grey">with clear pricing.</span></h2>
-    <p class="lead reveal">The full presentation of each service, exactly as clients receive it (in Spanish). Open them page by page or download the PDF.</p>
-    <div class="sol-grid">
-      <article class="sol reveal" style="--i:0">
-        <div class="thumb" data-deck="ciberseguridad" role="button" tabindex="0" aria-label="See cybersecurity presentation"><img src="../assets/ciberseguridad/01.jpg" alt="Cover of the cybersecurity presentation" loading="lazy"><span class="over">See presentation →</span><span class="pages">12 pages</span></div>
-        <div class="body">
-          <h3>Cybersecurity</h3>
-          <p>Assess, protect, build securely and respond. Express diagnosis, web, cloud and network audits, and managed plans.</p>
-          <div class="tags"><span class="tag">OWASP</span><span class="tag">Google Workspace</span><span class="tag">M365</span><span class="tag">DevSecOps</span></div>
-          <div class="actions"><button class="link" data-open="ciberseguridad">See presentation →</button><a class="link" href="../assets/ciberseguridad.pdf" download>PDF</a></div>
-        </div>
-      </article>
-      <article class="sol reveal" style="--i:1">
-        <div class="thumb" data-deck="aplicaciones" role="button" tabindex="0" aria-label="See custom applications presentation"><img src="../assets/aplicaciones/01.jpg" alt="Cover of the applications presentation" loading="lazy"><span class="over">See presentation →</span><span class="pages">13 pages</span></div>
-        <div class="body">
-          <h3>Custom applications</h3>
-          <p>Mobile, desktop and web apps for customers, appointments, visits and teams. One codebase for Android, iOS, Windows and macOS.</p>
-          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">APIs</span></div>
-          <div class="actions"><button class="link" data-open="aplicaciones">See presentation →</button><a class="link" href="../assets/aplicaciones.pdf" download>PDF</a></div>
-        </div>
-      </article>
-      <article class="sol reveal" style="--i:0">
-        <div class="thumb" data-deck="web" role="button" tabindex="0" aria-label="See websites and digital presence presentation"><img src="../assets/web/01.jpg" alt="Cover of the web services presentation" loading="lazy"><span class="over">See presentation →</span><span class="pages">13 pages</span></div>
-        <div class="body">
-          <h3>Websites and digital presence</h3>
-          <p>Websites, online shops, digital menus, domain, hosting, Google and SEO + GEO. A single point of contact.</p>
-          <div class="tags"><span class="tag">SEO</span><span class="tag">GEO</span><span class="tag">Hosting</span><span class="tag">Google Business</span></div>
-          <div class="actions"><button class="link" data-open="web">See presentation →</button><a class="link" href="../assets/web.pdf" download>PDF</a></div>
-        </div>
-      </article>
-      <article class="sol reveal" style="--i:1">
-        <div class="thumb" data-deck="automatizacion" role="button" tabindex="0" aria-label="See automation and AI presentation"><img src="../assets/automatizacion/01.jpg" alt="Cover of the automation and AI presentation" loading="lazy"><span class="over">See presentation →</span><span class="pages">13 pages</span></div>
-        <div class="body">
-          <h3>Automation and AI</h3>
-          <p>WhatsApp that answers by itself, emails that sort themselves, invoices that get recorded and data that moves between programs.</p>
-          <div class="tags"><span class="tag">Make</span><span class="tag">n8n</span><span class="tag">Google</span><span class="tag">AI assistants</span></div>
-          <div class="actions"><button class="link" data-open="automatizacion">See presentation →</button><a class="link" href="../assets/automatizacion.pdf" download>PDF</a></div>
-        </div>
-      </article>
+    <span class="eyebrow reveal">Services · Ato Labs</span>
+    <h2 class="reveal">What I do,<br><span class="grey">and the tools I do it with.</span></h2>
+    <p class="lead reveal">Four areas, one single point of contact, from the first meeting to delivery.</p>
+    <div class="cloud reveal" id="skill-cloud">
+      <span class="sk s2" style="--k:0;--d:-0.9s;--t:8.1s">Python</span>
+      <span class="sk s1" style="--k:1;--d:-3.7s;--t:7.3s">Figma</span>
+      <span class="sk s2" style="--k:2;--d:-0.8s;--t:9.4s">WordPress</span>
+      <span class="sk s2" style="--k:3;--d:-5.7s;--t:8.6s">Cloudflare</span>
+      <span class="sk s2" style="--k:4;--d:-4.4s;--t:7.8s">AI assistants</span>
+      <span class="sk s2" style="--k:5;--d:-5.2s;--t:9.8s">OWASP</span>
+      <span class="sk s1" style="--k:6;--d:-4.1s;--t:8.2s">Web audits</span>
+      <span class="sk s1" style="--k:7;--d:-2.4s;--t:7.6s">MySQL</span>
+      <span class="sk s2" style="--k:8;--d:-2.9s;--t:7.6s">n8n</span>
+      <span class="sk s2" style="--k:9;--d:-1.1s;--t:9.9s">DevSecOps</span>
+      <span class="sk s1" style="--k:10;--d:-2.6s;--t:6.4s">One codebase, 4 platforms</span>
+      <span class="sk s3" style="--k:11;--d:-3.6s;--t:6.4s">Cybersecurity</span>
+      <span class="sk s1" style="--k:12;--d:-3.4s;--t:8.1s">WhatsApp</span>
+      <span class="sk s2" style="--k:13;--d:-5.7s;--t:8.5s">Google Workspace</span>
+      <span class="sk s1" style="--k:14;--d:-0.4s;--t:6.8s">Express diagnosis</span>
+      <span class="sk s2" style="--k:15;--d:-2.3s;--t:8.5s">Docker</span>
+      <span class="sk s1" style="--k:16;--d:-5.7s;--t:8.4s">Neon</span>
+      <span class="sk s1" style="--k:17;--d:-2.8s;--t:6.5s">Cloud & network</span>
+      <span class="sk s1" style="--k:18;--d:-2.9s;--t:9.9s">Google Maps</span>
+      <span class="sk s1" style="--k:19;--d:-2.9s;--t:7.2s">Microsoft 365</span>
+      <span class="sk s2" style="--k:20;--d:-0.9s;--t:9.0s">NestJS</span>
+      <span class="sk s1" style="--k:21;--d:-4.4s;--t:7.9s">TypeScript</span>
+      <span class="sk s2" style="--k:22;--d:-4.2s;--t:8.1s">Firebase</span>
+      <span class="sk s1" style="--k:23;--d:-1.2s;--t:9.8s">GEO</span>
+      <span class="sk s1" style="--k:24;--d:-2.2s;--t:8.8s">Digital menus</span>
+      <span class="sk s2" style="--k:25;--d:-5.5s;--t:9.0s">APIs</span>
+      <span class="sk s3" style="--k:26;--d:-1.8s;--t:8.6s">Web & SEO</span>
+      <span class="sk s3" style="--k:27;--d:-0.5s;--t:9.4s">Custom apps</span>
+      <span class="sk s1" style="--k:28;--d:-3.1s;--t:9.6s">Playwright</span>
+      <span class="sk s2" style="--k:29;--d:-2.1s;--t:6.9s">Next.js</span>
+      <span class="sk s1" style="--k:30;--d:-3.2s;--t:8.0s">Google triggers</span>
+      <span class="sk s1" style="--k:31;--d:-3.8s;--t:8.5s">Online shops</span>
+      <span class="sk s1" style="--k:32;--d:-4.7s;--t:9.0s">Scraping</span>
+      <span class="sk s2" style="--k:33;--d:-1.2s;--t:7.0s">JavaScript</span>
+      <span class="sk s1" style="--k:34;--d:-2.4s;--t:9.2s">GitHub</span>
+      <span class="sk s2" style="--k:35;--d:-1.2s;--t:8.0s">Flutter</span>
+      <span class="sk s3" style="--k:36;--d:-4.4s;--t:10.0s">Automation & AI</span>
+      <span class="sk s1" style="--k:37;--d:-4.7s;--t:7.9s">Hosting</span>
+      <span class="sk s2" style="--k:38;--d:-1.2s;--t:8.4s">Make</span>
+      <span class="sk s1" style="--k:39;--d:-2.1s;--t:9.2s">Dart</span>
     </div>
-
-    <div class="plans-wrap" id="planes">
-      <span class="eyebrow reveal">Plans for SMEs and freelancers</span>
-      <h3 class="plans-title reveal">Start with a monthly fee</h3>
-      <p class="lead reveal">One-off setup + monthly fee. Everything in your business's name.</p>
-      <div class="plans">
-      <article class="plan reveal" style="--i:0" data-plan="presencia">
-        <h4>Presence</h4>
-        <p class="plan-desc">Your business online, ready to receive enquiries.</p>
-        <p class="plan-price"><span class="fee">€29<small>/month</small></span><span class="setup">+ €490 setup</span></p>
-        <ul><li>One-page mobile-friendly website</li><li>WhatsApp button and contact form</li><li>Legal pages and SSL certificate</li><li>Maintenance, backups and updates</li></ul>
-        <a class="link" href="#contacto" data-asunto="Plan for SMEs and freelancers">Ask for this plan →</a>
-      </article>
-      <article class="plan reveal featured" style="--i:1" data-plan="atencion">
-        <span class="plan-badge">Recommended</span><h4>Attention</h4>
-        <p class="plan-desc">Get found on Google and take bookings without a phone call.</p>
-        <p class="plan-price"><span class="fee">€79<small>/month</small></span><span class="setup">+ €1,290 setup</span></p>
-        <ul><li>Everything in Presence</li><li>Google Business Profile</li><li>Online bookings or appointments</li><li>WhatsApp auto-replies</li><li>2 h of changes a month and a monthly report</li></ul>
-        <a class="link" href="#contacto" data-asunto="Plan for SMEs and freelancers">Ask for this plan →</a>
-      </article>
-      <article class="plan reveal" style="--i:2" data-plan="asistente-ia">
-        <h4>AI Assistant</h4>
-        <p class="plan-desc">Customers served 24/7, also out of hours.</p>
-        <p class="plan-price"><span class="fee">€129<small>/month</small></span><span class="setup">+ €2,390 setup</span></p>
-        <ul><li>Everything in Attention</li><li>AI assistant on your website and WhatsApp</li><li>Answers questions, takes bookings and hands over to a person</li><li>Assistant supervision and improvements</li></ul>
-        <a class="link" href="#contacto" data-asunto="Plan for SMEs and freelancers">Ask for this plan →</a>
-      </article>
-      </div>
-      <p class="plans-note">Prices exclude VAT (21%). Domain, hosting and messaging usage are extra.</p>
-      <p class="plans-entities reveal"><strong>Association, school or non-profit?</strong> We offer adjusted terms for you. <a class="link" href="#contacto" data-asunto="Plan for SMEs and freelancers">Ask us →</a></p>
-    </div>
+    <p class="cloud-cta reveal"><a class="link" href="#contacto" data-asunto="Automatización e IA">Tell me about your case →</a></p>
   </div>
 </section>
 
 <section id="proyectos">
   <div class="wrap">
     <span class="eyebrow reveal">Projects · Open source</span>
-    <h2 class="reveal">Eight projects rewritten in 2026,<br><span class="grey">with tests, CI and a demo.</span></h2>
-    <p class="lead reveal">Practice projects from 2021 to 2023 brought up to current versions, each with its milestone, its issues and a pull request with CI in green. Here are the four most representative; the rest are just below.</p>
+    <h2 class="reveal">Five projects rewritten in 2026,<br><span class="grey">with tests, CI and a demo.</span></h2>
+    <p class="lead reveal">Practice projects from 2021 to 2023 brought up to current versions, each with its milestone, its issues and a pull request with CI in green. Here are the five most representative.</p>
     <div class="carousel reveal" id="proj-carousel" role="region" aria-roledescription="carousel" aria-label="Projects" data-dot="Go to project {n}">
     <div class="proj-track" tabindex="0">
       <article class="proj" data-proj="kalkulathor">
@@ -337,7 +425,7 @@
     </div>
     <div class="car-ctrl"><button class="car-btn" type="button" data-dir="-1" aria-label="Previous project">←</button><div class="car-dots"></div><button class="car-btn" type="button" data-dir="1" aria-label="Next project">→</button></div>
     </div>
-    <details class="more proj-others reveal" id="mas-proyectos"><summary>See the other 4 projects</summary>
+    <div class="proj-others reveal" id="mas-proyectos">
       <ul class="proj-list">
         <li data-proj="meteo">
           <span class="stack">JavaScript · Open-Meteo</span>
@@ -346,134 +434,12 @@
           <p>Weather for any city, your location or a pair of coordinates: hourly and 7-day forecast, °C/°F and shareable links. No dependencies and no API keys.</p>
           <div class="actions"><a class="link" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/wheather-api" target="_blank" rel="noopener">Code</a></div>
         </li>
-        <li data-proj="python">
-          <span class="stack">Python 3.12–3.14 · Rich · uv</span>
-          <h3>Python projects</h3>
-          <span class="proj-date">Created in May 2023 · rewritten in December 2026</span>
-          <p>Six projects from a course turned into a typed package with a terminal menu: games, a commission calculator, a text analyzer and a recipe book.</p>
-          <div class="actions"><a class="link" href="https://github.com/DARKATOV/pythonUdemy" target="_blank" rel="noopener">Code</a></div>
-        </li>
-        <li data-proj="contador">
-          <span class="stack">HTML · CSS · JavaScript</span>
-          <h3>Contador (counter)</h3>
-          <span class="proj-date">Created in October 2023 · rewritten in December 2026</span>
-          <p>Several named counters, configurable step, undo and keyboard shortcuts. Installs on your phone and depends on no library.</p>
-          <div class="actions"><a class="link" href="https://darkatov.github.io/html-css-counter/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/html-css-counter" target="_blank" rel="noopener">Code</a></div>
-        </li>
-        <li data-proj="palabras">
-          <span class="stack">JavaScript · Node.js</span>
-          <h3>Palabras del día (word of the day)</h3>
-          <span class="proj-date">Created in January 2022 · rewritten in December 2026</span>
-          <p>One word a day from English, the terminal, Git, JavaScript, HTML and computing, with its meaning in Spanish and progress tracking.</p>
-          <div class="actions"><a class="link" href="https://darkatov.github.io/vocabularyBank/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/vocabularyBank" target="_blank" rel="noopener">Code</a></div>
-        </li>
       </ul>
-    </details>
+    </div>
     <div class="proj-more reveal">
       <span>All the code, the history of every change and the pipelines are on GitHub.</span>
       <a class="btn" href="https://github.com/DARKATOV" target="_blank" rel="noopener">See GitHub profile <span class="arr">→</span></a>
     </div>
-  </div>
-</section>
-
-<section id="investigacion" class="grid-bg">
-  <div class="wrap">
-    <span class="eyebrow reveal">Research</span>
-    <h2 class="reveal">Applied research<br><span class="grey">since university.</span></h2>
-    <p class="lead reveal">A line of work that began with my 2020 degree project and is still alive: accessible technology for maintenance management, now with AI. And, even earlier, crypto technology: the Byteball Byte as a local university currency.</p>
-    <div class="rs-grid">
-      <article class="rs reveal" style="--i:0">
-        <span class="eyebrow">Report · 2026</span>
-        <h3>AI-assisted maintenance management on Google's cloud</h3>
-        <p>A proposal for SMEs to manage maintenance with Google services and supervised AI, with costs checked against commercial CMMS products.</p>
-        <ul class="mini"><li><b>0 €</b> in licenses</li><li><b>3</b> scenarios</li><li><b>118</b> pages</li></ul>
-        <details class="more"><summary>See preview</summary>
-          <div class="pages3">
-            <figure data-thesis="0" role="button" tabindex="0" aria-label="Enlarge cover"><img src="../assets/tesis-p1.jpg" alt="Report cover" loading="lazy"><figcaption>Cover</figcaption></figure>
-            <figure data-thesis="1" role="button" tabindex="0" aria-label="Enlarge reference architecture"><img src="../assets/tesis-p47.jpg" alt="System reference architecture" loading="lazy"><figcaption>Reference architecture</figcaption></figure>
-            <figure data-thesis="2" role="button" tabindex="0" aria-label="Enlarge cost comparison"><img src="../assets/tesis-p57.jpg" alt="Cost comparison with commercial CMMS" loading="lazy"><figcaption>Costs compared with commercial CMMS</figcaption></figure>
-          </div>
-          <p class="more-note">Copyrighted document (in Spanish). The full report, templates and code are available on request.</p>
-          <p class="more-note"><a class="link" href="#contacto" data-asunto="Información general">Request the report →</a></p>
-        </details>
-      </article>
-      <article class="rs reveal" style="--i:1">
-        <span class="eyebrow">Degree project · 2020</span>
-        <h3>A CMMS built with free Google Cloud products</h3>
-        <p>A license-free alternative to commercial CMMS for SMEs, with a prototype and a feasibility study. Universidad Simón Bolívar.</p>
-        <ul class="mini"><li><b>175</b> pages</li><li><b>60 %</b> had never used a CMMS</li><li><b>Outstanding</b>, unanimous</li></ul>
-        <details class="more"><summary>See preview</summary>
-          <div class="pages3">
-            <figure data-thesis2020="0" role="button" tabindex="0" aria-label="Enlarge 2020 cover"><img src="../assets/tesis2020-p1.jpg" alt="Cover of the 2020 degree project" loading="lazy"><figcaption>Cover</figcaption></figure>
-            <figure data-thesis2020="1" role="button" tabindex="0" aria-label="Enlarge work order template"><img src="../assets/tesis2020-p124.jpg" alt="Prototype work order template" loading="lazy"><figcaption>Prototype: work order</figcaption></figure>
-            <figure data-thesis2020="2" role="button" tabindex="0" aria-label="Enlarge feasibility results"><img src="../assets/tesis2020-p148.jpg" alt="Table of feasibility analysis results" loading="lazy"><figcaption>Feasibility results</figcaption></figure>
-          </div>
-          <p class="more-note">Maintenance Engineering · advisor: Prof. Martín Durán · January 2020. The origin of the 2026 report.</p>
-        </details>
-      </article>
-      <article class="rs reveal" style="--i:2">
-        <span class="eyebrow">Byteball · Team 36 · 2018</span>
-        <h3>The Byte as a local university currency</h3>
-        <p>A proposal to use the Byte, a DAG-based cryptocurrency, as the local currency of USB's campus against inflation.</p>
-        <ul class="mini"><li><b>4th</b> prize</li><li><b>58</b> pages</li><li><b>3</b> authors</li></ul>
-        <details class="more"><summary>See details</summary>
-          <ul class="ticks">
-            <li><b>DAG technology</b> (directed acyclic graph) instead of a linear blockchain, for fast, low-cost payments.</li>
-            <li><b>Payments in bytes</b> for local commerce on campus.</li>
-            <li><b>University exchange office</b> between the national currency and the local currency, to avoid the informal market.</li>
-            <li><b>Community study</b> on cryptocurrencies, feasibility analysis and national and international legal grounds.</li>
-          </ul>
-          <p class="more-note"><a class="link" href="https://www.linkedin.com/in/ato-perez/" target="_blank" rel="noopener">Full document on LinkedIn ↗</a></p>
-        </details>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="formacion" class="light">
-  <div class="wrap">
-    <span class="eyebrow reveal">Education</span>
-    <h2 class="reveal">Education and certifications</h2>
-    <div class="edu-cards">
-      <div class="edu-card reveal" style="--i:0"><em>2026 <span class="new">NEW</span></em><b><a href="https://cntg.xunta.gal/gl/actividade-realizada/curso/12808" target="_blank" rel="noopener">Google Cloud DevOps Engineer ↗</a></b><span>CNTG · Centro de Novas Tecnoloxías de Galicia · 1st edition</span></div>
-      <div class="edu-card reveal" style="--i:1"><em>2013 – 2019</em><b>Industrial Maintenance Engineering</b><span>Universidad Simón Bolívar · President of the AIM</span></div>
-      <div class="edu-card reveal" style="--i:2"><em>2024</em><b>PCAP – Certified Associate in Python Programming</b><span>CNTG / CAS Training</span></div>
-      <div class="edu-card reveal" style="--i:3"><em>2020 – 2021</em><b>Full Stack Developer</b><span>MigraCode Barcelona</span></div>
-    </div>
-    <details class="more reveal"><summary>See the 6 certifications</summary>
-      <ul class="edu-list">
-          <li><div><b>Big Data Architecture</b><span>SEPE</span></div><em>2024</em></li>
-          <li><div><b>AI Applied to Business</b><span>SEPE</span></div><em>2023</em></li>
-          <li><div><b>Advanced Databases</b><span>SEPE</span></div><em>2023</em></li>
-          <li><div><b>Big Data and Business Intelligence · Big Data and Digital Transformation</b><span>SEPE</span></div><em>2023</em></li>
-          <li><div><b>Python Total · Data Analysis with Excel</b><span>Udemy · SEPE</span></div><em>2023</em></li>
-          <li><div><b>Coding Fundamentals I and II</b><span>Google</span></div><em>2021</em></li>
-      </ul>
-    </details>
-    <div class="chips reveal">
-      <span class="tag">Python</span><span class="tag">C++</span><span class="tag">Google Cloud</span><span class="tag">Google Workspace</span><span class="tag">Apps Script</span><span class="tag">Firebase</span><span class="tag">Docker</span><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">NestJS</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Django</span><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Make</span><span class="tag">n8n</span><span class="tag">Scrapy</span><span class="tag">Celery</span><span class="tag">Big Data</span><span class="tag">BI</span><span class="tag">Git</span><span class="tag">OWASP</span>
-    </div>
-    <p class="muted reveal" style="margin-top:20px;font-size:14px">Languages: Spanish (native) · English (B1 certified, B2 in progress)</p>
-  </div>
-</section>
-
-<section class="lab-teaser grid-bg" id="laboratorio-ia">
-  <div class="wrap lt">
-    <div>
-      <span class="eyebrow reveal">AI Lab · Free</span>
-      <h2 class="reveal">Try every company’s AI<br><span class="grey">for free.</span></h2>
-      <p class="lead reveal">Claude, Gemini, ChatGPT, Grok, Kimi and GLM in one place: pick a model or compare the best one from each company side by side, with their token usage and cost. No sign-up.</p>
-      <p class="lead reveal"><b>We work with any of them:</b> I help you choose the one that best fits your life, project or business and integrate it into your processes.</p>
-      <div class="btns reveal"><a class="btn red" href="lab/">Open the lab <span class="arr">→</span></a><a class="btn" href="#contacto" data-asunto="Automatización e IA">Let's talk AI</a></div>
-    </div>
-    <ul class="lt-logos reveal" style="--i:1" aria-label="Companies available in the lab">
-        <li><img src="../assets/logos/anthropic.svg" alt="" width="30" height="30" loading="lazy"><span>Claude<small>Anthropic</small></span></li>
-        <li><img src="../assets/logos/google.svg" alt="" width="30" height="30" loading="lazy"><span>Gemini<small>Google</small></span></li>
-        <li><img src="../assets/logos/openai.svg" alt="" width="30" height="30" loading="lazy"><span>ChatGPT<small>OpenAI</small></span></li>
-        <li><img src="../assets/logos/xai.svg" alt="" width="30" height="30" loading="lazy"><span>Grok<small>xAI</small></span></li>
-        <li><img src="../assets/logos/moonshot.svg" alt="" width="30" height="30" loading="lazy"><span>Kimi<small>Moonshot</small></span></li>
-        <li><img src="../assets/logos/zai.svg" alt="" width="30" height="30" loading="lazy"><span>GLM<small>Z.ai</small></span></li>
-    </ul>
   </div>
 </section>
 
@@ -652,6 +618,37 @@
     }, 2400);
   }
 
+  /* pestañas «sobre mí» */
+  const tabs = $$('.tab'), panels = $$('.tabpanel'), TABIDS = ['perfil','investigacion','formacion'];
+  function showTab(id){
+    tabs.forEach(t => { const on = t.dataset.tab === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    panels.forEach(p => { p.hidden = p.id !== id; });
+  }
+  tabs.forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
+  function goTab(id, smooth){ showTab(id); $('#sobre-mi').scrollIntoView({behavior: smooth && !reduce ? 'smooth' : 'auto'}); }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if(!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if(TABIDS.includes(id)){ e.preventDefault(); history.replaceState(null,'','#'+id); goTab(id, true); }
+  });
+  if(TABIDS.includes(location.hash.slice(1))) goTab(location.hash.slice(1), false);
+
+  /* trayectoria: ver más / menos */
+  const tlList = $('#tl'), tlb = $('.tl-toggle');
+  tlb.addEventListener('click', () => {
+    const open = tlList.classList.toggle('all'); tlb.setAttribute('aria-expanded', open);
+    tlb.textContent = (open ? tlb.dataset.less : tlb.dataset.more) + (open ? ' ↑' : ' ↓');
+    if(open) $$('.tl-extra').forEach(el => el.classList.add('in'));
+  });
+
+  /* carril de puntos */
+  const rail = document.createElement('nav'); rail.className = 'dots-rail'; rail.setAttribute('aria-label', 'Sections');
+  const railTargets = [['inicio','Home'],['sobre-mi','About me'],['trayectoria','Career'],['soluciones','Services'],['proyectos','Projects'],['contacto','Contact']];
+  railTargets.forEach(([id,label]) => { const b = document.createElement('a'); b.href = '#'+id; b.dataset.id = id; b.innerHTML = '<span>'+label+'</span>'; rail.appendChild(b); });
+  document.body.appendChild(rail);
+  const rio = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) $$('.dots-rail a').forEach(a => a.classList.toggle('on', a.dataset.id === e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
+  railTargets.forEach(([id]) => { const el = document.getElementById(id); if(el) rio.observe(el); });
+
   /* mobile menu */
   const mm = $('#mmenu'), mb = $('#menuBtn');
   function menu(open){ mm.classList.toggle('open', open); mm.setAttribute('aria-hidden', !open);
@@ -733,5 +730,6 @@
 })();
 </script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
+<script src="../assets/story.js" defer></script>
 </body>
 </html>
