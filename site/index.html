@@ -370,10 +370,34 @@
 <section id="proyectos">
   <div class="wrap">
     <span class="eyebrow reveal">Proyectos · Código abierto</span>
-    <h2 class="reveal">Cinco proyectos reescritos en 2026,<br><span class="grey">con tests, CI y demo.</span></h2>
-    <p class="lead reveal">Prácticas de 2021 a 2023 llevadas a sus versiones actuales, cada una con su milestone, sus issues y una pull request con la CI en verde. Aquí van los cinco más representativos.</p>
+    <h2 class="reveal">Del hardware a la web,<br><span class="grey">con demo, tests y CI.</span></h2>
+    <p class="lead reveal">Desde un ESP32 que detecta movimiento con Wi-Fi hasta una guía 3D de los parques nacionales, más prácticas de 2021 a 2023 reescritas en diciembre de 2026 con tests y CI. Aquí van los más representativos.</p>
     <div class="carousel reveal" id="proj-carousel" role="region" aria-roledescription="carousel" aria-label="Proyectos" data-dot="Ir al proyecto {n}">
     <div class="proj-track" tabindex="0">
+      <article class="proj" data-proj="esp32-csi">
+        <a class="shot" href="https://darkatov.github.io/esp32-csi/" target="_blank" rel="noopener" aria-label="Abrir la documentación del Detector Wi-Fi"><img src="assets/proyectos/esp32-csi.webp" alt="Detector Wi-Fi" width="960" height="600" loading="lazy"><span class="proj-kind">Hardware · IoT · Python</span></a>
+        <div class="body">
+          <span class="stack">ESP32 · Wi-Fi CSI · Python · PlatformIO</span>
+          <span class="proj-date">Creado en diciembre de 2026</span>
+          <h3>Detector Wi-Fi</h3>
+          <p>Detecta movimiento humano solo con la señal Wi-Fi: un ESP32 mide la CSI (64 subportadoras OFDM) y un modelo entrenado decide si alguien se mueve. Sin cámaras ni sensores.</p>
+          <ul class="proj-facts"><li>Firmware C++ propio</li><li>Modelo en Python puro</li><li>Teoría completa en la web</li></ul>
+          <div class="tags"><span class="tag">ESP32</span><span class="tag">Wi-Fi CSI</span><span class="tag">Python</span><span class="tag">PlatformIO</span></div>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/esp32-csi/" target="_blank" rel="noopener">Teoría y documentación →</a><a class="link" href="https://github.com/DARKATOV/esp32-csi" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+      <article class="proj" data-proj="vereda">
+        <a class="shot" href="https://darkatov.github.io/nivel/" target="_blank" rel="noopener" aria-label="Abrir Nivel"><img src="assets/proyectos/vereda.webp" alt="Nivel · parques nacionales" width="960" height="600" loading="lazy"><span class="proj-kind">Web · PWA · Mapa 3D</span></a>
+        <div class="body">
+          <span class="stack">JavaScript · Mapa 3D · PWA · AEMET</span>
+          <span class="proj-date">Creado en diciembre de 2026</span>
+          <h3>Nivel · parques nacionales</h3>
+          <p>Guía independiente de los 15 parques nacionales de España con mapa 3D del relieve real, tiempo de montaña, estaciones de AEMET, senderos oficiales, refugios y red segura. Funciona sin conexión.</p>
+          <ul class="proj-facts"><li>15 parques</li><li>Datos oficiales</li><li>Instalable y offline</li></ul>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Mapa 3D</span><span class="tag">PWA</span><span class="tag">Open-Meteo</span></div>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/nivel/" target="_blank" rel="noopener">Abrir →</a><a class="link" href="https://github.com/DARKATOV/nivel" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
       <article class="proj" data-proj="kalkulathor">
         <a class="shot" href="https://darkatov.github.io/calculadora/" target="_blank" rel="noopener" aria-label="Abrir la demo de Kalkulathor"><img src="assets/proyectos/kalkulathor.webp" alt="Captura de Kalkulathor" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Android · iOS · Escritorio</span></a>
         <div class="body">
@@ -433,6 +457,27 @@
           <span class="proj-date">Creado en mayo de 2021 · reescrito en diciembre de 2026</span>
           <p>El tiempo de cualquier ciudad, tu ubicación o unas coordenadas: previsión por horas y a 7 días, °C/°F y enlaces para compartir. Sin dependencias ni claves.</p>
           <div class="actions"><a class="link" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/wheather-api" target="_blank" rel="noopener">Código</a></div>
+        </li>
+        <li data-proj="lofi-modoro">
+          <span class="stack">Flutter · Dart · Web</span>
+          <h3>Lofi Modoro</h3>
+          <span class="proj-date">Creado en diciembre de 2026</span>
+          <p>Pomodoro con checklist, tema actual, alarma y música lofi de YouTube, Spotify y Apple Music. Mismo código para web, Android, iOS y escritorio.</p>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/lofi-modoro/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/lofi-modoro" target="_blank" rel="noopener">Código</a></div>
+        </li>
+        <li data-proj="plot3d">
+          <span class="stack">JavaScript · Canvas · Sin dependencias</span>
+          <h3>Graficador 3D</h3>
+          <span class="proj-date">Creado en diciembre de 2026</span>
+          <p>Dibuja z = f(x, y) en el navegador con parser seguro (sin eval) y motor 3D propio sobre canvas: gira, zoom, mapas de color y animación.</p>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/plot3d/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/plot3d" target="_blank" rel="noopener">Código</a></div>
+        </li>
+        <li data-proj="steam-tables">
+          <span class="stack">JavaScript · IAPWS-IF97</span>
+          <h3>Tablas de vapor</h3>
+          <span class="proj-date">Creado en diciembre de 2026</span>
+          <p>Propiedades del agua y el vapor con la norma industrial IAPWS-IF97, diagrama T–s en vivo y tablas exportables a Excel. Validado con los valores oficiales.</p>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/steam-tables/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/steam-tables" target="_blank" rel="noopener">Código</a></div>
         </li>
       </ul>
     </div>
