@@ -370,10 +370,34 @@
 <section id="proyectos">
   <div class="wrap">
     <span class="eyebrow reveal">Projects · Open source</span>
-    <h2 class="reveal">Five projects rewritten in 2026,<br><span class="grey">with tests, CI and a demo.</span></h2>
-    <p class="lead reveal">Practice projects from 2021 to 2023 brought up to current versions, each with its milestone, its issues and a pull request with CI in green. Here are the five most representative.</p>
+    <h2 class="reveal">From hardware to the web,<br><span class="grey">with a demo, tests and CI.</span></h2>
+    <p class="lead reveal">From an ESP32 that detects motion with Wi-Fi to a 3D guide to Spain’s national parks, plus practice projects from 2021 to 2023 rewritten in December 2026 with tests and CI. Here are the most representative.</p>
     <div class="carousel reveal" id="proj-carousel" role="region" aria-roledescription="carousel" aria-label="Projects" data-dot="Go to project {n}">
     <div class="proj-track" tabindex="0">
+      <article class="proj" data-proj="esp32-csi">
+        <a class="shot" href="https://darkatov.github.io/esp32-csi/" target="_blank" rel="noopener" aria-label="Open the Wi-Fi Detector documentation"><img src="../assets/proyectos/esp32-csi.webp" alt="Wi-Fi Detector" width="960" height="600" loading="lazy"><span class="proj-kind">Hardware · IoT · Python</span></a>
+        <div class="body">
+          <span class="stack">ESP32 · Wi-Fi CSI · Python · PlatformIO</span>
+          <span class="proj-date">Created in December 2026</span>
+          <h3>Wi-Fi Detector</h3>
+          <p>Detects human motion using only the Wi-Fi signal: an ESP32 measures the CSI (64 OFDM subcarriers) and a trained model decides whether someone is moving. No cameras, no sensors. Docs in Spanish.</p>
+          <ul class="proj-facts"><li>Custom C++ firmware</li><li>Pure-Python model</li><li>Full theory on the web</li></ul>
+          <div class="tags"><span class="tag">ESP32</span><span class="tag">Wi-Fi CSI</span><span class="tag">Python</span><span class="tag">PlatformIO</span></div>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/esp32-csi/" target="_blank" rel="noopener">Theory and docs →</a><a class="link" href="https://github.com/DARKATOV/esp32-csi" target="_blank" rel="noopener">Code</a></div>
+        </div>
+      </article>
+      <article class="proj" data-proj="vereda">
+        <a class="shot" href="https://darkatov.github.io/nivel/" target="_blank" rel="noopener" aria-label="Open Nivel"><img src="../assets/proyectos/vereda.webp" alt="Nivel · national parks" width="960" height="600" loading="lazy"><span class="proj-kind">Web · PWA · 3D map</span></a>
+        <div class="body">
+          <span class="stack">JavaScript · 3D map · PWA · AEMET</span>
+          <span class="proj-date">Created in December 2026</span>
+          <h3>Nivel · national parks</h3>
+          <p>Independent guide to Spain’s 15 national parks with a 3D map of real relief, mountain weather, AEMET stations, official trails, huts and a safety network. Works offline. In Spanish.</p>
+          <ul class="proj-facts"><li>15 parks</li><li>Official data</li><li>Installable and offline</li></ul>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">3D map</span><span class="tag">PWA</span><span class="tag">Open-Meteo</span></div>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/nivel/" target="_blank" rel="noopener">Open →</a><a class="link" href="https://github.com/DARKATOV/nivel" target="_blank" rel="noopener">Code</a></div>
+        </div>
+      </article>
       <article class="proj" data-proj="kalkulathor">
         <a class="shot" href="https://darkatov.github.io/calculadora/" target="_blank" rel="noopener" aria-label="Open the Kalkulathor demo"><img src="../assets/proyectos/kalkulathor.webp" alt="Kalkulathor screenshot" width="960" height="600" loading="lazy"><span class="proj-kind">Web · Android · iOS · Desktop</span></a>
         <div class="body">
@@ -433,6 +457,27 @@
           <span class="proj-date">Created in May 2021 · rewritten in December 2026</span>
           <p>Weather for any city, your location or a pair of coordinates: hourly and 7-day forecast, °C/°F and shareable links. No dependencies and no API keys.</p>
           <div class="actions"><a class="link" href="https://darkatov.github.io/wheather-api/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/wheather-api" target="_blank" rel="noopener">Code</a></div>
+        </li>
+        <li data-proj="lofi-modoro">
+          <span class="stack">Flutter · Dart · Web</span>
+          <h3>Lofi Modoro</h3>
+          <span class="proj-date">Created in December 2026</span>
+          <p>Pomodoro timer with checklist, current topic, alarm and lofi music from YouTube, Spotify and Apple Music. One codebase for web, Android, iOS and desktop.</p>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/lofi-modoro/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/lofi-modoro" target="_blank" rel="noopener">Code</a></div>
+        </li>
+        <li data-proj="plot3d">
+          <span class="stack">JavaScript · Canvas · No dependencies</span>
+          <h3>3D Plotter</h3>
+          <span class="proj-date">Created in December 2026</span>
+          <p>Plots z = f(x, y) in the browser with a safe parser (no eval) and its own 3D renderer on canvas: rotate, zoom, colour maps and animation.</p>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/plot3d/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/plot3d" target="_blank" rel="noopener">Code</a></div>
+        </li>
+        <li data-proj="steam-tables">
+          <span class="stack">JavaScript · IAPWS-IF97</span>
+          <h3>Steam tables</h3>
+          <span class="proj-date">Created in December 2026</span>
+          <p>Water and steam properties from the IAPWS-IF97 industrial standard, a live T–s diagram and tables you can export to Excel. Checked against the official values.</p>
+          <div class="actions"><a class="link" href="https://darkatov.github.io/steam-tables/" target="_blank" rel="noopener">Demo →</a><a class="link" href="https://github.com/DARKATOV/steam-tables" target="_blank" rel="noopener">Code</a></div>
         </li>
       </ul>
     </div>

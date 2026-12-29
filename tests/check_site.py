@@ -14,8 +14,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent / "site"
 SECTIONS = ["inicio", "perfil", "sobre-mi", "trayectoria", "soluciones", "proyectos", "investigacion",
             "formacion", "contacto"]
-FEATURED = ["kalkulathor", "contacts-api", "pokedex", "tareas-django"]  # con captura, en el carrusel
-PROJECTS = FEATURED + ["meteo"]  # el quinto, en la lista bajo el carrusel
+FEATURED = ["esp32-csi", "vereda", "kalkulathor", "contacts-api", "pokedex", "tareas-django"]  # con captura, en el carrusel
+PROJECTS = FEATURED + ["meteo", "lofi-modoro", "plot3d", "steam-tables"]  # el resto, en la lista bajo el carrusel
 PLANS = ["presencia", "atencion", "asistente-ia"]  # planes para pymes, en #soluciones
 DECKS = {"ciberseguridad": 12, "aplicaciones": 13, "web": 13, "automatizacion": 13}
 TEXT_EXT = {".html", ".css", ".js", ".txt", ".md", ""}
